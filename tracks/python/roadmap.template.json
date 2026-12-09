@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "trackId": "python",
+  "phases": [
+    {
+      "id": "phase-1-core",
+      "title": {
+        "vi": "Giai đoạn 1: Cú pháp Python cốt lõi & Cấu trúc dữ liệu",
+        "en": "Phase 1: Core Python & Data Structures"
+      },
+      "weeks": [
+        {
+          "week": 1,
+          "title": {
+            "vi": "Tuần 1: Biến, Kiểu dữ liệu, Điều kiện & Vòng lặp (Pythonic)",
+            "en": "Week 1: Variables, Types, Conditionals & Loops"
+          },
+          "tasks": [
+            {
+              "id": "py-w1-t1",
+              "title": {
+                "vi": "Cài đặt tư duy Python: dynamic typing, f-strings, input/print",
+                "en": "Python fundamentals: dynamic typing, f-strings, input/print"
+              },
+              "skill": "fundamentals",
+              "level": "L0",
+              "estMinutes": 30,
+              "exerciseType": "code",
+              "resourceRefs": ["python-official-tutorial", "cs50p"]
+            },
+            {
+              "id": "py-w1-t2",
+              "title": {
+                "vi": "Điều kiện if/elif/else & vòng lặp for/while với range, enumerate",
+                "en": "Conditionals and loops using range and enumerate"
+              },
+              "skill": "fundamentals",
+              "level": "L0",
+              "estMinutes": 40,
+              "exerciseType": "code",
+              "resourceRefs": ["automate-boring-stuff"]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": {
+            "vi": "Tuần 2: Hàm (Functions) & List / Tuple",
+            "en": "Week 2: Functions, Lists & Tuples"
+          },
+          "tasks": [
+            {
+              "id": "py-w2-t1",
+              "title": {
+                "vi": "Viết hàm với type hints, default args & return values rõ ràng",
+                "en": "Write functions with type hints, defaults, and clean returns"
+              },
+              "skill": "fundamentals",
+              "level": "L1",
+              "estMinutes": 40,
+              "exerciseType": "code",
+              "resourceRefs": ["cs50p", "exercism-python"]
+            },
+            {
+              "id": "py-w2-t2",
+              "title": {
+                "vi": "Thao tác List, Slicing và List Comprehension",
+                "en": "List operations, slicing, and list comprehensions"
+              },
+              "skill": "data-structures",
+              "level": "L1",
+              "estMinutes": 45,
+              "exerciseType": "code",
+              "resourceRefs": ["real-python", "exercism-python"]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": {
+            "vi": "Tuần 3: Dictionary, Set & Xử lý chuỗi",
+            "en": "Week 3: Dictionaries, Sets & String Processing"
+          },
+          "tasks": [
+            {
+              "id": "py-w3-t1",
+              "title": {
+                "vi": "Dictionary (.get, .items) và bài toán đếm tần suất từ",
+                "en": "Dictionaries (.get, .items) and word frequency exercises"
+              },
+              "skill": "data-structures",
+              "level": "L1",
+              "estMinutes": 45,
+              "exerciseType": "code",
+              "resourceRefs": ["automate-boring-stuff", "exercism-python"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-2-practical",
+      "title": {
+        "vi": "Giai đoạn 2: File, Ngoại lệ, OOP & Kiểm thử Pytest",
+        "en": "Phase 2: Files, Exceptions, OOP & Pytest"
+      },
+      "weeks": [
+        {
+          "week": 4,
+          "title": {
+            "vi": "Tuần 4: Làm việc với File (JSON/CSV/Markdown) & try/except",
+            "en": "Week 4: File I/O (JSON/CSV/Markdown) & Exceptions"
+          },
+          "tasks": [
+            {
+              "id": "py-w4-t1",
+              "title": {
+                "vi": "Đọc/ghi file an toàn bằng pathlib & context manager (with)",
+                "en": "Safe file I/O using pathlib and context managers"
+              },
+              "skill": "files-errors",
+              "level": "L2",
+              "estMinutes": 45,
+              "exerciseType": "code",
+              "resourceRefs": ["automate-boring-stuff", "corey-schafer-yt"]
+            },
+            {
+              "id": "py-w4-t2",
+              "title": {
+                "vi": "Bắt lỗi cụ thể với try/except/else và nâng ngoại lệ hợp lý",
+                "en": "Handle exceptions cleanly with try/except/else"
+              },
+              "skill": "files-errors",
+              "level": "L2",
+              "estMinutes": 35,
+              "exerciseType": "code",
+              "resourceRefs": ["real-python"]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": {
+            "vi": "Tuần 5: Lập trình hướng đối tượng (OOP)",
+            "en": "Week 5: Object-Oriented Programming"
+          },
+          "tasks": [
+            {
+              "id": "py-w5-t1",
+              "title": {
+                "vi": "Class, __init__, methods, dataclasses & kế thừa cơ bản",
+                "en": "Classes, __init__, methods, dataclasses & inheritance"
+              },
+              "skill": "oop",
+              "level": "L2",
+              "estMinutes": 55,
+              "exerciseType": "code",
+              "resourceRefs": ["corey-schafer-yt", "python-crash-course"]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": {
+            "vi": "Tuần 6: Môi trường ảo (uv), Ruff & Viết test với Pytest",
+            "en": "Week 6: Environments (uv), Ruff & Pytest"
+          },
+          "tasks": [
+            {
+              "id": "py-w6-t1",
+              "title": {
+                "vi": "Viết unit tests cho các hàm xử lý dữ liệu với pytest",
+                "en": "Write unit tests for data helpers with pytest"
+              },
+              "skill": "testing",
+              "level": "L3",
+              "estMinutes": 50,
+              "exerciseType": "code",
+              "resourceRefs": ["pytest-docs"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-3-real-projects",
+      "title": {
+        "vi": "Giai đoạn 3: Pydantic, FastAPI & Tự nâng cấp StudyOS",
+        "en": "Phase 3: Pydantic, FastAPI & Contributing to StudyOS"
+      },
+      "weeks": [
+        {
+          "week": 7,
+          "title": {
+            "vi": "Tuần 7: Pydantic & Typer CLI qua chính companion/ của StudyOS",
+            "en": "Week 7: Pydantic & Typer CLI via StudyOS companion/"
+          },
+          "tasks": [
+            {
+              "id": "py-w7-t1",
+              "title": {
+                "vi": "Đọc hiểu code companion/studyos/schemas & thêm 1 subcommand CLI nhỏ",
+                "en": "Read companion/studyos/schemas and add a small CLI helper"
+              },
+              "skill": "web-api",
+              "level": "L3",
+              "estMinutes": 60,
+              "exerciseType": "code",
+              "resourceRefs": ["fastapi-docs"]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": {
+            "vi": "Tuần 8: Mini-project FastAPI + Pull Request đầu tiên lên GitHub",
+            "en": "Week 8: FastAPI Mini-project & First GitHub PR"
+          },
+          "tasks": [
+            {
+              "id": "py-w8-t1",
+              "title": {
+                "vi": "Tạo nhánh feat/, viết test pass ruff+pytest và mở PR nâng cấp StudyOS",
+                "en": "Branch, pass ruff+pytest, and open a PR enhancing StudyOS"
+              },
+              "skill": "web-api",
+              "level": "L4",
+              "estMinutes": 90,
+              "exerciseType": "code",
+              "resourceRefs": ["fastapi-docs", "pytest-docs"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

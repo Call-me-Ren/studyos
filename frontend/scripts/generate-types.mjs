@@ -29,6 +29,16 @@ for (const file of files) {
 }
 
 exportsList.push('export type { Localized } from "./track";');
+exportsList.push('export type { ResourceItem } from "./resources";');
+exportsList.push(
+  'export type { RoadmapPhaseTemplate, RoadmapWeekTemplate, RoadmapTaskTemplate } from "./roadmap-template";',
+);
+exportsList.push(
+  'export type { PlacementSection, PlacementQuestion, PlacementBandRule } from "./placement-test";',
+);
+exportsList.push('export type { MilestoneState } from "./roadmap";');
+exportsList.push('export type { StudySession } from "./daily-log";');
+exportsList.push('export type { FlashcardItem, FsrsCardState } from "./flashcard-deck";');
 
 writeFileSync(
   join(outDir, "index.ts"),

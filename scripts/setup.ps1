@@ -24,6 +24,8 @@ npm install
 if ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }
 npm run gen:types
 if ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }
+npm run sync:tracks
+if ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }
 Pop-Location
 
 Write-Host "Setup complete!" -ForegroundColor Green

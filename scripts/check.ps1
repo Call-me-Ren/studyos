@@ -36,9 +36,11 @@ if (Test-Path "data") {
     Pop-Location
 }
 
-Write-Host "==> 2. Frontend checks (gen:types, lint, typecheck, test, build)" -ForegroundColor Cyan
+Write-Host "==> 2. Frontend checks (gen:types, sync:tracks, lint, typecheck, test, build)" -ForegroundColor Cyan
 Push-Location frontend
 npm run gen:types
+if ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }
+npm run sync:tracks
 if ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }
 npm run lint
 if ($LASTEXITCODE -ne 0) { Pop-Location; exit $LASTEXITCODE }

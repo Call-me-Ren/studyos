@@ -92,3 +92,49 @@ class RoadmapTemplate(BaseModel):
     schemaVersion: Literal[1] = 1
     trackId: str = Field(pattern=r"^[a-z0-9-]+$")
     phases: list[RoadmapPhaseTemplate] = Field(min_length=1)
+
+
+class PlacementQuestion(BaseModel):
+    """Single diagnostic item inside a placement test."""
+
+    id: str = Field(min_length=1)
+    type: Literal["mcq", "predict-output", "short-answer", "self-rating"] = "mcq"
+    skill: str = Field(min_length=1)
+    level: str = Field(min_length=1)
+    prompt: Localized
+    codeSnippet: str | None = None
+    passage: str | None = None
+    options: list[str] = Field(default_factory=list)
+    correctIndex: int | None = Field(default=None, ge=0)
+    explanation: Localized | None = None
+    points: int = Field(default=1, ge=1, le=5)
+
+
+class PlacementSection(BaseModel):
+    """Section grouping diagnostic questions by skill or stage."""
+
+    id: str = Field(min_length=1)
+    title: Localized
+    instructions: Localized
+    questions: list[PlacementQuestion] = Field(min_length=1)
+
+
+class PlacementBandRule(BaseModel):
+    """Maps a percentage score threshold (0-100) to an estimated level and weeks to skip."""
+
+    minPercent: float = Field(ge=0, le=100)
+    level: str = Field(min_length=1)
+    skipMaxLevel: str | None = None
+    recommendation: Localized
+
+
+class PlacementTest(BaseModel):
+    """Placement test definition (tracks/<slug>/placement/test.json)."""
+
+    schemaVersion: Literal[1] = 1
+    trackId: str = Field(pattern=r"^[a-z0-9-]+$")
+    title: Localized
+    description: Localized
+    estimatedMinutes: int = Field(ge=5, le=90)
+    sections: list[PlacementSection] = Field(min_length=1)
+    scoringRules: list[PlacementBandRule] = Field(min_length=1)

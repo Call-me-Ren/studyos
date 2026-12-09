@@ -12,9 +12,9 @@ Chi tiết kỹ thuật: `implementation_plan.md` (bản duyệt) · quyết đ�
 | Release | Phiên bản | Nội dung chính | Trạng thái |
 |---|---|---|---|
 | R0 Foundation | — | Docs, ADR, specs, Anti skills, scaffold frontend/companion/tracks, CI + Pages, design system | ✅ Done |
-| R1 Design | — | Mobbin research, Figma library (tokens/components), 8 màn chính desktop + mobile | 👀 Waiting approval |
-| R2 MVP | v0.1.0 | Track engine, Placement Test, Roadmap, Today + Pomodoro + Log, Dashboard, XP/streak/heatmap, i18n, PWA, GitHub Sync, Onboarding | ⏳ |
-| R3 | v0.2.0 | Flashcards (FSRS), Knowledge Vault, Ctrl+K, import/export CSV, backup zip, Anki `.apkg` (companion) | ⏳ |
+| R1 Design | — | Mobbin research, Figma library (tokens/components), 8 màn chính desktop + mobile | ✅ Done |
+| R2 MVP | v0.1.0 | Track engine, Placement Test, Roadmap, Today + Pomodoro + Log, Dashboard, XP/streak/heatmap, i18n, PWA, GitHub Sync, Onboarding | ✅ Done |
+| R3 | v0.2.0 | Flashcards (FSRS), Knowledge Vault, Ctrl+K, import/export CSV, backup zip, Anki `.apkg` (companion) | 🚧 Next |
 | R4 | v0.3.0 | Practice Hub: Pyodide runner + bài có test; IELTS Reading/Listening có giờ; Writing editor | ⏳ |
 | R5 | v0.4.0 | AI (Gemini): chấm Writing, Speaking (ghi âm → transcribe → chấm), sinh quiz/flashcard, Tutor chat | ⏳ |
 | R6 | v0.5.0 | Google Calendar + `.ics`, thông báo PWA, báo cáo tuần Gmail (Anti `/schedule`), Mock Test full | ⏳ |
