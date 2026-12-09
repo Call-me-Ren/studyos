@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Check,
@@ -11,6 +11,11 @@ import {
   RotateCcw,
   Timer,
 } from "lucide-react";
+import {
+  formatClockSeconds,
+  type PomodoroMode,
+  type PomodoroState,
+} from "@/lib/pomodoro";
 import type { Locale } from "@/lib/preferences";
 import { scheduleTodayTasks } from "@/lib/scheduler";
 import { logStudySession, updateMilestoneStatus } from "@/lib/store";
@@ -23,6 +28,12 @@ interface TodayViewProps {
   enrollments: Enrollment[];
   roadmaps: Record<string, RoadmapData | undefined>;
   todayLog: DailyLog | undefined;
+  pomodoro: PomodoroState;
+  secondsLeft: number;
+  onUpdatePomodoro: (patch: Partial<PomodoroState>) => void;
+  onTogglePomodoro: () => void;
+  onResetPomodoro: (nextMode?: PomodoroMode) => void;
+  onStartTaskFocus: (trackId: string, taskId: string) => void;
 }
 
 export function TodayView({
@@ -31,6 +42,12 @@ export function TodayView({
   enrollments,
   roadmaps,
   todayLog,
+  pomodoro,
+  secondsLeft,
+  onUpdatePomodoro,
+  onTogglePomodoro,
+  onResetPomodoro,
+  onStartTaskFocus,
 }: TodayViewProps) {
   const t = useTranslations("today");
   const packs = getAllTrackPacks();
@@ -47,87 +64,31 @@ export function TodayView({
     profile.adaptiveMode ?? true,
   );
 
-  // Pomodoro state
-  const focusDefaultSec = (profile.pomodoroMinutes ?? 25) * 60;
-  const breakDefaultSec = (profile.breakMinutes ?? 5) * 60;
-
-  const [mode, setMode] = useState<"focus" | "break">("focus");
-  const [secondsLeft, setSecondsLeft] = useState<number>(focusDefaultSec);
-  const [running, setRunning] = useState(false);
-  const [selectedTrackId, setSelectedTrackId] = useState<string>(
-    scheduled[0]?.trackId ?? packs[0]?.track.id ?? "ielts",
-  );
-  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(
-    scheduled[0]?.task.id ?? null,
-  );
-  const [pomoNote, setPomoNote] = useState("");
-  const [wakeLockActive, setWakeLockActive] = useState(false);
-  const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
-
   // Quick manual log state
   const [manualTrackId, setManualTrackId] = useState<string>(packs[0]?.track.id ?? "ielts");
   const [manualMinutes, setManualMinutes] = useState<number>(25);
   const [manualNote, setManualNote] = useState<string>("");
 
-  useEffect(() => {
-    if (!running) return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setRunning(false);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [running]);
-
-  useEffect(() => {
-    if (!running || !wakeLockActive) {
-      if (wakeLockRef.current) {
-        void wakeLockRef.current.release();
-        wakeLockRef.current = null;
-      }
-      return;
-    }
-    const nav = navigator as Navigator & {
-      wakeLock?: { request: (type: "screen") => Promise<{ release: () => Promise<void> }> };
-    };
-    if (nav.wakeLock) {
-      void nav.wakeLock
-        .request("screen")
-        .then((sentinel) => {
-          wakeLockRef.current = sentinel;
-        })
-        .catch(() => undefined);
-    }
-    return () => {
-      if (wakeLockRef.current) {
-        void wakeLockRef.current.release();
-        wakeLockRef.current = null;
-      }
-    };
-  }, [running, wakeLockActive]);
-
-  const minsDisplay = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
-  const secsDisplay = String(secondsLeft % 60).padStart(2, "0");
+  const focusDefaultSec = (profile.pomodoroMinutes ?? 25) * 60;
+  const breakDefaultSec = (profile.breakMinutes ?? 5) * 60;
+  const clockFormatted = formatClockSeconds(secondsLeft);
 
   const handleSavePomodoro = async () => {
-    const totalSec = mode === "focus" ? focusDefaultSec : breakDefaultSec;
-    const elapsedMin = Math.max(1, Math.round((totalSec - secondsLeft) / 60) || (profile.pomodoroMinutes ?? 25));
+    const totalSec = pomodoro.mode === "focus" ? focusDefaultSec : breakDefaultSec;
+    const elapsedMin = Math.max(
+      1,
+      Math.round((totalSec - secondsLeft) / 60) || (profile.pomodoroMinutes ?? 25),
+    );
     await logStudySession({
-      trackId: selectedTrackId,
-      taskId: selectedTaskId,
+      trackId: pomodoro.selectedTrackId,
+      taskId: pomodoro.selectedTaskId,
       durationMinutes: elapsedMin,
       mode: "pomodoro",
-      notes: pomoNote.trim(),
+      notes: pomodoro.pomoNote.trim(),
       profile,
     });
-    setRunning(false);
-    setSecondsLeft(focusDefaultSec);
-    setMode("focus");
-    setPomoNote("");
+    onResetPomodoro("focus");
+    onUpdatePomodoro({ pomoNote: "" });
   };
 
   const handleManualSubmit = async (e: React.FormEvent) => {
@@ -194,13 +155,7 @@ export function TodayView({
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => {
-                            setSelectedTrackId(trackId);
-                            setSelectedTaskId(task.id);
-                            setMode("focus");
-                            setSecondsLeft(focusDefaultSec);
-                            setRunning(true);
-                          }}
+                          onClick={() => onStartTaskFocus(trackId, task.id)}
                           className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--color-secondary)] px-3 text-xs font-semibold text-[var(--color-on-secondary)] hover:opacity-90"
                         >
                           <Play className="h-3.5 w-3.5" aria-hidden="true" />
@@ -321,13 +276,9 @@ export function TodayView({
               <div className="flex gap-1 rounded-lg bg-[var(--color-muted)] p-1 text-xs">
                 <button
                   type="button"
-                  onClick={() => {
-                    setRunning(false);
-                    setMode("focus");
-                    setSecondsLeft(focusDefaultSec);
-                  }}
+                  onClick={() => onResetPomodoro("focus")}
                   className={`min-h-[32px] cursor-pointer rounded-md px-2.5 font-medium ${
-                    mode === "focus"
+                    pomodoro.mode === "focus"
                       ? "bg-[var(--color-card)] text-[var(--color-foreground)] shadow-xs"
                       : "text-[var(--color-muted-foreground)]"
                   }`}
@@ -336,13 +287,9 @@ export function TodayView({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setRunning(false);
-                    setMode("break");
-                    setSecondsLeft(breakDefaultSec);
-                  }}
+                  onClick={() => onResetPomodoro("break")}
                   className={`min-h-[32px] cursor-pointer rounded-md px-2.5 font-medium ${
-                    mode === "break"
+                    pomodoro.mode === "break"
                       ? "bg-[var(--color-card)] text-[var(--color-foreground)] shadow-xs"
                       : "text-[var(--color-muted-foreground)]"
                   }`}
@@ -357,15 +304,15 @@ export function TodayView({
                 data-testid="pomodoro-clock"
                 className="font-mono text-5xl font-bold tracking-tight tabular-nums"
               >
-                {minsDisplay}:{secsDisplay}
+                {clockFormatted}
               </div>
             </div>
 
             <div className="space-y-3">
               <select
                 aria-label={t("trackLabel")}
-                value={selectedTrackId}
-                onChange={(e) => setSelectedTrackId(e.target.value)}
+                value={pomodoro.selectedTrackId}
+                onChange={(e) => onUpdatePomodoro({ selectedTrackId: e.target.value })}
                 className="min-h-[44px] w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-sm"
               >
                 {packs.map((p) => (
@@ -377,8 +324,8 @@ export function TodayView({
 
               <input
                 type="text"
-                value={pomoNote}
-                onChange={(e) => setPomoNote(e.target.value)}
+                value={pomodoro.pomoNote}
+                onChange={(e) => onUpdatePomodoro({ pomoNote: e.target.value })}
                 placeholder={t("notesPlaceholder")}
                 className="min-h-[44px] w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-sm"
               />
@@ -386,8 +333,8 @@ export function TodayView({
               <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-xs text-[var(--color-muted-foreground)]">
                 <input
                   type="checkbox"
-                  checked={wakeLockActive}
-                  onChange={(e) => setWakeLockActive(e.target.checked)}
+                  checked={pomodoro.wakeLockActive}
+                  onChange={(e) => onUpdatePomodoro({ wakeLockActive: e.target.checked })}
                   className="h-4 w-4 accent-[var(--color-primary)]"
                 />
                 <span>{t("wakeLock")}</span>
@@ -397,10 +344,10 @@ export function TodayView({
                 <button
                   type="button"
                   data-testid="pomodoro-toggle"
-                  onClick={() => setRunning((r) => !r)}
+                  onClick={onTogglePomodoro}
                   className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 text-sm font-semibold text-[var(--color-on-primary)] hover:opacity-95"
                 >
-                  {running ? (
+                  {pomodoro.running ? (
                     <>
                       <Pause className="h-4 w-4" aria-hidden="true" />
                       <span>{t("pause")}</span>
@@ -415,10 +362,7 @@ export function TodayView({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setRunning(false);
-                    setSecondsLeft(mode === "focus" ? focusDefaultSec : breakDefaultSec);
-                  }}
+                  onClick={() => onResetPomodoro()}
                   aria-label={t("reset")}
                   className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-[var(--color-border)] px-3 hover:bg-[var(--color-muted)]"
                 >

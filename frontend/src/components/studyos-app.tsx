@@ -1,13 +1,25 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
-import { BarChart3, BookMarked, Bot, CalendarCheck, ClipboardCheck, Code2, Compass, FileText, HelpCircle, Languages, Layers, Menu, Moon, Search, Settings, Sparkles, Sun, X } from "lucide-react";
+import { BarChart3, BookMarked, Bot, CalendarCheck, ClipboardCheck, Code2, Compass, FileText, HelpCircle, Languages, Layers, Menu, Moon, Search, Settings, Sparkles, Sun, Timer, X } from "lucide-react";
 import enMessages from "../../messages/en.json";
 import viMessages from "../../messages/vi.json";
 import { getStudyDate } from "@/lib/dates";
 import { db, loadPreference, savePreference } from "@/lib/db";
+import {
+  computeRemainingSeconds,
+  createInitialPomodoroState,
+  formatClockSeconds,
+  loadPersistedPomodoro,
+  pausePomodoro,
+  resetPomodoro,
+  savePersistedPomodoro,
+  startPomodoro,
+  type PomodoroMode,
+  type PomodoroState,
+} from "@/lib/pomodoro";
 import {
   DEFAULT_PREFERENCES,
   normalizeLocale,
@@ -63,6 +75,10 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   const [cmdOpen, setCmdOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [pomodoro, setPomodoro] = useState<PomodoroState>(() => createInitialPomodoroState(25, "ielts"));
+  const [pomoHydrated, setPomoHydrated] = useState(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
 
   const onboardingState = useLiveQuery(async () => {
     if (!db) return { loaded: true, onboarded: true };
@@ -100,6 +116,96 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
 
   const todayDate = getStudyDate(new Date(), profile.timezone, profile.dayCutoffHour);
   const todayLog = logs.find((l) => l.date === todayDate);
+
+  // Hydrate Pomodoro from localStorage once on mount so reload/tab-switch preserves running timer
+  useEffect(() => {
+    const loaded = loadPersistedPomodoro(25, "ielts");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate client-only wall-clock timer without SSR mismatch
+    setPomodoro(loaded);
+    setNowMs(Date.now());
+    setPomoHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!pomoHydrated) return;
+    savePersistedPomodoro(pomodoro);
+  }, [pomodoro, pomoHydrated]);
+
+  useEffect(() => {
+    if (!pomodoro.running) return;
+    const handle = window.setInterval(() => {
+      const ts = Date.now();
+      setNowMs(ts);
+      setPomodoro((prev) => {
+        if (!prev.running) return prev;
+        if (computeRemainingSeconds(prev, ts) <= 0) {
+          return { ...prev, running: false, pausedSecondsLeft: 0, targetEndMs: null };
+        }
+        return prev;
+      });
+    }, 500);
+    return () => window.clearInterval(handle);
+  }, [pomodoro.running]);
+
+  useEffect(() => {
+    if (!pomodoro.running || !pomodoro.wakeLockActive) {
+      if (wakeLockRef.current) {
+        void wakeLockRef.current.release();
+        wakeLockRef.current = null;
+      }
+      return;
+    }
+    const nav = navigator as Navigator & {
+      wakeLock?: { request: (type: "screen") => Promise<{ release: () => Promise<void> }> };
+    };
+    if (nav.wakeLock) {
+      void nav.wakeLock
+        .request("screen")
+        .then((sentinel) => {
+          wakeLockRef.current = sentinel;
+        })
+        .catch(() => undefined);
+    }
+    return () => {
+      if (wakeLockRef.current) {
+        void wakeLockRef.current.release();
+        wakeLockRef.current = null;
+      }
+    };
+  }, [pomodoro.running, pomodoro.wakeLockActive]);
+
+  const pomoSecondsLeft = computeRemainingSeconds(pomodoro, nowMs);
+
+  const handleTogglePomodoro = () => {
+    const ts = Date.now();
+    setNowMs(ts);
+    setPomodoro((prev) => (prev.running ? pausePomodoro(prev, ts) : startPomodoro(prev, ts)));
+  };
+
+  const handleResetPomodoro = (nextMode?: PomodoroMode) => {
+    const modeToSet = nextMode ?? pomodoro.mode;
+    const secs =
+      modeToSet === "focus"
+        ? (profile.pomodoroMinutes ?? 25) * 60
+        : (profile.breakMinutes ?? 5) * 60;
+    setPomodoro((prev) => resetPomodoro(prev, modeToSet, secs));
+  };
+
+  const handleStartTaskFocus = (trackId: string, taskId: string) => {
+    const ts = Date.now();
+    setNowMs(ts);
+    const focusSecs = (profile.pomodoroMinutes ?? 25) * 60;
+    setPomodoro((prev) =>
+      startPomodoro(
+        {
+          ...resetPomodoro(prev, "focus", focusSecs),
+          selectedTrackId: trackId,
+          selectedTaskId: taskId,
+        },
+        ts,
+      ),
+    );
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -252,6 +358,18 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
             </button>
 
             <div className="flex items-center gap-2">
+              {pomodoro.running && activeTab !== "today" ? (
+                <button
+                  type="button"
+                  data-testid="topbar-pomodoro-pill"
+                  onClick={() => setActiveTab("today")}
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-secondary)] px-3 font-mono text-xs font-semibold text-[var(--color-on-secondary)]"
+                >
+                  <Timer className="h-3.5 w-3.5 text-[var(--color-primary)]" aria-hidden="true" />
+                  <span>{formatClockSeconds(pomoSecondsLeft)}</span>
+                </button>
+              ) : null}
+
               <button
                 type="button"
                 data-testid="shortcuts-open-btn"
@@ -309,6 +427,12 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
               enrollments={enrollments}
               roadmaps={roadmapsByTrack}
               todayLog={todayLog}
+              pomodoro={pomodoro}
+              secondsLeft={pomoSecondsLeft}
+              onUpdatePomodoro={(patch) => setPomodoro((prev) => ({ ...prev, ...patch }))}
+              onTogglePomodoro={handleTogglePomodoro}
+              onResetPomodoro={handleResetPomodoro}
+              onStartTaskFocus={handleStartTaskFocus}
             />
           ) : null}
 
