@@ -29,8 +29,9 @@ import {
   type Locale,
   type ThemeMode,
 } from "@/lib/preferences";
-import { DEFAULT_PROFILE } from "@/lib/store";
-import type { Profile, RoadmapData } from "@/types/generated";
+import { DEFAULT_PROFILE, updateMilestoneStatus } from "@/lib/store";
+import { resolveTaskStudyAction } from "@/lib/studyLaunch";
+import type { Profile, RoadmapData, RoadmapTaskTemplate } from "@/types/generated";
 import { StudyOSErrorBoundary } from "./error-boundary";
 import { CommandPalette, type CommandItem } from "./views/command-palette";
 import { DashboardView } from "./views/dashboard-view";
@@ -75,6 +76,12 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   const [cmdOpen, setCmdOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [launchPractice, setLaunchPractice] = useState<{
+    mode: "python" | "ielts";
+    exerciseId?: string;
+    nonce: number;
+  }>({ mode: "python", nonce: 0 });
+  const [launchFlashTrack, setLaunchFlashTrack] = useState<string | undefined>(undefined);
   const [pomodoro, setPomodoro] = useState<PomodoroState>(() => createInitialPomodoroState(25, "ielts"));
   const [pomoHydrated, setPomoHydrated] = useState(false);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
@@ -205,6 +212,31 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
         ts,
       ),
     );
+  };
+
+  const handleLaunchTask = (trackId: string, task: RoadmapTaskTemplate) => {
+    const existing = roadmapsByTrack[trackId]?.milestones?.find(
+      (m) => m.taskId === task.id && !m.deleted,
+    );
+    if (!existing || existing.status === "pending") {
+      void updateMilestoneStatus(trackId, task.id, "in_progress", profile);
+    }
+    const target = resolveTaskStudyAction(trackId, task);
+    if (target.kind === "flashcards") {
+      setLaunchFlashTrack(target.trackId);
+      setActiveTab("flashcards");
+      return;
+    }
+    if (target.kind === "practice") {
+      setLaunchPractice((prev) => ({
+        mode: target.mode,
+        exerciseId: target.exerciseId,
+        nonce: prev.nonce + 1,
+      }));
+      setActiveTab("practice");
+      return;
+    }
+    setActiveTab("placement");
   };
 
   useEffect(() => {
@@ -433,6 +465,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
               onTogglePomodoro={handleTogglePomodoro}
               onResetPomodoro={handleResetPomodoro}
               onStartTaskFocus={handleStartTaskFocus}
+              onLaunchTask={handleLaunchTask}
             />
           ) : null}
 
@@ -449,20 +482,33 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
           ) : null}
 
           {activeTab === "roadmap" ? (
-            <RoadmapView locale={locale} profile={profile} roadmaps={roadmapsByTrack} />
+            <RoadmapView
+              locale={locale}
+              profile={profile}
+              roadmaps={roadmapsByTrack}
+              onLaunchTask={handleLaunchTask}
+            />
           ) : null}
 
           {activeTab === "flashcards" ? (
-            <FlashcardsView locale={locale} decks={decks} />
+            <FlashcardsView
+              key={launchFlashTrack ?? "default"}
+              locale={locale}
+              decks={decks}
+              initialTrackId={launchFlashTrack}
+            />
           ) : null}
 
           {activeTab === "notes" ? <NotesView locale={locale} notes={notes} /> : null}
 
           {activeTab === "practice" ? (
             <PracticeView
+              key={`${launchPractice.mode}-${launchPractice.exerciseId ?? "first"}-${launchPractice.nonce}`}
               locale={locale}
               profile={profile}
               submissions={practiceSubmissions}
+              initialMode={launchPractice.nonce > 0 ? launchPractice.mode : undefined}
+              initialExerciseId={launchPractice.nonce > 0 ? launchPractice.exerciseId : undefined}
             />
           ) : null}
 

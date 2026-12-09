@@ -65,7 +65,7 @@
             "en": "British Council LearnEnglish"
           },
           "type": "website",
-          "url": "https://learnenglish.britishcouncil.org/",
+          "url": "https://learnenglish.britishcouncil.org/grammar",
           "level": "A2-C1",
           "free": true,
           "language": "en",
@@ -119,7 +119,7 @@
             "en": "BBC Learning English"
           },
           "type": "website",
-          "url": "https://www.bbc.co.uk/learningenglish/",
+          "url": "https://www.bbc.co.uk/learningenglish/english/features/pronunciation",
           "level": "A2-B2",
           "free": true,
           "language": "en",
@@ -1029,6 +1029,188 @@
       }
     ],
     "exercises": [
+      {
+        "schemaVersion": 1,
+        "id": "ielts-w1-ipa-phonetics",
+        "trackId": "ielts",
+        "kind": "ielts-reading",
+        "title": {
+          "vi": "Tuần 1 · Phát âm IPA & Trọng âm từ cốt lõi",
+          "en": "Week 1 · IPA Sounds & Core Word Stress"
+        },
+        "instructions": {
+          "vi": "Đọc tóm tắt quy tắc phiên âm IPA & trọng âm dưới đây rồi làm 4 câu hỏi luyện phản xạ phát âm (dùng kèm nút Nghe hoặc kiểm tra từ vựng).",
+          "en": "Review the IPA & word stress summary below, then complete the 4 diagnostic pronunciation items."
+        },
+        "level": "A2",
+        "estMinutes": 15,
+        "passage": "Tóm tắt IPA & Trọng âm cốt lõi cho IELTS:\n1) Nguyên âm ngắn vs. dài: /ɪ/ (ship, live) khác /iː/ (sheep, leave); /ʊ/ (full) khác /uː/ (fool). Trong Listening Part 1–2, kéo dài đúng nguyên âm giúp phân biệt từ dễ nhầm.\n2) Cặp âm dễ sai của người Việt: /θ/ (think — đặt đầu lưỡi giữa hai hàm răng, thổi hơi) vs. /ð/ (this — rung dây thanh); âm cuối /s/, /z/, /t/, /d/ không được nuốt.\n3) Quy tắc trọng âm nhanh:\n   • Danh từ & Tính từ 2 âm tiết thường nhấn âm 1: PREsent (món quà), REcord (bản ghi), CLEVer.\n   • Động từ 2 âm tiết thường nhấn âm 2: preSENT (trình bày), reCORD (ghi âm), proDUCE.\n   • Từ kết thúc bằng -tion / -sion / -ic nhấn ngay âm tiết TRƯỚC đuôi đó: inforMAtion, ecoNOmic.",
+        "questions": [
+          {
+            "id": "ipa-q1",
+            "prompt": {
+              "vi": "Từ nào có phần gạch chân phát âm là nguyên âm dài /iː/?",
+              "en": "Which word contains the long vowel /iː/?"
+            },
+            "options": [
+              "bit (/bɪt/)",
+              "sheet (/ʃiːt/)",
+              "sit (/sɪt/)",
+              "live (/lɪv/)"
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "vi": "'sheet' /ʃiːt/ là nguyên âm dài /iː/; các từ còn lại dùng nguyên âm ngắn /ɪ/.",
+              "en": "'sheet' uses the long vowel /iː/, whereas the others use short /ɪ/."
+            }
+          },
+          {
+            "id": "ipa-q2",
+            "prompt": {
+              "vi": "Trong câu 'I want to preSENT my project', trọng âm của 'present' rơi vào âm tiết nào?",
+              "en": "In 'I want to preSENT my project', which syllable carries primary stress?"
+            },
+            "options": [
+              "Âm tiết 1 (vì là danh từ)",
+              "Âm tiết 2 (vì là động từ 2 âm tiết)",
+              "Nhấn đều cả hai âm tiết",
+              "Không có trọng âm"
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "vi": "Động từ 2 âm tiết thường nhấn âm 2 (/prɪˈzent/), còn danh từ 'a PREsent' nhấn âm 1 (/ˈprez.ənt/).",
+              "en": "Two-syllable verbs typically take second-syllable stress (/prɪˈzent/), unlike the noun /ˈprez.ənt/."
+            }
+          },
+          {
+            "id": "ipa-q3",
+            "prompt": {
+              "vi": "Từ 'economic' (tính từ đuôi -ic) có trọng âm rơi vào âm tiết thứ mấy?",
+              "en": "Which syllable is stressed in 'economic'?"
+            },
+            "options": [
+              "Âm 1 (E-co-nom-ic)",
+              "Âm 2 (e-CO-nom-ic)",
+              "Âm 3 (e-co-NOM-ic)",
+              "Âm 4 (e-co-nom-IC)"
+            ],
+            "correctIndex": 2,
+            "explanation": {
+              "vi": "Quy tắc đuôi -ic: nhấn ngay âm tiết liền trước -ic → /ˌiː.kəˈnɒm.ɪk/ (âm 3).",
+              "en": "Words ending in -ic stress the syllable right before -ic: e-co-NOM-ic."
+            }
+          },
+          {
+            "id": "ipa-q4",
+            "prompt": {
+              "vi": "Đuôi '-ed' trong động từ 'worked' và 'watched' được phát âm là âm gì?",
+              "en": "How is the '-ed' ending pronounced in 'worked' and 'watched'?"
+            },
+            "options": [
+              "/t/ (sau âm vô thanh /k/, /tʃ/)",
+              "/d/",
+              "/ɪd/",
+              "/z/"
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "vi": "Sau phụ âm vô thanh (/k/, /p/, /f/, /s/, /ʃ/, /tʃ/), đuôi -ed đọc là /t/.",
+              "en": "After voiceless consonants (/k/, /tʃ/), -ed is pronounced /t/."
+            }
+          }
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "ielts-w1-grammar-tenses",
+        "trackId": "ielts",
+        "kind": "ielts-reading",
+        "title": {
+          "vi": "Tuần 1 · Các thì cốt lõi & Hòa hợp Chủ ngữ - Động từ",
+          "en": "Week 1 · Core Tenses & Subject-Verb Agreement"
+        },
+        "instructions": {
+          "vi": "Ôn nhanh 4 quy tắc ngữ pháp nền tảng giúp tránh lỗi mất điểm Writing & Speaking, sau đó chọn đáp án đúng cho 4 câu dưới đây.",
+          "en": "Review the 4 core grammar rules below to avoid band-lowering mistakes in Writing/Speaking, then answer the 4 questions."
+        },
+        "level": "A2",
+        "estMinutes": 20,
+        "passage": "Ngữ pháp nền tảng cho IELTS Writing & Speaking:\n1) Present Perfect vs. Past Simple:\n   • Past Simple (V2/ed): sự việc ĐÃ kết thúc ở mốc quá khứ rõ ràng (in 2015, last year) → thường dùng trong Task 1 biểu đồ quá khứ.\n   • Present Perfect (have/has + V3): xu hướng kéo dài TỪ quá khứ đến HIỆN TẠI hoặc chưa rõ thời điểm (since 2020, over the past decade).\n2) Hòa hợp Chủ ngữ – Động từ (S-V Agreement):\n   • Cụm giới từ giữa chủ ngữ và động từ KHÔNG đổi số của chủ ngữ: 'The number of students HAS increased' (chủ ngữ chính là 'The number' số ít), còn 'A number of students HAVE...' (số nhiều).\n   • Danh động từ (V-ing) làm chủ ngữ luôn chia ĐỘNG TỪ SỐ ÍT: 'Learning Python daily IMPROVES problem-solving skills.'",
+        "questions": [
+          {
+            "id": "gr-q1",
+            "prompt": {
+              "vi": "Điền động từ đúng: 'Between 2010 and 2020, car ownership _____ steadily.'",
+              "en": "Choose the right verb: 'Between 2010 and 2020, car ownership _____ steadily.'"
+            },
+            "options": [
+              "rises",
+              "rose",
+              "has risen",
+              "was rise"
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "vi": "Mốc 'Between 2010 and 2020' đã chấm dứt hoàn toàn trong quá khứ → dùng Quá khứ đơn 'rose'.",
+              "en": "'Between 2010 and 2020' is a finished past timeframe, requiring Past Simple ('rose')."
+            }
+          },
+          {
+            "id": "gr-q2",
+            "prompt": {
+              "vi": "Chọn câu đúng ngữ pháp:",
+              "en": "Which sentence has correct subject-verb agreement?"
+            },
+            "options": [
+              "The number of remote workers have grown rapidly.",
+              "The number of remote workers has grown rapidly.",
+              "A number of remote worker has grown rapidly.",
+              "The numbers of remote workers has grown rapidly."
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "vi": "'The number of + N số nhiều' có chủ ngữ chính là 'The number' (số ít) → chia 'has grown'.",
+              "en": "'The number of + plural noun' takes a singular verb ('has grown')."
+            }
+          },
+          {
+            "id": "gr-q3",
+            "prompt": {
+              "vi": "Điền dạng đúng: 'Practicing listening every morning _____ confidence over time.'",
+              "en": "Choose the correct verb: 'Practicing listening every morning _____ confidence over time.'"
+            },
+            "options": [
+              "build",
+              "are building",
+              "builds",
+              "were built"
+            ],
+            "correctIndex": 2,
+            "explanation": {
+              "vi": "Chủ ngữ là cụm danh động từ ('Practicing ...') luôn chia động từ số ít → 'builds'.",
+              "en": "A gerund phrase subject ('Practicing ...') takes a singular verb ('builds')."
+            }
+          },
+          {
+            "id": "gr-q4",
+            "prompt": {
+              "vi": "Câu nào dùng đúng thì cho xu hướng kéo dài tới hiện tại?",
+              "en": "Which sentence correctly expresses an ongoing trend up to the present?"
+            },
+            "options": [
+              "Urban temperatures increased significantly since 2000.",
+              "Urban temperatures have increased significantly since 2000.",
+              "Urban temperatures increase since 2000.",
+              "Urban temperatures are increase since 2000."
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "vi": "Có 'since 2000' (kéo dài từ quá khứ tới hiện tại) → dùng Hiện tại hoàn thành ('have increased').",
+              "en": "'Since 2000' connects past to present, requiring Present Perfect ('have increased')."
+            }
+          }
+        ]
+      },
       {
         "schemaVersion": 1,
         "id": "ielts-reading-urban-microclimates",

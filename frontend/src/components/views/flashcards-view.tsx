@@ -18,11 +18,18 @@ import type { FlashcardDeck } from "@/types/generated";
 interface FlashcardsViewProps {
   locale: Locale;
   decks: FlashcardDeck[];
+  initialTrackId?: string;
 }
 
-export function FlashcardsView({ locale, decks }: FlashcardsViewProps) {
+export function FlashcardsView({ locale, decks, initialTrackId }: FlashcardsViewProps) {
   const t = useTranslations("flashcards");
-  const [selectedDeckId, setSelectedDeckId] = useState<string>(decks[0]?.deckId ?? "ielts-awl-core");
+  const [selectedDeckId, setSelectedDeckId] = useState<string>(() => {
+    if (initialTrackId) {
+      const match = decks.find((d) => d.trackId === initialTrackId);
+      if (match) return match.deckId;
+    }
+    return decks[0]?.deckId ?? "ielts-awl-core";
+  });
   const [revealed, setRevealed] = useState(false);
   const [adding, setAdding] = useState(false);
   const [front, setFront] = useState("");

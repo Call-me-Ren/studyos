@@ -42,9 +42,13 @@
     "title": "Hôm nay",
     "budget": "Ngân sách: {logged} / {budget} phút",
     "tasksHeading": "Nhiệm vụ hôm nay",
+    "howToStudyHint": "Cách học chuẩn: Bấm Bắt đầu Pomodoro tính giờ → bấm Học ngay trên nhiệm vụ để mở thẳng bài học trong app (đồng hồ vẫn chạy nền khi đổi tab) → xong quay lại Lưu phiên.",
+    "studyNow": "Học ngay",
     "emptyTasks": "Bạn đã hoàn thành toàn bộ nhiệm vụ hiện có hoặc chưa chọn lộ trình!",
     "startFocus": "Bắt đầu Pomodoro",
     "markDone": "Hoàn thành",
+    "completedUndoHeading": "Mục đã xong / đã bỏ qua (bấm để đưa lại về Chờ học)",
+    "reopenPending": "Đặt lại Chờ học",
     "weekLabel": "Tuần {week}",
     "minutesUnit": "{mins} phút",
     "pomodoroTitle": "Pomodoro Tập Trung",
@@ -99,6 +103,8 @@
       "done": "Hoàn thành",
       "skipped": "Đã vượt qua"
     },
+    "studyNow": "Học ngay",
+    "externalRef": "Tham khảo ngoài",
     "resources": "Tài nguyên"
   },
   "placement": {

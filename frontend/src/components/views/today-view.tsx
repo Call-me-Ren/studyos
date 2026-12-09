@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
+  BookOpen,
   Check,
   CheckCircle2,
   Pause,
@@ -20,7 +21,13 @@ import type { Locale } from "@/lib/preferences";
 import { scheduleTodayTasks } from "@/lib/scheduler";
 import { logStudySession, updateMilestoneStatus } from "@/lib/store";
 import { getAllTrackPacks } from "@/lib/tracks";
-import type { DailyLog, Enrollment, Profile, RoadmapData } from "@/types/generated";
+import type {
+  DailyLog,
+  Enrollment,
+  Profile,
+  RoadmapData,
+  RoadmapTaskTemplate,
+} from "@/types/generated";
 
 interface TodayViewProps {
   locale: Locale;
@@ -34,6 +41,7 @@ interface TodayViewProps {
   onTogglePomodoro: () => void;
   onResetPomodoro: (nextMode?: PomodoroMode) => void;
   onStartTaskFocus: (trackId: string, taskId: string) => void;
+  onLaunchTask?: (trackId: string, task: RoadmapTaskTemplate) => void;
 }
 
 export function TodayView({
@@ -48,6 +56,7 @@ export function TodayView({
   onTogglePomodoro,
   onResetPomodoro,
   onStartTaskFocus,
+  onLaunchTask,
 }: TodayViewProps) {
   const t = useTranslations("today");
   const packs = getAllTrackPacks();
@@ -72,6 +81,19 @@ export function TodayView({
   const focusDefaultSec = (profile.pomodoroMinutes ?? 25) * 60;
   const breakDefaultSec = (profile.breakMinutes ?? 5) * 60;
   const clockFormatted = formatClockSeconds(secondsLeft);
+
+  const completedMilestones = packs.flatMap((pack) => {
+    const rm = roadmaps[pack.track.id];
+    const doneIds = new Set(
+      (rm?.milestones ?? [])
+        .filter((m) => !m.deleted && (m.status === "done" || m.status === "skipped"))
+        .map((m) => m.taskId),
+    );
+    const allTasks = pack.roadmapTemplate?.phases.flatMap((p) => p.weeks.flatMap((w) => w.tasks)) ?? [];
+    return allTasks
+      .filter((task) => doneIds.has(task.id))
+      .map((task) => ({ trackId: pack.track.id, task }));
+  }).slice(0, 4);
 
   const handleSavePomodoro = async () => {
     const totalSec = pomodoro.mode === "focus" ? focusDefaultSec : breakDefaultSec;
@@ -116,6 +138,10 @@ export function TodayView({
         </span>
       </div>
 
+      <p className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-2.5 text-xs text-[var(--color-muted-foreground)]">
+        {t("howToStudyHint")}
+      </p>
+
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Scheduled Tasks + Manual Log + Sessions */}
         <div className="space-y-6 lg:col-span-7">
@@ -152,7 +178,18 @@ export function TodayView({
                         <p className="text-sm font-medium">{task.title[locale]}</p>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {onLaunchTask ? (
+                          <button
+                            type="button"
+                            data-testid={`today-launch-${task.id}`}
+                            onClick={() => onLaunchTask(trackId, task)}
+                            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3 text-xs font-semibold text-[var(--color-on-primary)] hover:opacity-95"
+                          >
+                            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{t("studyNow")}</span>
+                          </button>
+                        ) : null}
                         <button
                           type="button"
                           onClick={() => onStartTaskFocus(trackId, task.id)}
@@ -235,6 +272,35 @@ export function TodayView({
               {t("addLog")}
             </button>
           </form>
+
+          {completedMilestones.length > 0 ? (
+            <section className="space-y-2">
+              <h3 className="text-sm font-semibold text-[var(--color-muted-foreground)]">
+                {t("completedUndoHeading")}
+              </h3>
+              <ul className="space-y-2">
+                {completedMilestones.map(({ trackId, task }) => (
+                  <li
+                    key={task.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-2 text-xs"
+                  >
+                    <span className="truncate font-medium">
+                      [{trackId.toUpperCase()}] {task.title[locale]}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void updateMilestoneStatus(trackId, task.id, "pending", profile)
+                      }
+                      className="min-h-[34px] shrink-0 cursor-pointer rounded-md border border-[var(--color-border)] px-2.5 font-semibold hover:bg-[var(--color-muted)]"
+                    >
+                      {t("reopenPending")}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {/* Today's sessions list */}
           <section className="space-y-2">

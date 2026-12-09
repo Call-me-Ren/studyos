@@ -42,9 +42,13 @@
     "title": "Today",
     "budget": "Budget: {logged} / {budget} min",
     "tasksHeading": "Today's Tasks",
+    "howToStudyHint": "Quick guide: Start Pomodoro to track time → click Study Now on any task to open the lesson inside StudyOS (the clock keeps running across tabs) → return to Save Session.",
+    "studyNow": "Study Now",
     "emptyTasks": "All scheduled tasks are complete or no track is active yet!",
     "startFocus": "Start Pomodoro",
     "markDone": "Mark done",
+    "completedUndoHeading": "Completed milestones (tap to reopen as Pending)",
+    "reopenPending": "Set Pending",
     "weekLabel": "Week {week}",
     "minutesUnit": "{mins} min",
     "pomodoroTitle": "Pomodoro Focus",
@@ -99,6 +103,8 @@
       "done": "Done",
       "skipped": "Skipped"
     },
+    "studyNow": "Study Now",
+    "externalRef": "External ref",
     "resources": "Resources"
   },
   "placement": {
