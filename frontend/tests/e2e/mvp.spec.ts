@@ -134,7 +134,13 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("onboarding-start").click();
     await expect(page.getByTestId("onboarding-modal")).toBeHidden();
 
-    // 2. Pomodoro Log
+    // 2. Pomodoro stays running across tab switches + Log
+    await page.getByTestId("pomodoro-toggle").click();
+    await expect(page.getByTestId("pomodoro-clock")).not.toHaveText("25:00", { timeout: 3000 });
+    await openTab(page, isMobile, "flashcards");
+    await expect(page.getByTestId("topbar-pomodoro-pill")).toBeVisible();
+    await page.getByTestId("topbar-pomodoro-pill").click();
+    await expect(page.getByTestId("pomodoro-clock")).not.toHaveText("25:00");
     await page.getByTestId("pomodoro-save").click();
     await expect(page.getByTestId("today-budget-pill")).toContainText("25 / 90");
 
