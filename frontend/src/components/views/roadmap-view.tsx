@@ -36,7 +36,11 @@ export function RoadmapView({ locale, profile, roadmaps, onLaunchTask }: Roadmap
   const rm = roadmaps[activePack.track.id];
   const statusMap = new Map<string, MilestoneState>();
   for (const m of rm?.milestones ?? []) {
-    if (!m.deleted) statusMap.set(m.taskId, m);
+    if (m.deleted) continue;
+    const prev = statusMap.get(m.taskId);
+    if (!prev || m.updatedAt >= prev.updatedAt) {
+      statusMap.set(m.taskId, m);
+    }
   }
 
   const allTasks =
