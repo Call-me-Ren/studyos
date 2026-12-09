@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Entries are generated from Conventional Commits by release-please.
 
+## [1.0.0] - 2026-12-09
+
+### Added
+- Accessibility & Ergonomics (WCAG 2.2 AA): skip-to-content link, `aria-current="page"` navigation landmarks, global `:focus-visible` high-contrast rings, and `?` Keyboard Shortcuts dialog (`Escape` / button toggle).
+- Resilient React `StudyOSErrorBoundary` wrapping main views so IndexedDB study data stays protected and users can recover cleanly.
+- Complete v1.0.0 documentation across `README.md`, `INSTRUCTION.md`, and `PLAN.md`.
+
 ## [0.5.0] - 2026-12-09
 
 ### Added

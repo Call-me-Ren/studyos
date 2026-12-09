@@ -3,9 +3,11 @@
 > 🇻🇳 Ứng dụng tự học **local-first**, chạy được trên **PC và điện thoại** (PWA, dùng offline), được **Antigravity (Anti)** đồng hành như một learning coach.
 > 🇬🇧 A **local-first** self-study PWA for desktop & mobile, coached by **Antigravity (Anti)**.
 
+Live PWA: <https://call-me-ren.github.io/studyos/>
+
 Lộ trình đầu tiên:
-- **IELTS**: từ trình độ thực tế (xác định qua Placement Test) → mục tiêu **6.5 – 7.0**.
-- **Python**: học lại có hệ thống → tự làm mini-project và tự nâng cấp chính StudyOS.
+- **IELTS**: từ trình độ thực tế (xác định qua Placement Test) → mục tiêu **6.5 – 7.0** (gồm FSRS Vocabulary, Reading/Listening/Writing Practice Studio, Speaking AI & Full 4-Skill Mock Exam).
+- **Python**: học lại có hệ thống → chạy code Python trực tiếp trong trình duyệt (Pyodide Web Worker + assertion tests) → tự làm mini-project và tự nâng cấp chính StudyOS.
 - **Mở rộng**: mọi môn học mới được thêm dưới dạng **Track Pack** (xem [ADR-0002](docs/adr/0002-track-packs.md)).
 
 ---
