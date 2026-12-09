@@ -1,6 +1,6 @@
 # Spec 000 — Foundation (R0)
 
-- **Status**: In progress
+- **Status**: Done
 - **Release**: R0
 - **Branch**: `chore/r0-foundation`
 - **Related**: ADR-0001, ADR-0002, ADR-0003
@@ -23,7 +23,7 @@ Establish the repository, documentation, tooling, schemas, design system and CI/
 - [x] `design-system/studyos/MASTER.md` exists with a Vietnamese-capable font pairing.
 - [x] `frontend/`: Next.js static export with `basePath=/studyos`, Tailwind, VI/EN toggle, light/dark toggle, Vitest + Playwright; lint, typecheck, test, build pass.
 - [x] `.github/workflows/ci.yml` and `deploy-pages.yml` exist.
-- [ ] GitHub repos `studyos` (public, Pages enabled) and `studyos-data` (private) exist and CI is green on GitHub.
+- [x] GitHub repos `studyos` (public, Pages enabled) and `studyos-data` (private) exist and CI is green on GitHub.
 
 ## 4. Data & schema
 Initial Pydantic models: `Localized`, `Track`, `Resource`, `ResourceList`, `RoadmapTemplate`, `Profile`, `StudySession`, `DailyLog`.
