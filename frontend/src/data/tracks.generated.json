@@ -1,0 +1,1565 @@
+[
+  {
+    "track": {
+      "schemaVersion": 1,
+      "id": "ielts",
+      "name": {
+        "vi": "Luyện thi IELTS",
+        "en": "IELTS Academic"
+      },
+      "description": {
+        "vi": "Xây nền tảng và nâng band IELTS 4 kỹ năng lên 6.5–7.0.",
+        "en": "Build English foundations and reach IELTS Band 6.5–7.0 across all four skills."
+      },
+      "color": "#0F766E",
+      "icon": "book-open",
+      "skills": [
+        "listening",
+        "reading",
+        "writing",
+        "speaking",
+        "grammar",
+        "vocabulary"
+      ],
+      "levels": [
+        "A2",
+        "B1",
+        "B2",
+        "C1"
+      ],
+      "modules": [
+        "quiz",
+        "flashcards",
+        "notes",
+        "ielts-writing",
+        "ielts-speaking",
+        "timed-reading"
+      ]
+    },
+    "resources": {
+      "schemaVersion": 1,
+      "trackId": "ielts",
+      "resources": [
+        {
+          "id": "ielts-org",
+          "title": {
+            "vi": "IELTS Official — Cấu trúc đề & thông tin chính thức",
+            "en": "IELTS Official — Test Format & Sample Questions"
+          },
+          "type": "website",
+          "url": "https://ielts.org/",
+          "level": "A2-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "listening",
+            "reading",
+            "writing",
+            "speaking"
+          ]
+        },
+        {
+          "id": "bc-learnenglish",
+          "title": {
+            "vi": "British Council LearnEnglish (Ngữ pháp, Từ vựng, Nghe, Đọc)",
+            "en": "British Council LearnEnglish"
+          },
+          "type": "website",
+          "url": "https://learnenglish.britishcouncil.org/",
+          "level": "A2-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "grammar",
+            "vocabulary",
+            "listening",
+            "reading"
+          ]
+        },
+        {
+          "id": "bc-takeielts",
+          "title": {
+            "vi": "British Council Take IELTS — Đề luyện miễn phí",
+            "en": "British Council Take IELTS — Free Practice Tests"
+          },
+          "type": "website",
+          "url": "https://takeielts.britishcouncil.org/",
+          "level": "B1-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "listening",
+            "reading",
+            "writing",
+            "speaking"
+          ]
+        },
+        {
+          "id": "idp-ielts",
+          "title": {
+            "vi": "IDP IELTS — Tài liệu ôn thi chính thống",
+            "en": "IDP IELTS — Official Preparation"
+          },
+          "type": "website",
+          "url": "https://ielts.idp.com/",
+          "level": "B1-C1",
+          "free": true,
+          "language": "bilingual",
+          "skills": [
+            "listening",
+            "reading",
+            "writing",
+            "speaking"
+          ]
+        },
+        {
+          "id": "bbc-learning-english",
+          "title": {
+            "vi": "BBC Learning English — 6 Minute English & Phát âm",
+            "en": "BBC Learning English"
+          },
+          "type": "website",
+          "url": "https://www.bbc.co.uk/learningenglish/",
+          "level": "A2-B2",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "listening",
+            "vocabulary",
+            "speaking"
+          ]
+        },
+        {
+          "id": "ielts-liz",
+          "title": {
+            "vi": "IELTS Liz — Mẹo & bài mẫu Writing, Speaking",
+            "en": "IELTS Liz — Writing & Speaking Guides"
+          },
+          "type": "website",
+          "url": "https://ieltsliz.com/",
+          "level": "B1-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "writing",
+            "speaking",
+            "reading",
+            "listening"
+          ]
+        },
+        {
+          "id": "e2-ielts-yt",
+          "title": {
+            "vi": "E2 IELTS (YouTube) — Phương pháp làm bài từng dạng",
+            "en": "E2 IELTS (YouTube)"
+          },
+          "type": "video",
+          "url": "https://www.youtube.com/@E2IELTS",
+          "level": "B1-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "listening",
+            "reading",
+            "writing",
+            "speaking"
+          ]
+        },
+        {
+          "id": "ielts-advantage-yt",
+          "title": {
+            "vi": "IELTS Advantage (YouTube) — Tư duy Writing & Speaking band 7+",
+            "en": "IELTS Advantage (YouTube)"
+          },
+          "type": "video",
+          "url": "https://www.youtube.com/@Ieltsadvantage",
+          "level": "B1-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "writing",
+            "speaking"
+          ]
+        },
+        {
+          "id": "cambridge-ielts-books",
+          "title": {
+            "vi": "Bộ sách Cambridge IELTS Academic (Đề thi thật các năm)",
+            "en": "Cambridge IELTS Academic Official Practice Books"
+          },
+          "type": "book",
+          "url": "https://www.cambridge.org/elt",
+          "level": "B1-C1",
+          "free": false,
+          "language": "en",
+          "skills": [
+            "listening",
+            "reading",
+            "writing",
+            "speaking"
+          ],
+          "notes": {
+            "vi": "Nên luyện từ quyển 12 trở lên để sát đề hiện tại.",
+            "en": "Prefer volumes 12+ for current exam patterns."
+          }
+        },
+        {
+          "id": "academic-word-list",
+          "title": {
+            "vi": "Academic Word List (AWL) — 570 nhóm từ học thuật cốt lõi",
+            "en": "Academic Word List (Victoria University of Wellington)"
+          },
+          "type": "website",
+          "url": "https://www.wgtn.ac.nz/lals/resources/academicwordlist",
+          "level": "B1-C1",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "vocabulary",
+            "reading",
+            "writing"
+          ]
+        }
+      ]
+    },
+    "roadmapTemplate": {
+      "schemaVersion": 1,
+      "trackId": "ielts",
+      "phases": [
+        {
+          "id": "phase-1-foundation",
+          "title": {
+            "vi": "Giai đoạn 1: Củng cố nền tảng & Phản xạ",
+            "en": "Phase 1: Foundation & Fluency"
+          },
+          "weeks": [
+            {
+              "week": 1,
+              "title": {
+                "vi": "Tuần 1: Phát âm IPA & Ngữ pháp cốt lõi",
+                "en": "Week 1: Pronunciation IPA & Core Grammar"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w1-t1",
+                  "title": {
+                    "vi": "Ôn bảng phiên âm IPA và trọng âm từ cơ bản",
+                    "en": "Review IPA sounds and word stress patterns"
+                  },
+                  "skill": "speaking",
+                  "level": "A2",
+                  "estMinutes": 35,
+                  "resourceRefs": [
+                    "bbc-learning-english"
+                  ]
+                },
+                {
+                  "id": "ielts-w1-t2",
+                  "title": {
+                    "vi": "Hệ thống các thì & hòa hợp chủ ngữ - động từ",
+                    "en": "Consolidate core tenses and subject-verb agreement"
+                  },
+                  "skill": "grammar",
+                  "level": "A2",
+                  "estMinutes": 45,
+                  "exerciseType": "mcq",
+                  "resourceRefs": [
+                    "bc-learnenglish"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 2,
+              "title": {
+                "vi": "Tuần 2: Câu phức & Academic Word List (Nhóm 1)",
+                "en": "Week 2: Complex Sentences & Academic Word List (Set 1)"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w2-t1",
+                  "title": {
+                    "vi": "Mệnh đề quan hệ & câu điều kiện (Type 1–3, đảo ngữ)",
+                    "en": "Relative clauses and conditionals (including inversion)"
+                  },
+                  "skill": "grammar",
+                  "level": "B1",
+                  "estMinutes": 45,
+                  "exerciseType": "mcq",
+                  "resourceRefs": [
+                    "bc-learnenglish"
+                  ]
+                },
+                {
+                  "id": "ielts-w2-t2",
+                  "title": {
+                    "vi": "Học 30 từ AWL nhóm 1 và thêm vào bộ thẻ FSRS",
+                    "en": "Learn 30 AWL Sublist 1 words with FSRS"
+                  },
+                  "skill": "vocabulary",
+                  "level": "B1",
+                  "estMinutes": 30,
+                  "exerciseType": "flashcard",
+                  "resourceRefs": [
+                    "academic-word-list"
+                  ]
+                },
+                {
+                  "id": "ielts-w2-t3",
+                  "title": {
+                    "vi": "Nghe chép chính tả 2 bài BBC 6 Minute English",
+                    "en": "Dictation practice with 2 BBC 6 Minute English episodes"
+                  },
+                  "skill": "listening",
+                  "level": "B1",
+                  "estMinutes": 40,
+                  "exerciseType": "listening",
+                  "resourceRefs": [
+                    "bbc-learning-english"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 3,
+              "title": {
+                "vi": "Tuần 3: Đọc hiểu ý chính (Skimming & Scanning) & Listening Part 1–2",
+                "en": "Week 3: Skimming/Scanning & Listening Part 1–2"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w3-t1",
+                  "title": {
+                    "vi": "Luyện Listening Part 1–2 (số, tên riêng, bản đồ)",
+                    "en": "Practice Listening Part 1–2 (numbers, names, maps)"
+                  },
+                  "skill": "listening",
+                  "level": "B1",
+                  "estMinutes": 45,
+                  "exerciseType": "listening",
+                  "resourceRefs": [
+                    "bc-takeielts",
+                    "ielts-org"
+                  ]
+                },
+                {
+                  "id": "ielts-w3-t2",
+                  "title": {
+                    "vi": "Đọc 2 bài ngắn luyện kỹ năng Skimming & Scanning bấm giờ",
+                    "en": "Timed Skimming & Scanning across 2 academic passages"
+                  },
+                  "skill": "reading",
+                  "level": "B1",
+                  "estMinutes": 45,
+                  "exerciseType": "timed-reading",
+                  "resourceRefs": [
+                    "bc-learnenglish"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phase-2-skill-building",
+          "title": {
+            "vi": "Giai đoạn 2: Xây dựng kỹ năng chuyên sâu IELTS",
+            "en": "Phase 2: IELTS Skill Building"
+          },
+          "weeks": [
+            {
+              "week": 4,
+              "title": {
+                "vi": "Tuần 4: Writing Task 1 (Biểu đồ xu hướng) & Speaking Part 1",
+                "en": "Week 4: Writing Task 1 (Trends) & Speaking Part 1"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w4-t1",
+                  "title": {
+                    "vi": "Nắm cấu trúc 4 đoạn Task 1 & từ vựng mô tả tăng/giảm",
+                    "en": "Master Task 1 4-paragraph structure & trend vocabulary"
+                  },
+                  "skill": "writing",
+                  "level": "B2",
+                  "estMinutes": 50,
+                  "exerciseType": "essay",
+                  "resourceRefs": [
+                    "ielts-liz",
+                    "e2-ielts-yt"
+                  ]
+                },
+                {
+                  "id": "ielts-w4-t2",
+                  "title": {
+                    "vi": "Luyện trả lời 8 chủ đề Speaking Part 1 (mở rộng 2–3 câu)",
+                    "en": "Practice 8 Speaking Part 1 topics with 2–3 sentence extensions"
+                  },
+                  "skill": "speaking",
+                  "level": "B2",
+                  "estMinutes": 35,
+                  "exerciseType": "audio-response",
+                  "resourceRefs": [
+                    "ielts-advantage-yt"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 5,
+              "title": {
+                "vi": "Tuần 5: Writing Task 2 (Opinion & Discussion) & Reading TFNG",
+                "en": "Week 5: Writing Task 2 (Opinion/Discussion) & Reading TFNG"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w5-t1",
+                  "title": {
+                    "vi": "Viết 1 bài Task 2 hoàn chỉnh (250+ từ) và gửi Anti/AI chấm",
+                    "en": "Write one complete Task 2 essay (250+ words) for review"
+                  },
+                  "skill": "writing",
+                  "level": "B2",
+                  "estMinutes": 55,
+                  "exerciseType": "essay",
+                  "resourceRefs": [
+                    "ielts-advantage-yt",
+                    "ielts-liz"
+                  ]
+                },
+                {
+                  "id": "ielts-w5-t2",
+                  "title": {
+                    "vi": "Chiến thuật xử lý dạng True/False/Not Given & Matching Headings",
+                    "en": "Tackle True/False/Not Given & Matching Headings"
+                  },
+                  "skill": "reading",
+                  "level": "B2",
+                  "estMinutes": 50,
+                  "exerciseType": "timed-reading",
+                  "resourceRefs": [
+                    "e2-ielts-yt",
+                    "bc-takeielts"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 6,
+              "title": {
+                "vi": "Tuần 6: Speaking Part 2–3 & Listening Part 3–4",
+                "en": "Week 6: Speaking Part 2–3 & Listening Part 3–4"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w6-t1",
+                  "title": {
+                    "vi": "Luyện note-taking 1 phút cho Speaking Part 2 (3 cue cards)",
+                    "en": "Practice 1-minute note-taking for 3 Speaking Part 2 cue cards"
+                  },
+                  "skill": "speaking",
+                  "level": "B2",
+                  "estMinutes": 40,
+                  "exerciseType": "audio-response",
+                  "resourceRefs": [
+                    "ielts-liz"
+                  ]
+                },
+                {
+                  "id": "ielts-w6-t2",
+                  "title": {
+                    "vi": "Luyện Listening Part 3 (thảo luận học thuật) & Part 4 (bài giảng)",
+                    "en": "Practice Listening Part 3 discussions & Part 4 lectures"
+                  },
+                  "skill": "listening",
+                  "level": "B2",
+                  "estMinutes": 50,
+                  "exerciseType": "listening",
+                  "resourceRefs": [
+                    "idp-ielts",
+                    "cambridge-ielts-books"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phase-3-exam-mastery",
+          "title": {
+            "vi": "Giai đoạn 3: Luyện đề Cambridge & Tối ưu Band 6.5–7.0",
+            "en": "Phase 3: Exam Mastery & Mock Tests (6.5–7.0)"
+          },
+          "weeks": [
+            {
+              "week": 7,
+              "title": {
+                "vi": "Tuần 7: Mock Test tổng hợp #1 & Phân tích lỗi sai",
+                "en": "Week 7: Full Mock Test #1 & Error Analysis"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w7-t1",
+                  "title": {
+                    "vi": "Làm 1 đề Cambridge Listening + Reading bấm giờ chuẩn thi thật",
+                    "en": "Complete 1 timed Cambridge Listening + Reading test"
+                  },
+                  "skill": "reading",
+                  "level": "C1",
+                  "estMinutes": 100,
+                  "exerciseType": "timed-reading",
+                  "resourceRefs": [
+                    "cambridge-ielts-books"
+                  ]
+                },
+                {
+                  "id": "ielts-w7-t2",
+                  "title": {
+                    "vi": "Viết cả Task 1 + Task 2 trong 60 phút & review chi tiết với Anti",
+                    "en": "Complete timed Task 1 + Task 2 (60m) and review with Anti"
+                  },
+                  "skill": "writing",
+                  "level": "C1",
+                  "estMinutes": 65,
+                  "exerciseType": "essay",
+                  "resourceRefs": [
+                    "cambridge-ielts-books",
+                    "ielts-advantage-yt"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 8,
+              "title": {
+                "vi": "Tuần 8: Khắc phục điểm yếu & Mock Test #2",
+                "en": "Week 8: Weakness Drills & Mock Test #2"
+              },
+              "tasks": [
+                {
+                  "id": "ielts-w8-t1",
+                  "title": {
+                    "vi": "Ôn tập toàn bộ lỗi ngữ pháp/từ vựng trong Vault & làm lại đề #2",
+                    "en": "Review error logs in Vault and complete Mock Test #2"
+                  },
+                  "skill": "writing",
+                  "level": "C1",
+                  "estMinutes": 90,
+                  "exerciseType": "essay",
+                  "resourceRefs": [
+                    "cambridge-ielts-books",
+                    "academic-word-list"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "placementTest": {
+      "schemaVersion": 1,
+      "trackId": "ielts",
+      "title": {
+        "vi": "Kiểm tra đầu vào IELTS Academic",
+        "en": "IELTS Academic Placement Test"
+      },
+      "description": {
+        "vi": "Đánh giá nhanh ngữ pháp, từ vựng học thuật và đọc hiểu (CEFR A2–C1) để xếp điểm xuất phát phù hợp.",
+        "en": "Quick diagnostic across grammar, academic vocabulary, and reading comprehension (CEFR A2–C1)."
+      },
+      "estimatedMinutes": 15,
+      "sections": [
+        {
+          "id": "grammar-core",
+          "title": {
+            "vi": "Phần 1: Ngữ pháp & Cấu trúc câu",
+            "en": "Section 1: Grammar & Sentence Structure"
+          },
+          "instructions": {
+            "vi": "Chọn đáp án chính xác nhất cho mỗi câu.",
+            "en": "Choose the most accurate option for each sentence."
+          },
+          "questions": [
+            {
+              "id": "ielts-q1",
+              "type": "mcq",
+              "skill": "grammar",
+              "level": "A2",
+              "prompt": {
+                "vi": "Chọn dạng động từ đúng: 'She ____ in Hanoi for five years before moving to Da Nang.'",
+                "en": "Choose the correct verb form: 'She ____ in Hanoi for five years before moving to Da Nang.'"
+              },
+              "options": [
+                "lives",
+                "has lived",
+                "had lived",
+                "was live"
+              ],
+              "correctIndex": 2,
+              "explanation": {
+                "vi": "Hành động xảy ra và kéo dài trước một mốc quá khứ ('before moving') dùng Past Perfect ('had lived').",
+                "en": "Use Past Perfect ('had lived') for an action occurring before another past action."
+              },
+              "points": 1
+            },
+            {
+              "id": "ielts-q2",
+              "type": "mcq",
+              "skill": "grammar",
+              "level": "B1",
+              "prompt": {
+                "vi": "'Neither the teacher nor the students ____ aware of the schedule change until this morning.'",
+                "en": "'Neither the teacher nor the students ____ aware of the schedule change until this morning.'"
+              },
+              "options": [
+                "is",
+                "was",
+                "were",
+                "has been"
+              ],
+              "correctIndex": 2,
+              "explanation": {
+                "vi": "Với 'Neither A nor B', động từ chia theo chủ ngữ gần nhất ('the students' -> số nhiều, quá khứ -> 'were').",
+                "en": "With 'neither...nor', the verb agrees with the closer subject ('the students' -> plural 'were')."
+              },
+              "points": 1
+            },
+            {
+              "id": "ielts-q3",
+              "type": "mcq",
+              "skill": "grammar",
+              "level": "B2",
+              "prompt": {
+                "vi": "'The report, ____ findings sparked intense debate, will be revised next month.'",
+                "en": "'The report, ____ findings sparked intense debate, will be revised next month.'"
+              },
+              "options": [
+                "which",
+                "whose",
+                "what",
+                "that"
+              ],
+              "correctIndex": 1,
+              "explanation": {
+                "vi": "'whose findings' = the findings of the report (sở hữu cách trong mệnh đề quan hệ không xác định).",
+                "en": "'whose' indicates possession ('the report's findings') in a non-defining relative clause."
+              },
+              "points": 2
+            },
+            {
+              "id": "ielts-q4",
+              "type": "mcq",
+              "skill": "grammar",
+              "level": "C1",
+              "prompt": {
+                "vi": "'Had the government invested earlier in renewable grids, the energy crisis ____.'",
+                "en": "'Had the government invested earlier in renewable grids, the energy crisis ____.'"
+              },
+              "options": [
+                "would have been mitigated",
+                "will be mitigated",
+                "would mitigate",
+                "has mitigated"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "Đảo ngữ câu điều kiện loại 3 kết hợp bị động: 'would have been + V3'.",
+                "en": "Inverted 3rd conditional with passive voice: 'would have been mitigated'."
+              },
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "academic-vocab",
+          "title": {
+            "vi": "Phần 2: Từ vựng học thuật (AWL)",
+            "en": "Section 2: Academic Vocabulary"
+          },
+          "instructions": {
+            "vi": "Chọn từ phù hợp nhất với ngữ cảnh học thuật.",
+            "en": "Select the word that best fits the academic context."
+          },
+          "questions": [
+            {
+              "id": "ielts-q5",
+              "type": "mcq",
+              "skill": "vocabulary",
+              "level": "B1",
+              "prompt": {
+                "vi": "'Public transport subsidies can ____ commuters to leave private cars at home.'",
+                "en": "'Public transport subsidies can ____ commuters to leave private cars at home.'"
+              },
+              "options": [
+                "encourage",
+                "insist",
+                "prevent",
+                "complain"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "'encourage someone to do something' phù hợp cả nghĩa lẫn cấu trúc.",
+                "en": "'encourage' matches both meaning and the 'encourage + object + to-infinitive' pattern."
+              },
+              "points": 1
+            },
+            {
+              "id": "ielts-q6",
+              "type": "mcq",
+              "skill": "vocabulary",
+              "level": "B2",
+              "prompt": {
+                "vi": "'While urban density brings economic efficiency, it can also ____ housing affordability pressures.'",
+                "en": "'While urban density brings economic efficiency, it can also ____ housing affordability pressures.'"
+              },
+              "options": [
+                "exacerbate",
+                "alleviate",
+                "compensate",
+                "neglect"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "'exacerbate' nghĩa là làm trầm trọng thêm vấn đề, đối lập với 'efficiency' qua liên từ 'While'.",
+                "en": "'exacerbate' means to make a problem worse, contrasting with 'economic efficiency'."
+              },
+              "points": 2
+            },
+            {
+              "id": "ielts-q7",
+              "type": "mcq",
+              "skill": "vocabulary",
+              "level": "C1",
+              "prompt": {
+                "vi": "'The correlation between screen time and sleep quality appears ____ rather than purely coincidental.'",
+                "en": "'The correlation between screen time and sleep quality appears ____ rather than purely coincidental.'"
+              },
+              "options": [
+                "causal",
+                "trivial",
+                "ambiguous",
+                "arbitrary"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "'causal' (quan hệ nhân-quả) tương phản trực tiếp với 'coincidental' (ngẫu nhiên).",
+                "en": "'causal' contrasts directly with 'coincidental'."
+              },
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "reading-mini",
+          "title": {
+            "vi": "Phần 3: Đọc hiểu ngắn (Academic Reading)",
+            "en": "Section 3: Short Academic Reading"
+          },
+          "instructions": {
+            "vi": "Đọc đoạn văn ngắn sau và trả lời câu hỏi theo chuẩn True / False / Not Given & Ý chính.",
+            "en": "Read the short passage and answer the comprehension questions."
+          },
+          "questions": [
+            {
+              "id": "ielts-q8",
+              "type": "mcq",
+              "skill": "reading",
+              "level": "B2",
+              "passage": "Urban micro-forests—dense plots of native trees planted in small city spaces—have gained attention as a low-cost tool for cooling neighborhoods. Field measurements in several European cities indicate that mature micro-forests can lower local air temperatures by up to 2 degrees Celsius during heatwaves. However, ecologists caution that these plots cannot replace large connected parks when it comes to sustaining wide-ranging bird and mammal populations.",
+              "prompt": {
+                "vi": "Nhận định: 'Các khu rừng siêu nhỏ (micro-forests) có thể thay thế hoàn toàn công viên lớn trong việc bảo tồn mọi loài chim và thú.'",
+                "en": "Statement: 'Urban micro-forests can fully replace large parks for supporting wide-ranging wildlife.'"
+              },
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "correctIndex": 1,
+              "explanation": {
+                "vi": "Đoạn văn nói rõ 'cannot replace large connected parks' → mâu thuẫn trực tiếp → FALSE.",
+                "en": "The passage explicitly states they 'cannot replace large connected parks', making the statement FALSE."
+              },
+              "points": 2
+            },
+            {
+              "id": "ielts-q9",
+              "type": "mcq",
+              "skill": "reading",
+              "level": "B2",
+              "passage": "Urban micro-forests—dense plots of native trees planted in small city spaces—have gained attention as a low-cost tool for cooling neighborhoods. Field measurements in several European cities indicate that mature micro-forests can lower local air temperatures by up to 2 degrees Celsius during heatwaves. However, ecologists caution that these plots cannot replace large connected parks when it comes to sustaining wide-ranging bird and mammal populations.",
+              "prompt": {
+                "vi": "Nhận định: 'Việc trồng micro-forests ở châu Âu tốn ít chi phí bảo trì hơn so với các tuyến tàu điện ngầm.'",
+                "en": "Statement: 'Maintaining micro-forests in Europe costs less than operating subway networks.'"
+              },
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "correctIndex": 2,
+              "explanation": {
+                "vi": "Đoạn văn chỉ nhắc 'low-cost tool', hoàn toàn không so sánh với tàu điện ngầm → NOT GIVEN.",
+                "en": "Subway networks are never mentioned in the passage → NOT GIVEN."
+              },
+              "points": 2
+            }
+          ]
+        }
+      ],
+      "scoringRules": [
+        {
+          "minPercent": 0,
+          "level": "A2",
+          "skipMaxLevel": null,
+          "recommendation": {
+            "vi": "Xuất phát từ Giai đoạn 1 (Tuần 1): củng cố IPA, các thì cơ bản và từ vựng cốt lõi.",
+            "en": "Start at Phase 1 (Week 1): reinforce pronunciation, core tenses, and foundational vocabulary."
+          }
+        },
+        {
+          "minPercent": 45,
+          "level": "B1",
+          "skipMaxLevel": "A2",
+          "recommendation": {
+            "vi": "Trình độ ~4.5–5.0 (B1): bỏ qua phần nhập môn A2, bắt đầu từ Tuần 2 (câu phức, AWL, nghe chép chính tả).",
+            "en": "Estimated Band ~4.5–5.0 (B1): skip A2 basics and begin at Week 2 (complex sentences, AWL, dictation)."
+          }
+        },
+        {
+          "minPercent": 70,
+          "level": "B2",
+          "skipMaxLevel": "A2",
+          "recommendation": {
+            "vi": "Trình độ ~5.5 (B1–B2): nền tảng ngữ pháp tốt, tập trung tăng phản xạ, AWL, và luyện 4 kỹ năng đề thi.",
+            "en": "Estimated Band ~5.5 (B1–B2): solid grammar base; focus on recall fluency, AWL, and IELTS exam techniques."
+          }
+        },
+        {
+          "minPercent": 90,
+          "level": "C1",
+          "skipMaxLevel": "B1",
+          "recommendation": {
+            "vi": "Trình độ ~6.0–6.5 (B2–C1): bỏ qua nền tảng B1, đi thẳng vào Writing/Speaking chuyên sâu và Mock Test.",
+            "en": "Estimated Band ~6.0–6.5 (B2–C1): skip B1 foundations and focus directly on Writing/Speaking mastery and mock exams."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "track": {
+      "schemaVersion": 1,
+      "id": "python",
+      "name": {
+        "vi": "Lập trình Python",
+        "en": "Python Programming"
+      },
+      "description": {
+        "vi": "Học Python từ nền tảng tới xây dựng mini-project, FastAPI và tự nâng cấp StudyOS.",
+        "en": "Learn Python from fundamentals to real mini-projects, FastAPI, and contributing to StudyOS."
+      },
+      "color": "#2563EB",
+      "icon": "terminal",
+      "skills": [
+        "fundamentals",
+        "data-structures",
+        "oop",
+        "files-errors",
+        "testing",
+        "web-api"
+      ],
+      "levels": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "modules": [
+        "quiz",
+        "flashcards",
+        "notes",
+        "python-runner"
+      ]
+    },
+    "resources": {
+      "schemaVersion": 1,
+      "trackId": "python",
+      "resources": [
+        {
+          "id": "python-official-tutorial",
+          "title": {
+            "vi": "Python Official Tutorial — Tài liệu chuẩn chính thức",
+            "en": "The Python Official Tutorial"
+          },
+          "type": "docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "level": "L0-L3",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "data-structures",
+            "oop",
+            "files-errors"
+          ]
+        },
+        {
+          "id": "automate-boring-stuff",
+          "title": {
+            "vi": "Automate the Boring Stuff with Python (Đọc online miễn phí)",
+            "en": "Automate the Boring Stuff with Python"
+          },
+          "type": "book",
+          "url": "https://automatetheboringstuff.com/",
+          "level": "L0-L2",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "files-errors"
+          ]
+        },
+        {
+          "id": "cs50p",
+          "title": {
+            "vi": "Harvard CS50P — Nhập môn Lập trình với Python (Miễn phí)",
+            "en": "Harvard CS50's Introduction to Programming with Python"
+          },
+          "type": "course",
+          "url": "https://cs50.harvard.edu/python/",
+          "level": "L0-L3",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "data-structures",
+            "oop",
+            "testing"
+          ]
+        },
+        {
+          "id": "python-crash-course",
+          "title": {
+            "vi": "Python Crash Course (Eric Matthes)",
+            "en": "Python Crash Course (3rd Edition)"
+          },
+          "type": "book",
+          "url": "https://nostarch.com/python-crash-course-3rd-edition",
+          "level": "L0-L2",
+          "free": false,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "data-structures",
+            "oop",
+            "testing"
+          ]
+        },
+        {
+          "id": "exercism-python",
+          "title": {
+            "vi": "Exercism Python Track — Luyện bài tập có test & mentor",
+            "en": "Exercism Python Track"
+          },
+          "type": "website",
+          "url": "https://exercism.org/tracks/python",
+          "level": "L0-L4",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "data-structures",
+            "oop",
+            "testing"
+          ]
+        },
+        {
+          "id": "real-python",
+          "title": {
+            "vi": "Real Python — Bài viết chuyên sâu dễ hiểu",
+            "en": "Real Python Tutorials"
+          },
+          "type": "website",
+          "url": "https://realpython.com/",
+          "level": "L1-L4",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "oop",
+            "testing",
+            "web-api"
+          ]
+        },
+        {
+          "id": "corey-schafer-yt",
+          "title": {
+            "vi": "Corey Schafer (YouTube) — Chuỗi video Python & OOP kinh điển",
+            "en": "Corey Schafer Python Playlists (YouTube)"
+          },
+          "type": "video",
+          "url": "https://www.youtube.com/@coreyms",
+          "level": "L0-L3",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "fundamentals",
+            "oop",
+            "files-errors"
+          ]
+        },
+        {
+          "id": "fastapi-docs",
+          "title": {
+            "vi": "FastAPI Official Tutorial — Xây dựng REST API hiện đại",
+            "en": "FastAPI Official User Guide"
+          },
+          "type": "docs",
+          "url": "https://fastapi.tiangolo.com/",
+          "level": "L3-L4",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "web-api"
+          ]
+        },
+        {
+          "id": "pytest-docs",
+          "title": {
+            "vi": "Pytest Documentation — Viết unit test chuẩn Python",
+            "en": "Pytest Official Documentation"
+          },
+          "type": "docs",
+          "url": "https://docs.pytest.org/",
+          "level": "L2-L4",
+          "free": true,
+          "language": "en",
+          "skills": [
+            "testing"
+          ]
+        }
+      ]
+    },
+    "roadmapTemplate": {
+      "schemaVersion": 1,
+      "trackId": "python",
+      "phases": [
+        {
+          "id": "phase-1-core",
+          "title": {
+            "vi": "Giai đoạn 1: Cú pháp Python cốt lõi & Cấu trúc dữ liệu",
+            "en": "Phase 1: Core Python & Data Structures"
+          },
+          "weeks": [
+            {
+              "week": 1,
+              "title": {
+                "vi": "Tuần 1: Biến, Kiểu dữ liệu, Điều kiện & Vòng lặp (Pythonic)",
+                "en": "Week 1: Variables, Types, Conditionals & Loops"
+              },
+              "tasks": [
+                {
+                  "id": "py-w1-t1",
+                  "title": {
+                    "vi": "Cài đặt tư duy Python: dynamic typing, f-strings, input/print",
+                    "en": "Python fundamentals: dynamic typing, f-strings, input/print"
+                  },
+                  "skill": "fundamentals",
+                  "level": "L0",
+                  "estMinutes": 30,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "python-official-tutorial",
+                    "cs50p"
+                  ]
+                },
+                {
+                  "id": "py-w1-t2",
+                  "title": {
+                    "vi": "Điều kiện if/elif/else & vòng lặp for/while với range, enumerate",
+                    "en": "Conditionals and loops using range and enumerate"
+                  },
+                  "skill": "fundamentals",
+                  "level": "L0",
+                  "estMinutes": 40,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "automate-boring-stuff"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 2,
+              "title": {
+                "vi": "Tuần 2: Hàm (Functions) & List / Tuple",
+                "en": "Week 2: Functions, Lists & Tuples"
+              },
+              "tasks": [
+                {
+                  "id": "py-w2-t1",
+                  "title": {
+                    "vi": "Viết hàm với type hints, default args & return values rõ ràng",
+                    "en": "Write functions with type hints, defaults, and clean returns"
+                  },
+                  "skill": "fundamentals",
+                  "level": "L1",
+                  "estMinutes": 40,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "cs50p",
+                    "exercism-python"
+                  ]
+                },
+                {
+                  "id": "py-w2-t2",
+                  "title": {
+                    "vi": "Thao tác List, Slicing và List Comprehension",
+                    "en": "List operations, slicing, and list comprehensions"
+                  },
+                  "skill": "data-structures",
+                  "level": "L1",
+                  "estMinutes": 45,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "real-python",
+                    "exercism-python"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 3,
+              "title": {
+                "vi": "Tuần 3: Dictionary, Set & Xử lý chuỗi",
+                "en": "Week 3: Dictionaries, Sets & String Processing"
+              },
+              "tasks": [
+                {
+                  "id": "py-w3-t1",
+                  "title": {
+                    "vi": "Dictionary (.get, .items) và bài toán đếm tần suất từ",
+                    "en": "Dictionaries (.get, .items) and word frequency exercises"
+                  },
+                  "skill": "data-structures",
+                  "level": "L1",
+                  "estMinutes": 45,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "automate-boring-stuff",
+                    "exercism-python"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phase-2-practical",
+          "title": {
+            "vi": "Giai đoạn 2: File, Ngoại lệ, OOP & Kiểm thử Pytest",
+            "en": "Phase 2: Files, Exceptions, OOP & Pytest"
+          },
+          "weeks": [
+            {
+              "week": 4,
+              "title": {
+                "vi": "Tuần 4: Làm việc với File (JSON/CSV/Markdown) & try/except",
+                "en": "Week 4: File I/O (JSON/CSV/Markdown) & Exceptions"
+              },
+              "tasks": [
+                {
+                  "id": "py-w4-t1",
+                  "title": {
+                    "vi": "Đọc/ghi file an toàn bằng pathlib & context manager (with)",
+                    "en": "Safe file I/O using pathlib and context managers"
+                  },
+                  "skill": "files-errors",
+                  "level": "L2",
+                  "estMinutes": 45,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "automate-boring-stuff",
+                    "corey-schafer-yt"
+                  ]
+                },
+                {
+                  "id": "py-w4-t2",
+                  "title": {
+                    "vi": "Bắt lỗi cụ thể với try/except/else và nâng ngoại lệ hợp lý",
+                    "en": "Handle exceptions cleanly with try/except/else"
+                  },
+                  "skill": "files-errors",
+                  "level": "L2",
+                  "estMinutes": 35,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "real-python"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 5,
+              "title": {
+                "vi": "Tuần 5: Lập trình hướng đối tượng (OOP)",
+                "en": "Week 5: Object-Oriented Programming"
+              },
+              "tasks": [
+                {
+                  "id": "py-w5-t1",
+                  "title": {
+                    "vi": "Class, __init__, methods, dataclasses & kế thừa cơ bản",
+                    "en": "Classes, __init__, methods, dataclasses & inheritance"
+                  },
+                  "skill": "oop",
+                  "level": "L2",
+                  "estMinutes": 55,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "corey-schafer-yt",
+                    "python-crash-course"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 6,
+              "title": {
+                "vi": "Tuần 6: Môi trường ảo (uv), Ruff & Viết test với Pytest",
+                "en": "Week 6: Environments (uv), Ruff & Pytest"
+              },
+              "tasks": [
+                {
+                  "id": "py-w6-t1",
+                  "title": {
+                    "vi": "Viết unit tests cho các hàm xử lý dữ liệu với pytest",
+                    "en": "Write unit tests for data helpers with pytest"
+                  },
+                  "skill": "testing",
+                  "level": "L3",
+                  "estMinutes": 50,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "pytest-docs"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "phase-3-real-projects",
+          "title": {
+            "vi": "Giai đoạn 3: Pydantic, FastAPI & Tự nâng cấp StudyOS",
+            "en": "Phase 3: Pydantic, FastAPI & Contributing to StudyOS"
+          },
+          "weeks": [
+            {
+              "week": 7,
+              "title": {
+                "vi": "Tuần 7: Pydantic & Typer CLI qua chính companion/ của StudyOS",
+                "en": "Week 7: Pydantic & Typer CLI via StudyOS companion/"
+              },
+              "tasks": [
+                {
+                  "id": "py-w7-t1",
+                  "title": {
+                    "vi": "Đọc hiểu code companion/studyos/schemas & thêm 1 subcommand CLI nhỏ",
+                    "en": "Read companion/studyos/schemas and add a small CLI helper"
+                  },
+                  "skill": "web-api",
+                  "level": "L3",
+                  "estMinutes": 60,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "fastapi-docs"
+                  ]
+                }
+              ]
+            },
+            {
+              "week": 8,
+              "title": {
+                "vi": "Tuần 8: Mini-project FastAPI + Pull Request đầu tiên lên GitHub",
+                "en": "Week 8: FastAPI Mini-project & First GitHub PR"
+              },
+              "tasks": [
+                {
+                  "id": "py-w8-t1",
+                  "title": {
+                    "vi": "Tạo nhánh feat/, viết test pass ruff+pytest và mở PR nâng cấp StudyOS",
+                    "en": "Branch, pass ruff+pytest, and open a PR enhancing StudyOS"
+                  },
+                  "skill": "web-api",
+                  "level": "L4",
+                  "estMinutes": 90,
+                  "exerciseType": "code",
+                  "resourceRefs": [
+                    "fastapi-docs",
+                    "pytest-docs"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "placementTest": {
+      "schemaVersion": 1,
+      "trackId": "python",
+      "title": {
+        "vi": "Kiểm tra đầu vào Python",
+        "en": "Python Diagnostic Placement Test"
+      },
+      "description": {
+        "vi": "Đánh giá kiến thức Python từ tư duy lập trình cơ bản đến OOP, file và testing (L0–L4).",
+        "en": "Assess Python readiness from fundamentals and control flow to data structures, OOP, and testing (L0–L4)."
+      },
+      "estimatedMinutes": 10,
+      "sections": [
+        {
+          "id": "basics-flow",
+          "title": {
+            "vi": "Phần 1: Cơ bản & Luồng điều khiển",
+            "en": "Section 1: Fundamentals & Control Flow"
+          },
+          "instructions": {
+            "vi": "Chọn đáp án đúng hoặc dự đoán kết quả in ra màn hình.",
+            "en": "Choose the correct answer or predict the printed output."
+          },
+          "questions": [
+            {
+              "id": "py-q1",
+              "type": "predict-output",
+              "skill": "fundamentals",
+              "level": "L0",
+              "prompt": {
+                "vi": "Đoạn mã sau in ra kết quả gì?",
+                "en": "What does the following code print?"
+              },
+              "codeSnippet": "x = 7 // 2\nprint(x, 7 % 2)",
+              "options": [
+                "3.5 1",
+                "3 1",
+                "3 0",
+                "4 1"
+              ],
+              "correctIndex": 1,
+              "explanation": {
+                "vi": "`//` là chia lấy phần nguyên (`7 // 2 == 3`) và `%` là chia lấy dư (`7 % 2 == 1`).",
+                "en": "`//` is floor division (`3`) and `%` is modulo (`1`)."
+              },
+              "points": 1
+            },
+            {
+              "id": "py-q2",
+              "type": "predict-output",
+              "skill": "fundamentals",
+              "level": "L0",
+              "prompt": {
+                "vi": "Giá trị của `total` sau vòng lặp là bao nhiêu?",
+                "en": "What is the value of `total` after the loop?"
+              },
+              "codeSnippet": "total = 0\nfor i in range(1, 5):\n    if i % 2 == 1:\n        total += i\nprint(total)",
+              "options": [
+                "4",
+                "9",
+                "10",
+                "5"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "`range(1, 5)` gồm `1, 2, 3, 4`. Các số lẻ là `1` và `3` → `1 + 3 = 4`.",
+                "en": "`range(1, 5)` yields `1, 2, 3, 4`. Odd values are `1` and `3`, summing to `4`."
+              },
+              "points": 1
+            },
+            {
+              "id": "py-q3",
+              "type": "predict-output",
+              "skill": "fundamentals",
+              "level": "L1",
+              "prompt": {
+                "vi": "Đoạn mã dưới đây in ra gì?",
+                "en": "What is printed below?"
+              },
+              "codeSnippet": "def greet(name='StudyOS'):\n    return f'Hi, {name}!'\n\nprint(greet(), greet('Cuong'))",
+              "options": [
+                "Hi, StudyOS! Hi, Cuong!",
+                "Hi, ! Hi, Cuong!",
+                "TypeError",
+                "Hi, name! Hi, Cuong!"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "Tham số mặc định `name='StudyOS'` được dùng khi không truyền đối số.",
+                "en": "The default argument `'StudyOS'` is used when `greet()` is called with no arguments."
+              },
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": "data-structures",
+          "title": {
+            "vi": "Phần 2: Cấu trúc dữ liệu Pythonic",
+            "en": "Section 2: Pythonic Data Structures"
+          },
+          "instructions": {
+            "vi": "Đọc kỹ đoạn mã sử dụng list, dict, set và chọn output đúng.",
+            "en": "Inspect the list, dict, and set snippets and pick the right output."
+          },
+          "questions": [
+            {
+              "id": "py-q4",
+              "type": "predict-output",
+              "skill": "data-structures",
+              "level": "L1",
+              "prompt": {
+                "vi": "Đoạn mã list comprehension sau in ra gì?",
+                "en": "What does this list comprehension print?"
+              },
+              "codeSnippet": "nums = [1, 2, 3, 4]\nres = [x * 2 for x in nums if x % 2 == 0]\nprint(res)",
+              "options": [
+                "[2, 4, 6, 8]",
+                "[4, 8]",
+                "[2, 6]",
+                "SyntaxError"
+              ],
+              "correctIndex": 1,
+              "explanation": {
+                "vi": "Lọc các số chẵn `[2, 4]` rồi nhân 2 → `[4, 8]`.",
+                "en": "Filters even numbers `[2, 4]` and multiplies each by 2 → `[4, 8]`."
+              },
+              "points": 2
+            },
+            {
+              "id": "py-q5",
+              "type": "predict-output",
+              "skill": "data-structures",
+              "level": "L1",
+              "prompt": {
+                "vi": "Kết quả của `d.get('writing', 5.0)` là gì?",
+                "en": "What is the output of `d.get('writing', 5.0)`?"
+              },
+              "codeSnippet": "d = {'listening': 6.0, 'reading': 5.5}\nprint(d.get('writing', 5.0))",
+              "options": [
+                "None",
+                "KeyError",
+                "5.0",
+                "0"
+              ],
+              "correctIndex": 2,
+              "explanation": {
+                "vi": "`dict.get(key, default)` trả về giá trị mặc định `5.0` thay vì ném `KeyError`.",
+                "en": "`dict.get(key, default)` returns `5.0` safely instead of raising `KeyError`."
+              },
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "oop-files-testing",
+          "title": {
+            "vi": "Phần 3: File, OOP & Testing",
+            "en": "Section 3: Files, OOP & Testing"
+          },
+          "instructions": {
+            "vi": "Đánh giá kiến thức Python ứng dụng.",
+            "en": "Evaluate practical Python skills."
+          },
+          "questions": [
+            {
+              "id": "py-q6",
+              "type": "mcq",
+              "skill": "files-errors",
+              "level": "L2",
+              "prompt": {
+                "vi": "Tại sao nên dùng `with open('notes.md', 'r', encoding='utf-8') as f:` thay vì chỉ gọi `open(...)`?",
+                "en": "Why should you use `with open(...) as f:` instead of bare `open(...)`?"
+              },
+              "options": [
+                "Tự động đóng file ngay cả khi có lỗi xảy ra bên trong khối with",
+                "Tăng tốc độ đọc file lên gấp 10 lần",
+                "Tự động chuyển đổi file Markdown sang JSON",
+                "Không cần thiết, cả hai cách giống hệt nhau"
+              ],
+              "correctIndex": 0,
+              "explanation": {
+                "vi": "Context manager `with` đảm bảo giải phóng tài nguyên/đóng file an toàn kể cả khi phát sinh exception.",
+                "en": "The `with` context manager guarantees the file handle is closed even if an exception occurs."
+              },
+              "points": 2
+            },
+            {
+              "id": "py-q7",
+              "type": "predict-output",
+              "skill": "oop",
+              "level": "L2",
+              "prompt": {
+                "vi": "Đoạn code OOP sau in ra gì?",
+                "en": "What does this OOP snippet print?"
+              },
+              "codeSnippet": "class Session:\n    def __init__(self, mins: int):\n        self.mins = mins\n    def xp(self) -> int:\n        return self.mins + 10\n\ns = Session(25)\nprint(s.xp())",
+              "options": [
+                "25",
+                "35",
+                "10",
+                "AttributeError"
+              ],
+              "correctIndex": 1,
+              "explanation": {
+                "vi": "`self.mins` là `25`, phương thức `xp()` trả về `25 + 10 = 35`.",
+                "en": "`self.mins` is initialized to `25`, so `s.xp()` returns `35`."
+              },
+              "points": 2
+            }
+          ]
+        }
+      ],
+      "scoringRules": [
+        {
+          "minPercent": 0,
+          "level": "L0",
+          "skipMaxLevel": null,
+          "recommendation": {
+            "vi": "Bắt đầu từ Tuần 1 (L0): làm quen cú pháp Python, vòng lặp và hàm.",
+            "en": "Start at Week 1 (L0): learn Python syntax, loops, and functions."
+          }
+        },
+        {
+          "minPercent": 35,
+          "level": "L1",
+          "skipMaxLevel": "L0",
+          "recommendation": {
+            "vi": "Đã có tư duy lập trình cơ bản: lướt nhanh Tuần 1 và tập trung vào List/Dict Comprehension, Hàm (Tuần 2–3).",
+            "en": "Solid basic programming intuition: breeze through Week 1 and focus on comprehensions, dicts, and functions (Weeks 2–3)."
+          }
+        },
+        {
+          "minPercent": 70,
+          "level": "L2",
+          "skipMaxLevel": "L1",
+          "recommendation": {
+            "vi": "Vững Python cơ bản (L2): nhảy sang Tuần 4–6 (File I/O, OOP, Pytest).",
+            "en": "Strong core Python (L2): start at Weeks 4–6 (File I/O, OOP, Pytest)."
+          }
+        },
+        {
+          "minPercent": 90,
+          "level": "L3",
+          "skipMaxLevel": "L2",
+          "recommendation": {
+            "vi": "Trình độ khá (L3+): đi thẳng vào Pydantic, Typer CLI, FastAPI và đóng góp cho StudyOS.",
+            "en": "Proficient (L3+): jump straight into Pydantic, Typer CLI, FastAPI, and StudyOS contributions."
+          }
+        }
+      ]
+    }
+  }
+]
