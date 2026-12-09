@@ -5,6 +5,7 @@ import type {
   Enrollment,
   FlashcardDeck,
   FlashcardItem,
+  MilestoneState,
   PracticeSubmission,
   Profile,
   RoadmapData,
@@ -58,7 +59,7 @@ export function mergeDailyLog(
   };
 }
 
-/** Merge two RoadmapData files for the same trackId. */
+/** Merge two RoadmapData files for the same trackId, deduplicating active milestones by taskId. */
 export function mergeRoadmapData(
   local: RoadmapData | undefined,
   remote: RoadmapData | undefined,
@@ -69,7 +70,17 @@ export function mergeRoadmapData(
   if (!local) return remote as RoadmapData;
   if (!remote) return local;
 
-  const milestones = mergeSyncRecords(local.milestones ?? [], remote.milestones ?? []);
+  const mergedById = mergeSyncRecords(local.milestones ?? [], remote.milestones ?? []);
+  const byTaskId = new Map<string, MilestoneState>();
+  for (const m of mergedById) {
+    if (m.deleted) continue;
+    const prev = byTaskId.get(m.taskId);
+    if (!prev || m.updatedAt >= prev.updatedAt) {
+      byTaskId.set(m.taskId, m);
+    }
+  }
+  const milestones = [...byTaskId.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+
   return {
     schemaVersion: 1,
     trackId: local.trackId,

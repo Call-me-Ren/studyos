@@ -205,22 +205,22 @@ export async function updateMilestoneStatus(
   }
   if (!rm) return;
 
-  const milestones = [...(rm.milestones ?? [])];
-  const idx = milestones.findIndex((m) => m.taskId === taskId && !m.deleted);
+  const existingAll = rm.milestones ?? [];
+  const matching = existingAll.filter((m) => m.taskId === taskId && !m.deleted);
+  const latestExisting = [...matching].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+  const rest = existingAll.filter((m) => m.taskId !== taskId || m.deleted);
   const updated: MilestoneState = {
-    id: idx >= 0 ? milestones[idx].id : createUlid(),
-    createdAt: idx >= 0 ? milestones[idx].createdAt : nowIso,
+    id: latestExisting?.id ?? createUlid(),
+    createdAt: latestExisting?.createdAt ?? nowIso,
     updatedAt: nowIso,
     deleted: false,
     taskId,
     status,
     completedAt: status === "done" ? nowIso : null,
-    evidenceRef: idx >= 0 ? (milestones[idx].evidenceRef ?? null) : null,
+    evidenceRef: latestExisting?.evidenceRef ?? null,
   };
-  if (idx >= 0) milestones[idx] = updated;
-  else milestones.push(updated);
 
-  const nextRm: RoadmapData = { ...rm, milestones };
+  const nextRm: RoadmapData = { ...rm, milestones: [...rest, updated] };
   await db.roadmaps.put(nextRm);
   await refreshUnlockedBadges(profile);
 }

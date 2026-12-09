@@ -3,6 +3,7 @@ import {
   buildConflictCopyPath,
   mergeAchievements,
   mergeDailyLog,
+  mergeRoadmapData,
   mergeSyncRecords,
 } from "@/lib/syncMerge";
 
@@ -68,5 +69,46 @@ describe("syncMerge LWW & union rules", () => {
     expect(buildConflictCopyPath("notes/python/loops.md", "2026-12-09T00:00:00Z")).toBe(
       "notes/python/loops.conflict-2026-12-09.md",
     );
+  });
+
+  it("deduplicates roadmap milestones by taskId keeping the latest updatedAt", () => {
+    const merged = mergeRoadmapData(
+      {
+        schemaVersion: 1,
+        trackId: "ielts",
+        currentLevel: "B1",
+        targetLevel: "6.5",
+        milestones: [
+          {
+            id: "local-ulid-1",
+            createdAt: "2026-12-09T10:00:00Z",
+            updatedAt: "2026-12-09T10:05:00Z",
+            deleted: false,
+            taskId: "ielts-w1-t1",
+            status: "pending",
+          },
+        ],
+      },
+      {
+        schemaVersion: 1,
+        trackId: "ielts",
+        currentLevel: "B1-B2",
+        targetLevel: "6.5-7.0",
+        milestones: [
+          {
+            id: "remote-seed-1",
+            createdAt: "2026-12-09T08:05:00Z",
+            updatedAt: "2026-12-09T08:05:00Z",
+            deleted: false,
+            taskId: "ielts-w1-t1",
+            status: "skipped",
+          },
+        ],
+      },
+    );
+
+    expect(merged.milestones).toHaveLength(1);
+    expect(merged.milestones?.[0]?.taskId).toBe("ielts-w1-t1");
+    expect(merged.milestones?.[0]?.status).toBe("pending");
   });
 });
