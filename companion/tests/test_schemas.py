@@ -8,7 +8,11 @@ from pydantic import ValidationError
 from studyos.schemas import (
     DailyLog,
     Localized,
+    PracticeExercise,
+    PracticeExerciseSet,
+    PracticeSubmission,
     Profile,
+    PythonTestCase,
     ResourceItem,
     ResourceList,
     StudySession,
@@ -82,3 +86,45 @@ def test_daily_log_and_resource_validation() -> None:
         ],
     )
     assert resources.resources[0].free is True
+
+
+def test_practice_exercise_and_submission_validation() -> None:
+    ex_set = PracticeExerciseSet(
+        trackId="python",
+        exercises=[
+            PracticeExercise(
+                id="py-add",
+                trackId="python",
+                kind="python-code",
+                title=Localized(vi="Cộng", en="Add"),
+                instructions=Localized(vi="Viết add", en="Write add"),
+                level="L0",
+                estMinutes=5,
+                starterCode="def add(a, b): return a + b",
+                testCases=[
+                    PythonTestCase(
+                        id="t1",
+                        description=Localized(vi="Basic", en="Basic"),
+                        assertionCode="assert add(2, 3) == 5",
+                    )
+                ],
+            )
+        ],
+    )
+    assert len(ex_set.exercises) == 1
+
+    sub = PracticeSubmission(
+        id="01JF1234567890ABCDEFGHJKMN",
+        createdAt="2026-12-09T14:00:00Z",
+        updatedAt="2026-12-09T14:00:00Z",
+        trackId="python",
+        exerciseId="py-add",
+        kind="python-code",
+        submittedAt="2026-12-09T14:00:00Z",
+        durationSeconds=95,
+        codeAnswer="def add(a, b): return a + b",
+        passedTests=1,
+        totalTests=1,
+        scorePercent=100.0,
+    )
+    assert sub.passedTests == 1

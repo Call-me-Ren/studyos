@@ -138,3 +138,59 @@ class PlacementTest(BaseModel):
     estimatedMinutes: int = Field(ge=5, le=90)
     sections: list[PlacementSection] = Field(min_length=1)
     scoringRules: list[PlacementBandRule] = Field(min_length=1)
+
+
+PracticeExerciseKind = Literal[
+    "python-code",
+    "ielts-reading",
+    "ielts-writing",
+    "ielts-listening",
+]
+
+
+class PythonTestCase(BaseModel):
+    """Automated Python assertion test evaluated against learner solution."""
+
+    id: str = Field(min_length=1)
+    description: Localized
+    assertionCode: str = Field(min_length=1)
+
+
+class PracticeQuestion(BaseModel):
+    """Multiple-choice question for IELTS Reading or Listening practice."""
+
+    id: str = Field(min_length=1)
+    prompt: Localized
+    options: list[str] = Field(min_length=2)
+    correctIndex: int = Field(ge=0)
+    explanation: Localized | None = None
+
+
+class PracticeExercise(BaseModel):
+    """Single interactive practice item inside a Track Pack."""
+
+    schemaVersion: Literal[1] = 1
+    id: str = Field(pattern=r"^[a-z0-9-]+$")
+    trackId: str = Field(pattern=r"^[a-z0-9-]+$")
+    kind: PracticeExerciseKind
+    title: Localized
+    instructions: Localized
+    level: str = Field(min_length=1)
+    estMinutes: int = Field(ge=3, le=120)
+    starterCode: str | None = None
+    testCases: list[PythonTestCase] = Field(default_factory=list)
+    solutionHint: Localized | None = None
+    passage: str | None = None
+    transcript: str | None = None
+    speechText: str | None = None
+    wordTargetMin: int | None = Field(default=None, ge=50, le=1000)
+    writingTaskType: Literal["task1", "task2"] | None = None
+    questions: list[PracticeQuestion] = Field(default_factory=list)
+
+
+class PracticeExerciseSet(BaseModel):
+    """Collection of interactive exercises (tracks/<slug>/exercises/*.json)."""
+
+    schemaVersion: Literal[1] = 1
+    trackId: str = Field(pattern=r"^[a-z0-9-]+$")
+    exercises: list[PracticeExercise] = Field(min_length=1)

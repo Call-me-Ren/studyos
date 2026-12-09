@@ -129,3 +129,22 @@ class AchievementState(BaseModel):
 
     schemaVersion: Literal[1] = 1
     unlocked: dict[str, str] = Field(default_factory=dict)
+
+
+class PracticeSubmission(SyncRecord):
+    """Saved interactive practice submission (data/practice/<track>/<id>.json)."""
+
+    schemaVersion: Literal[1] = 1
+    trackId: str = Field(pattern=r"^[a-z0-9-]+$")
+    exerciseId: str = Field(min_length=1)
+    kind: Literal["python-code", "ielts-reading", "ielts-writing", "ielts-listening"]
+    submittedAt: str = Field(min_length=1)
+    durationSeconds: int = Field(ge=0)
+    codeAnswer: str | None = None
+    writingText: str | None = None
+    wordCount: int | None = Field(default=None, ge=0)
+    mcqAnswers: dict[str, int] = Field(default_factory=dict)
+    passedTests: int | None = Field(default=None, ge=0)
+    totalTests: int | None = Field(default=None, ge=0)
+    scorePercent: float | None = Field(default=None, ge=0, le=100)
+    aiFeedback: str | None = None

@@ -1,0 +1,173 @@
+{
+  "description": "Saved interactive practice submission (data/practice/<track>/<id>.json).",
+  "properties": {
+    "id": {
+      "description": "ULID or stable unique record identifier",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "createdAt": {
+      "description": "ISO 8601 UTC timestamp",
+      "minLength": 1,
+      "title": "Createdat",
+      "type": "string"
+    },
+    "updatedAt": {
+      "description": "ISO 8601 UTC timestamp",
+      "minLength": 1,
+      "title": "Updatedat",
+      "type": "string"
+    },
+    "deleted": {
+      "default": false,
+      "title": "Deleted",
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "exerciseId": {
+      "minLength": 1,
+      "title": "Exerciseid",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "python-code",
+        "ielts-reading",
+        "ielts-writing",
+        "ielts-listening"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "submittedAt": {
+      "minLength": 1,
+      "title": "Submittedat",
+      "type": "string"
+    },
+    "durationSeconds": {
+      "minimum": 0,
+      "title": "Durationseconds",
+      "type": "integer"
+    },
+    "codeAnswer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Codeanswer"
+    },
+    "writingText": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Writingtext"
+    },
+    "wordCount": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wordcount"
+    },
+    "mcqAnswers": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Mcqanswers",
+      "type": "object"
+    },
+    "passedTests": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Passedtests"
+    },
+    "totalTests": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Totaltests"
+    },
+    "scorePercent": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scorepercent"
+    },
+    "aiFeedback": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Aifeedback"
+    }
+  },
+  "required": [
+    "id",
+    "createdAt",
+    "updatedAt",
+    "trackId",
+    "exerciseId",
+    "kind",
+    "submittedAt",
+    "durationSeconds"
+  ],
+  "title": "PracticeSubmission",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

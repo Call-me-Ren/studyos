@@ -8,6 +8,7 @@ import type {
   DailyLog,
   Enrollment,
   FlashcardDeck,
+  PracticeSubmission,
   Profile,
   RoadmapData,
 } from "@/types/generated";
@@ -32,6 +33,7 @@ export class StudyOSDatabase extends Dexie {
   achievements!: Table<AchievementState & { key: string }, string>;
   flashcardDecks!: Table<FlashcardDeck, string>;
   notes!: Table<StudyNote, string>;
+  practiceSubmissions!: Table<PracticeSubmission, string>;
 
   constructor() {
     super("studyos-local-db");
@@ -57,6 +59,18 @@ export class StudyOSDatabase extends Dexie {
       achievements: "key",
       flashcardDecks: "deckId",
       notes: "path",
+    });
+    this.version(4).stores({
+      settings: "key",
+      profiles: "key",
+      enrollments: "trackId",
+      roadmaps: "trackId",
+      dailyLogs: "date",
+      assessments: "path",
+      achievements: "key",
+      flashcardDecks: "deckId",
+      notes: "path",
+      practiceSubmissions: "id, trackId, exerciseId",
     });
   }
 }
@@ -93,6 +107,7 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
       assessments: {},
       flashcardDecks: {},
       notes: {},
+      practiceSubmissions: {},
     };
   }
   const [
@@ -103,6 +118,7 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
     assList,
     deckList,
     noteList,
+    practiceList,
     achRow,
     treeSha,
     lastSyncAt,
@@ -114,6 +130,7 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
     db.assessments.toArray(),
     db.flashcardDecks.toArray(),
     db.notes.toArray(),
+    db.practiceSubmissions.toArray(),
     db.achievements.get("me"),
     getSetting("lastSyncedTreeSha"),
     getSetting("lastSyncAt"),
@@ -153,6 +170,11 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
   const notes: Record<string, StudyNote> = {};
   for (const n of noteList) notes[n.path] = n;
 
+  const practiceSubmissions: Record<string, PracticeSubmission> = {};
+  for (const sub of practiceList) {
+    practiceSubmissions[`practice/${sub.trackId}/${sub.id}.json`] = sub;
+  }
+
   return {
     profile,
     profileUpdatedAt,
@@ -162,6 +184,7 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
     assessments,
     flashcardDecks,
     notes,
+    practiceSubmissions,
     achievements,
     lastSyncedTreeSha: treeSha ?? null,
     lastSyncAt: lastSyncAt ?? null,
@@ -182,6 +205,7 @@ export async function applyLocalSnapshot(snap: LocalSyncSnapshot): Promise<void>
       db.achievements,
       db.flashcardDecks,
       db.notes,
+      db.practiceSubmissions,
     ],
     async () => {
       if (snap.profile) {
@@ -211,6 +235,9 @@ export async function applyLocalSnapshot(snap: LocalSyncSnapshot): Promise<void>
       }
       for (const note of Object.values(snap.notes ?? {})) {
         await db.notes.put(note);
+      }
+      for (const sub of Object.values(snap.practiceSubmissions ?? {})) {
+        await db.practiceSubmissions.put(sub);
       }
       if (snap.lastSyncedTreeSha) {
         await db.settings.put({ key: "lastSyncedTreeSha", value: snap.lastSyncedTreeSha });

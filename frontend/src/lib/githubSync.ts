@@ -5,6 +5,7 @@ import {
   mergeDailyLog,
   mergeEnrollment,
   mergeFlashcardDeck,
+  mergePracticeSubmission,
   mergeRoadmapData,
   mergeStudyNote,
 } from "./syncMerge";
@@ -14,6 +15,7 @@ import type {
   DailyLog,
   Enrollment,
   FlashcardDeck,
+  PracticeSubmission,
   Profile,
   RoadmapData,
 } from "@/types/generated";
@@ -34,6 +36,7 @@ export interface LocalSyncSnapshot {
   assessments: Record<string, AssessmentResult>;
   flashcardDecks?: Record<string, FlashcardDeck>;
   notes?: Record<string, StudyNote>;
+  practiceSubmissions?: Record<string, PracticeSubmission>;
   achievements?: AchievementState;
   lastSyncedTreeSha?: string | null;
   lastSyncAt?: string | null;
@@ -124,6 +127,12 @@ function serializeSnapshotFiles(snap: LocalSyncSnapshot): Record<string, string>
     const cleanPath = notePath.startsWith("notes/") ? notePath : `notes/${notePath}`;
     files[cleanPath] = serializeNoteMarkdown(note);
   }
+  for (const [subPath, sub] of Object.entries(snap.practiceSubmissions ?? {})) {
+    const cleanPath = subPath.startsWith("practice/")
+      ? subPath
+      : `practice/${sub.trackId}/${sub.id}.json`;
+    files[cleanPath] = JSON.stringify(sub, null, 2) + "\n";
+  }
   return files;
 }
 
@@ -136,7 +145,8 @@ function isManagedDataPath(path: string): boolean {
     /^logs\/\d{4}\/\d{2}\/\d{4}-\d{2}-\d{2}\.json$/.test(path) ||
     /^assessments\/.+\.json$/.test(path) ||
     /^flashcards\/[^/]+\.json$/.test(path) ||
-    /^notes\/.+\.md$/.test(path)
+    /^notes\/.+\.md$/.test(path) ||
+    /^practice\/[^/]+\/[^/]+\.json$/.test(path)
   );
 }
 
@@ -204,6 +214,7 @@ export async function syncWithGitHub(
       assessments: { ...initialLocal.assessments },
       flashcardDecks: { ...(initialLocal.flashcardDecks ?? {}) },
       notes: { ...(initialLocal.notes ?? {}) },
+      practiceSubmissions: { ...(initialLocal.practiceSubmissions ?? {}) },
       achievements: initialLocal.achievements,
       lastSyncedTreeSha: remoteTreeSha,
       lastSyncAt: initialLocal.lastSyncAt ?? null,
@@ -268,6 +279,11 @@ export async function syncWithGitHub(
         if (conflictCopy) {
           merged.notes![conflictCopy.path] = conflictCopy;
         }
+      } else if (path.startsWith("practice/")) {
+        merged.practiceSubmissions![path] = mergePracticeSubmission(
+          merged.practiceSubmissions![path],
+          JSON.parse(raw) as PracticeSubmission,
+        );
       }
     }
 

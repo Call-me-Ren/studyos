@@ -3,7 +3,15 @@ import { expect, test, type Page } from "@playwright/test";
 async function openTab(
   page: Page,
   isMobile: boolean,
-  tab: "today" | "roadmap" | "flashcards" | "notes" | "dashboard" | "placement" | "settings",
+  tab:
+    | "today"
+    | "roadmap"
+    | "flashcards"
+    | "notes"
+    | "practice"
+    | "dashboard"
+    | "placement"
+    | "settings",
 ) {
   if (!isMobile) {
     await page.getByTestId(`nav-${tab}`).click();
@@ -96,6 +104,21 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("note-body-input").fill("- Use dict.get(k, default)");
     await page.getByTestId("save-note-btn").click();
     await expect(page.getByTestId("notes-list")).toContainText("Python Dict Tips");
+
+    // 4.5 Practice Hub (Python + IELTS)
+    await openTab(page, isMobile, "practice");
+    await expect(page.getByTestId("practice-view")).toBeVisible();
+    await page.getByTestId("python-save-btn").click();
+    await expect(page.getByTestId("python-saved-badge")).toBeVisible();
+    await page.getByTestId("practice-mode-ielts").click();
+    await page.getByTestId("mcq-rq1-opt-1").click();
+    await page.getByTestId("ielts-grade-btn").click();
+    await expect(page.getByTestId("ielts-score-badge")).toContainText("1 / 4");
+    await page.getByTestId("exercise-item-ielts-writing-task1-commute").click();
+    await page.getByTestId("ielts-writing-editor").fill("The table compares urban transport modes.");
+    await expect(page.getByTestId("writing-word-count")).toContainText("6");
+    await page.getByTestId("ielts-save-writing-btn").click();
+    await expect(page.getByTestId("practice-history")).toContainText("ielts-writing-task1-commute");
 
     // 5. Placement Test
     await openTab(page, isMobile, "placement");

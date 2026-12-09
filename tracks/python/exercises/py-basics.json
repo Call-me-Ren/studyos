@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "trackId": "python",
+  "exercises": [
+    {
+      "schemaVersion": 1,
+      "id": "py-sum-even",
+      "trackId": "python",
+      "kind": "python-code",
+      "title": {
+        "vi": "Tổng các số chẵn trong danh sách",
+        "en": "Sum of Even Numbers in a List"
+      },
+      "instructions": {
+        "vi": "Viết hàm `sum_evens(nums)` trả về tổng các số chẵn trong danh sách `nums`. Dùng list comprehension hoặc generator expression sẽ rất gọn.",
+        "en": "Write a function `sum_evens(nums)` that returns the sum of even integers in `nums`. Try using a generator expression or list comprehension."
+      },
+      "level": "L0",
+      "estMinutes": 8,
+      "starterCode": "def sum_evens(nums: list[int]) -> int:\n    # Viết lời giải của bạn ở đây\n    return 0\n\nprint(sum_evens([1, 2, 3, 4, 6]))",
+      "testCases": [
+        {
+          "id": "t1",
+          "description": {
+            "vi": "Danh sách hỗn hợp [1, 2, 3, 4, 6] -> 12",
+            "en": "Mixed list [1, 2, 3, 4, 6] -> 12"
+          },
+          "assertionCode": "assert sum_evens([1, 2, 3, 4, 6]) == 12"
+        },
+        {
+          "id": "t2",
+          "description": {
+            "vi": "Danh sách rỗng hoặc toàn số lẻ -> 0",
+            "en": "Empty or all-odd list -> 0"
+          },
+          "assertionCode": "assert sum_evens([]) == 0 and sum_evens([1, 3, 5]) == 0"
+        },
+        {
+          "id": "t3",
+          "description": {
+            "vi": "Có số âm và số 0 -> [-4, -1, 0, 2] -> -2",
+            "en": "Includes negative and zero [-4, -1, 0, 2] -> -2"
+          },
+          "assertionCode": "assert sum_evens([-4, -1, 0, 2]) == -2"
+        }
+      ],
+      "solutionHint": {
+        "vi": "Gợi ý: `return sum(x for x in nums if x % 2 == 0)`",
+        "en": "Hint: `return sum(x for x in nums if x % 2 == 0)`"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "py-word-freq",
+      "trackId": "python",
+      "kind": "python-code",
+      "title": {
+        "vi": "Đếm tần suất từ với Dictionary",
+        "en": "Word Frequency Counter with Dict"
+      },
+      "instructions": {
+        "vi": "Viết hàm `word_counts(text)` chuyển chuỗi sang chữ thường, tách theo khoảng trắng và trả về `dict[str, int]` đếm số lần xuất hiện của mỗi từ.",
+        "en": "Write `word_counts(text)` that lowercases `text`, splits on whitespace, and returns a `dict[str, int]` counting each word."
+      },
+      "level": "L1",
+      "estMinutes": 10,
+      "starterCode": "def word_counts(text: str) -> dict[str, int]:\n    counts: dict[str, int] = {}\n    # Dùng counts.get(word, 0) + 1\n    return counts\n\nprint(word_counts('Study Python study daily'))",
+      "testCases": [
+        {
+          "id": "t1",
+          "description": {
+            "vi": "Không phân biệt hoa thường",
+            "en": "Case-insensitive counting"
+          },
+          "assertionCode": "assert word_counts('Study Python study daily') == {'study': 2, 'python': 1, 'daily': 1}"
+        },
+        {
+          "id": "t2",
+          "description": {
+            "vi": "Xử lý khoảng trắng thừa hoặc chuỗi rỗng",
+            "en": "Handles extra spaces and empty string"
+          },
+          "assertionCode": "assert word_counts('   ') == {} and word_counts('a   b a') == {'a': 2, 'b': 1}"
+        }
+      ],
+      "solutionHint": {
+        "vi": "Gợi ý: `for w in text.lower().split(): counts[w] = counts.get(w, 0) + 1`",
+        "en": "Hint: `for w in text.lower().split(): counts[w] = counts.get(w, 0) + 1`"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "py-unique-order",
+      "trackId": "python",
+      "kind": "python-code",
+      "title": {
+        "vi": "Loại phần tử trùng nhưng giữ thứ tự",
+        "en": "Deduplicate List Preserving Order"
+      },
+      "instructions": {
+        "vi": "Viết hàm `dedupe(items)` trả về list mới đã bỏ phần tử trùng lặp nhưng giữ nguyên thứ tự xuất hiện đầu tiên.",
+        "en": "Write `dedupe(items)` returning a new list with duplicates removed while preserving first-seen order."
+      },
+      "level": "L1",
+      "estMinutes": 10,
+      "starterCode": "def dedupe(items: list) -> list:\n    seen = set()\n    result = []\n    return result\n\nprint(dedupe([3, 1, 3, 2, 1]))",
+      "testCases": [
+        {
+          "id": "t1",
+          "description": {
+            "vi": "Giữ nguyên thứ tự [3, 1, 3, 2, 1] -> [3, 1, 2]",
+            "en": "Preserves order [3, 1, 3, 2, 1] -> [3, 1, 2]"
+          },
+          "assertionCode": "assert dedupe([3, 1, 3, 2, 1]) == [3, 1, 2]"
+        },
+        {
+          "id": "t2",
+          "description": {
+            "vi": "Hoạt động với chuỗi và danh sách rỗng",
+            "en": "Works on strings and empty list"
+          },
+          "assertionCode": "assert dedupe(['ielts', 'py', 'ielts']) == ['ielts', 'py'] and dedupe([]) == []"
+        }
+      ],
+      "solutionHint": {
+        "vi": "Gợi ý: Trong Python 3.7+, `list(dict.fromkeys(items))` hoặc kiểm tra `if x not in seen:`.",
+        "en": "Hint: In Python 3.7+, `list(dict.fromkeys(items))` or track with `seen` set."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "py-top-k-students",
+      "trackId": "python",
+      "kind": "python-code",
+      "title": {
+        "vi": "Xếp hạng học viên với sorted & key lambda",
+        "en": "Rank Learners with sorted() and key"
+      },
+      "instructions": {
+        "vi": "Cho danh sách tuple `(name, score)`. Viết `top_learners(records, k)` trả về danh sách `k` tên đứng đầu sắp theo điểm giảm dần (nếu bằng điểm, sắp theo tên tăng dần A-Z).",
+        "en": "Given tuples `(name, score)`, write `top_learners(records, k)` returning the top `k` names sorted by descending score, then ascending name."
+      },
+      "level": "L1",
+      "estMinutes": 12,
+      "starterCode": "def top_learners(records: list[tuple[str, int]], k: int) -> list[str]:\n    return []\n\nprint(top_learners([('An', 85), ('Binh', 92), ('Cuong', 92)], 2))",
+      "testCases": [
+        {
+          "id": "t1",
+          "description": {
+            "vi": "Sắp xếp theo điểm giảm dần và tie-break theo tên",
+            "en": "Sorts descending by score and breaks ties alphabetically"
+          },
+          "assertionCode": "assert top_learners([('An', 85), ('Binh', 92), ('Cuong', 92)], 2) == ['Binh', 'Cuong']"
+        },
+        {
+          "id": "t2",
+          "description": {
+            "vi": "k lớn hơn độ dài danh sách không bị lỗi",
+            "en": "k larger than length works gracefully"
+          },
+          "assertionCode": "assert top_learners([('Minh', 70)], 5) == ['Minh']"
+        }
+      ],
+      "solutionHint": {
+        "vi": "Gợi ý: `sorted(records, key=lambda item: (-item[1], item[0]))[:k]`",
+        "en": "Hint: `sorted(records, key=lambda item: (-item[1], item[0]))[:k]`"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "py-parse-csv-minutes",
+      "trackId": "python",
+      "kind": "python-code",
+      "title": {
+        "vi": "Tổng hợp phút học theo Track từ chuỗi log",
+        "en": "Aggregate Study Minutes by Track"
+      },
+      "instructions": {
+        "vi": "Viết `aggregate_minutes(lines)` nhận danh sách chuỗi dạng `'track,minutes'` (bỏ qua dòng trống hoặc sai định dạng số âm), trả về `dict[str, int]` tổng phút theo từng track.",
+        "en": "Write `aggregate_minutes(lines)` taking `'track,minutes'` lines (ignoring empty lines or invalid/negative values) and returning total minutes per track."
+      },
+      "level": "L2",
+      "estMinutes": 12,
+      "starterCode": "def aggregate_minutes(lines: list[str]) -> dict[str, int]:\n    totals: dict[str, int] = {}\n    return totals\n\nprint(aggregate_minutes(['ielts,30', 'python,45', 'ielts,20']))",
+      "testCases": [
+        {
+          "id": "t1",
+          "description": {
+            "vi": "Cộng dồn nhiều dòng cùng track",
+            "en": "Sums multiple lines for the same track"
+          },
+          "assertionCode": "assert aggregate_minutes(['ielts,30', 'python,45', 'ielts,20']) == {'ielts': 50, 'python': 45}"
+        },
+        {
+          "id": "t2",
+          "description": {
+            "vi": "Bỏ qua dòng trống, dữ liệu lỗi hoặc số <= 0",
+            "en": "Skips empty lines, malformed input, or <= 0 minutes"
+          },
+          "assertionCode": "assert aggregate_minutes(['', 'ielts,abc', 'python,-5', 'ielts, 25']) == {'ielts': 25}"
+        }
+      ],
+      "solutionHint": {
+        "vi": "Gợi ý: Dùng `split(',')`, `try/except ValueError`, và kiểm tra `mins > 0`.",
+        "en": "Hint: Split on `,`, wrap `int(...)` in `try/except ValueError`, check `mins > 0`."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "py-valid-parentheses",
+      "trackId": "python",
+      "kind": "python-code",
+      "title": {
+        "vi": "Kiểm tra ngoặc hợp lệ bằng Stack",
+        "en": "Balanced Brackets with a Stack"
+      },
+      "instructions": {
+        "vi": "Viết `is_balanced(s)` kiểm tra xem các cặp ngoặc `()`, `[]`, `{}` trong chuỗi `s` có đóng mở đúng thứ tự không (bỏ qua ký tự khác).",
+        "en": "Write `is_balanced(s)` checking whether `()`, `[]`, `{}` brackets in `s` open and close in valid nested order (ignore non-bracket chars)."
+      },
+      "level": "L2",
+      "estMinutes": 15,
+      "starterCode": "def is_balanced(s: str) -> bool:\n    stack: list[str] = []\n    return len(stack) == 0\n\nprint(is_balanced('dict[str, list[int]]'))",
+      "testCases": [
+        {
+          "id": "t1",
+          "description": {
+            "vi": "Biểu thức lồng nhau hợp lệ",
+            "en": "Valid nested brackets"
+          },
+          "assertionCode": "assert is_balanced('([{}])') is True and is_balanced('dict[str, (a + b)]') is True"
+        },
+        {
+          "id": "t2",
+          "description": {
+            "vi": "Đóng sai thứ tự hoặc thiếu ngoặc đóng -> False",
+            "en": "Mismatched or unclosed brackets -> False"
+          },
+          "assertionCode": "assert is_balanced('([)]') is False and is_balanced('(((') is False and is_balanced(']') is False"
+        }
+      ],
+      "solutionHint": {
+        "vi": "Gợi ý: Map ngoặc đóng -> ngoặc mở `{')': '(', ']': '[', '}': '{'}` và dùng `list.append` / `list.pop`.",
+        "en": "Hint: Map closing -> opening `{')': '(', ']': '[', '}': '{'}` with list stack."
+      }
+    }
+  ]
+}
