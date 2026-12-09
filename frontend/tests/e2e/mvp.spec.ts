@@ -144,7 +144,23 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("pomodoro-save").click();
     await expect(page.getByTestId("today-budget-pill")).toContainText("25 / 90");
 
-    // 3. Flashcards FSRS Review
+    // 3. Roadmap: toggle done <-> pending directly + launch Week 1 IELTS lesson inside StudyOS
+    await openTab(page, isMobile, "roadmap");
+    await page.getByTestId("milestone-status-ielts-w1-t1-done").click();
+    await expect(page.getByTestId("milestone-status-ielts-w1-t1-done")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByTestId("milestone-status-ielts-w1-t1-pending").click();
+    await expect(page.getByTestId("milestone-status-ielts-w1-t1-pending")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByTestId("roadmap-launch-ielts-w1-t1").click();
+    await expect(page.getByTestId("practice-view")).toBeVisible();
+    await expect(page.getByTestId("practice-view")).toContainText("IPA");
+
+    // 4. Flashcards FSRS Review
     await openTab(page, isMobile, "flashcards");
     await expect(page.getByTestId("flashcard-stage")).toBeVisible();
     const firstFront = await page.getByTestId("flashcard-front").textContent();
@@ -162,9 +178,11 @@ test.describe("StudyOS R2+R3 E2E", () => {
     // 4.5 Practice Hub (Python + IELTS)
     await openTab(page, isMobile, "practice");
     await expect(page.getByTestId("practice-view")).toBeVisible();
+    await page.getByTestId("practice-mode-python").click();
     await page.getByTestId("python-save-btn").click();
     await expect(page.getByTestId("python-saved-badge")).toBeVisible();
     await page.getByTestId("practice-mode-ielts").click();
+    await page.getByTestId("exercise-item-ielts-reading-urban-microclimates").click();
     await page.getByTestId("mcq-rq1-opt-1").click();
     await page.getByTestId("ielts-grade-btn").click();
     await expect(page.getByTestId("ielts-score-badge")).toContainText("1 / 4");

@@ -1,4 +1,4 @@
-const CACHE_NAME = "studyos-shell-v1";
+const CACHE_NAME = "studyos-shell-v2";
 const BASE_PATH = "/studyos";
 const CORE_ASSETS = [
   `${BASE_PATH}/`,
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           const copy = res.clone();
           void caches.open(CACHE_NAME).then((c) => c.put(req, copy));

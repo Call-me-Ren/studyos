@@ -45,11 +45,19 @@ interface PracticeViewProps {
   locale: Locale;
   profile: Profile;
   submissions: PracticeSubmission[];
+  initialMode?: PracticeMode;
+  initialExerciseId?: string;
 }
 
 type PracticeMode = "python" | "ielts";
 
-export function PracticeView({ locale, profile, submissions }: PracticeViewProps) {
+export function PracticeView({
+  locale,
+  profile,
+  submissions,
+  initialMode,
+  initialExerciseId,
+}: PracticeViewProps) {
   const t = useTranslations("practice");
   const packs = useMemo(() => getAllTrackPacks(), []);
 
@@ -69,9 +77,21 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
     [packs],
   );
 
-  const [mode, setMode] = useState<PracticeMode>("python");
-  const [selectedPyId, setSelectedPyId] = useState<string>(pythonExercises[0]?.id ?? "");
-  const [selectedIeltsId, setSelectedIeltsId] = useState<string>(ieltsExercises[0]?.id ?? "");
+  const [mode, setMode] = useState<PracticeMode>(initialMode ?? "python");
+  const [selectedPyId, setSelectedPyId] = useState<string>(() => {
+    if (initialMode === "python" && initialExerciseId) {
+      const match = pythonExercises.find((e) => e.id === initialExerciseId);
+      if (match) return match.id;
+    }
+    return pythonExercises[0]?.id ?? "";
+  });
+  const [selectedIeltsId, setSelectedIeltsId] = useState<string>(() => {
+    if (initialMode === "ielts" && initialExerciseId) {
+      const match = ieltsExercises.find((e) => e.id === initialExerciseId);
+      if (match) return match.id;
+    }
+    return ieltsExercises[0]?.id ?? "";
+  });
 
   const activePy: PracticeExercise | undefined =
     pythonExercises.find((e) => e.id === selectedPyId) ?? pythonExercises[0];

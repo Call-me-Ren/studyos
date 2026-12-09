@@ -30,8 +30,12 @@ export function PlacementView({ locale, profile }: PlacementViewProps) {
     () => getAllTrackPacks().find((p) => p.track.id === "ielts"),
     [],
   );
-  const listeningEx = ieltsPack?.exercises.find((e) => e.kind === "ielts-listening");
-  const readingEx = ieltsPack?.exercises.find((e) => e.kind === "ielts-reading");
+  const listeningEx =
+    ieltsPack?.exercises.find((e) => e.id === "ielts-listening-library-tour") ??
+    ieltsPack?.exercises.find((e) => e.kind === "ielts-listening");
+  const readingEx =
+    ieltsPack?.exercises.find((e) => e.id === "ielts-reading-urban-microclimates") ??
+    ieltsPack?.exercises.find((e) => e.kind === "ielts-reading");
   const writingEx = ieltsPack?.exercises.find((e) => e.kind === "ielts-writing");
 
   const [mockAnswers, setMockAnswers] = useState<Record<string, number>>({});
