@@ -1,4 +1,4 @@
-const CACHE_NAME = "studyos-shell-v3";
+const CACHE_NAME = "studyos-shell-v4";
 const BASE_PATH = "/studyos";
 const CORE_ASSETS = [
   `${BASE_PATH}/`,

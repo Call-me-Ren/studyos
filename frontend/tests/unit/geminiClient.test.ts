@@ -87,6 +87,47 @@ describe("geminiClient", () => {
     expect(createSpy.mock.calls[0]?.[0]).toMatchObject({
       model: TRANSCRIBE_GEMINI_MODEL,
     });
+
+    // Also verifies fallback to general multimodal model when v1beta transcribe returns 404
+    const v1CreateMock = vi
+      .fn()
+      .mockResolvedValueOnce({ id: "fb-1", output_text: "Fallback transcript." })
+      .mockResolvedValueOnce({
+        id: "fb-2",
+        output_text: JSON.stringify({
+          overallBand: 6.0,
+          fluencyCoherence: 6.0,
+          lexicalResource: 6.0,
+          grammaticalRange: 6.0,
+          pronunciation: 6.0,
+          strengths: ["Clear"],
+          improvements: ["More idioms"],
+          sampleUpgrade: "Sample",
+        }),
+      });
+    const factorySpy = vi.fn().mockImplementation((_k: string, apiVersion?: string) => {
+      if (apiVersion === "v1beta") {
+        return {
+          interactions: {
+            create: vi.fn().mockRejectedValue(new Error("404 Model 'gemini-3.5-transcribe' not found")),
+          },
+        };
+      }
+      return {
+        interactions: {
+          create: v1CreateMock,
+        },
+      };
+    });
+    const fbRes = await evaluateIeltsSpeaking({
+      apiKey: "test-key",
+      question: "Hobby?",
+      locale: "en",
+      audioBase64: "AQID",
+      clientFactory: factorySpy,
+    });
+    expect(factorySpy).toHaveBeenCalledWith("test-key", "v1beta");
+    expect(fbRes.transcript).toBe("Fallback transcript.");
   });
 
   it("generates flashcards from notes and runs stateful tutor turns", async () => {
