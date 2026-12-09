@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Entries are generated from Conventional Commits by release-please.
 
+## [0.3.0] - 2026-12-09
+
+### Added
+- Practice Hub (`PracticeView`) with Python Code Lab (Pyodide Web Worker + stdout capture + assertion test runner + 10s timeout) and 6 progressive Python exercises (`tracks/python/exercises/py-basics.json`).
+- IELTS Practice Studio (`tracks/ielts/exercises/ielts-practice.json`): timed Academic Reading passage + MCQ grader, Listening drill with Web Speech audio playback & transcript toggle, and Writing Task 1/2 editor with live word counter.
+- Pydantic schemas `PracticeExerciseSet` & `PracticeSubmission` (`schemas/*.schema.json`), Dexie v4 `practiceSubmissions` store, ZIP backup inclusion, GitHub sync under `practice/<trackId>/<id>.json`, and companion `studyos validate` / `validate-tracks` support.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

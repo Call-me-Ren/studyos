@@ -15,8 +15,8 @@ Chi tiết kỹ thuật: `implementation_plan.md` (bản duyệt) · quyết đ�
 | R1 Design | — | Mobbin research, Figma library (tokens/components), 8 màn chính desktop + mobile | ✅ Done |
 | R2 MVP | v0.1.0 | Track engine, Placement Test, Roadmap, Today + Pomodoro + Log, Dashboard, XP/streak/heatmap, i18n, PWA, GitHub Sync, Onboarding | ✅ Done |
 | R3 | v0.2.0 | Flashcards (FSRS), Knowledge Vault, Ctrl+K, import/export CSV, backup zip, Anki `.apkg` (companion) | ✅ Done |
-| R4 | v0.3.0 | Practice Hub: Pyodide runner + bài có test; IELTS Reading/Listening có giờ; Writing editor | 🚧 Next |
-| R5 | v0.4.0 | AI (Gemini): chấm Writing, Speaking (ghi âm → transcribe → chấm), sinh quiz/flashcard, Tutor chat | ⏳ |
+| R4 | v0.3.0 | Practice Hub: Pyodide runner + bài có test; IELTS Reading/Listening có giờ; Writing editor | ✅ Done |
+| R5 | v0.4.0 | AI (Gemini): chấm Writing, Speaking (ghi âm → transcribe → chấm), sinh quiz/flashcard, Tutor chat | 🚧 Next |
 | R6 | v0.5.0 | Google Calendar + `.ics`, thông báo PWA, báo cáo tuần Gmail (Anti `/schedule`), Mock Test full | ⏳ |
 | R7 | v1.0.0 | a11y WCAG AA, Lighthouse ≥ 90, empty/error states, phím tắt, docs người dùng | ⏳ |
 

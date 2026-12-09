@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "trackId": "ielts",
+  "exercises": [
+    {
+      "schemaVersion": 1,
+      "id": "ielts-reading-urban-microclimates",
+      "trackId": "ielts",
+      "kind": "ielts-reading",
+      "title": {
+        "vi": "Reading Academic: Vi khí hậu đô thị & Bề mặt phản xạ",
+        "en": "Academic Reading: Urban Microclimates & Cool Surfaces"
+      },
+      "instructions": {
+        "vi": "Đọc đoạn văn học thuật dưới đây trong 12 phút và trả lời 4 câu hỏi đọc hiểu theo phong cách IELTS.",
+        "en": "Read the academic passage within 12 minutes and answer the 4 IELTS-style comprehension questions."
+      },
+      "level": "B1-B2",
+      "estMinutes": 12,
+      "passage": "Cities consistently register higher air and surface temperatures than surrounding rural landscapes, a phenomenon known as the urban heat island (UHI) effect. Dense clusters of dark asphalt roads and heat-absorbing roofs trap solar radiation throughout the afternoon and release it slowly after sunset. While street trees remain one of the most resilient cooling interventions because evapotranspiration cools adjacent air as well as shading pavements, their benefits take years to mature and require subterranean soil volume that crowded utility corridors rarely permit.\n\nConsequently, several municipal planners have turned to high-albedo 'cool coatings' applied to flat commercial rooftops and low-speed neighborhood streets. Field trials conducted across Mediterranean and subtropical coastal cities found that reflective acrylic coatings lowered peak roof-surface temperatures by up to 18 degrees Celsius and trimmed top-floor air-conditioning demand by roughly 12 percent. Critics nevertheless caution against indiscriminate deployment: on unshaded pedestrian plazas surrounded by glass facades, bouncing sunlight downward can temporarily increase thermal discomfort for walkers at street level unless coatings are paired with pergolas or deciduous canopies.",
+      "questions": [
+        {
+          "id": "rq1",
+          "prompt": {
+            "vi": "Theo đoạn 1, trở ngại chính khiến việc trồng cây xanh đô thị chậm phát huy tối đa hiệu quả là gì?",
+            "en": "According to Paragraph 1, what limits how quickly and widely street trees can cool dense cities?"
+          },
+          "options": [
+            "Cây làm tăng bức xạ mặt trời vào ban đêm",
+            "Cần nhiều năm để trưởng thành và đòi hỏi không gian đất ngầm dưới lòng đường chật hẹp",
+            "Cây chỉ hiệu quả ở vùng nông thôn chứ không tác dụng trong đô thị",
+            "Chi phí sơn phản xạ rẻ hơn nước tưới cây"
+          ],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "Đoạn 1 nêu rõ cây cần nhiều năm trưởng thành và cần thể tích đất ngầm mà hạ tầng kỹ thuật chật hẹp hiếm khi đáp ứng được.",
+            "en": "Paragraph 1 notes trees take years to mature and need subterranean soil volume rarely permitted in crowded utility corridors."
+          }
+        },
+        {
+          "id": "rq2",
+          "prompt": {
+            "vi": "Trong các thử nghiệm thực địa, lớp phủ phản xạ giúp giảm khoảng bao nhiêu phần trăm nhu cầu điều hòa ở tầng trên cùng?",
+            "en": "In field trials, roughly how much did reflective coatings reduce top-floor air-conditioning demand?"
+          },
+          "options": [
+            "About 18 percent",
+            "About 12 percent",
+            "More than 30 percent",
+            "Only after sunset"
+          ],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "Đoạn 2: '...lowered peak roof-surface temperatures by up to 18 degrees Celsius and trimmed top-floor air-conditioning demand by roughly 12 percent.'",
+            "en": "Paragraph 2 states top-floor AC demand fell by roughly 12 percent (18 was degrees Celsius, a classic IELTS number distractor)."
+          }
+        },
+        {
+          "id": "rq3",
+          "prompt": {
+            "vi": "Vì sao một số nhà phê bình cảnh báo không nên sơn phản xạ tràn lan ở quảng trường đi bộ không có bóng râm?",
+            "en": "Why do critics warn against applying reflective coatings indiscriminately on unshaded pedestrian plazas?"
+          },
+          "options": [
+            "Lớp sơn làm mái nhà hấp thụ nhiều nhiệt hơn",
+            "Ánh nắng phản xạ có thể làm người đi bộ ở mặt đất thấy nóng bức khó chịu hơn",
+            "Sơn làm hỏng rễ cây bên dưới đường",
+            "Sơn chỉ bền trong điều kiện khí hậu lạnh"
+          ],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "Ánh sáng bị hắt ra xung quanh ở không gian có mặt kính và thiếu mái che có thể làm tăng cảm giác nóng cho người đi bộ.",
+            "en": "Bouncing sunlight onto pedestrian plazas surrounded by glass facades can temporarily raise thermal discomfort for walkers."
+          }
+        },
+        {
+          "id": "rq4",
+          "prompt": {
+            "vi": "Thái độ tổng thể của tác giả đối với 'cool coatings' trong đoạn văn là gì?",
+            "en": "What is the author's overall stance toward 'cool coatings' in the passage?"
+          },
+          "options": [
+            "Hoàn toàn phản đối việc sử dụng chúng",
+            "Xem đây là giải pháp thay thế vĩnh viễn mọi cây xanh",
+            "Ghi nhận hiệu quả đo được nhưng nhấn mạnh cần kết hợp che nắng phù hợp ngữ cảnh",
+            "Cho rằng chưa từng có thử nghiệm thực tế nào"
+          ],
+          "correctIndex": 2,
+          "explanation": {
+            "vi": "Tác giả dẫn số liệu tích cực (giảm 18°C bề mặt, 12% AC) nhưng lưu ý cần kết hợp giàn che hoặc tán cây.",
+            "en": "Balanced view: highlights measurable cooling benefits while stressing context-aware pairing with shade structures."
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "ielts-listening-library-tour",
+      "trackId": "ielts",
+      "kind": "ielts-listening",
+      "title": {
+        "vi": "Listening Section 1: Đăng ký thẻ thư viện nghiên cứu",
+        "en": "Listening Section 1: University Library Orientation"
+      },
+      "instructions": {
+        "vi": "Nhấn 'Phát âm thanh' để nghe đoạn hội thoại mô phỏng (chạy trực tiếp bằng giọng đọc của trình duyệt, hỗ trợ chỉnh tốc độ 0.85x / 1.0x), sau đó trả lời 3 câu hỏi.",
+        "en": "Press Play Audio to listen to the simulated dialogue via browser speech synthesis (adjustable speed), then answer the 3 questions."
+      },
+      "level": "B1",
+      "estMinutes": 8,
+      "speechText": "Welcome to the Northgate University Library orientation. Before using the quiet study pods on Level Three, every new member needs to activate a digital access pass. The main reception desk stays open until eight fifteen p m on weekdays, though the automated self-checkout kiosks operate until midnight. If you plan to borrow specialist economics journals, remember that reference editions may not leave the building, while standard textbooks can be checked out for fourteen days. Finally, weekly Python and academic writing drop-in clinics take place every Thursday afternoon at four thirty in Seminar Room B.",
+      "transcript": "Welcome to the Northgate University Library orientation. Before using the quiet study pods on Level Three, every new member needs to activate a digital access pass. The main reception desk stays open until 8:15 p.m. on weekdays, though the automated self-checkout kiosks operate until midnight. If you plan to borrow specialist economics journals, remember that reference editions may not leave the building, while standard textbooks can be checked out for 14 days. Finally, weekly Python and academic writing drop-in clinics take place every Thursday afternoon at 4:30 in Seminar Room B.",
+      "questions": [
+        {
+          "id": "lq1",
+          "prompt": {
+            "vi": "Quầy lễ tân chính đóng cửa lúc mấy giờ vào các ngày trong tuần?",
+            "en": "Until what time does the main reception desk stay open on weekdays?"
+          },
+          "options": [
+            "8:15 p.m.",
+            "8:50 p.m.",
+            "12:00 midnight",
+            "4:30 p.m."
+          ],
+          "correctIndex": 0,
+          "explanation": {
+            "vi": "Thông báo nói 'until eight fifteen p m', còn máy tự mượn chạy đến nửa đêm.",
+            "en": "Reception stays open until 8:15 p.m.; midnight applies to self-checkout kiosks."
+          }
+        },
+        {
+          "id": "lq2",
+          "prompt": {
+            "vi": "Thời hạn mượn sách giáo khoa tiêu chuẩn (standard textbooks) là bao lâu?",
+            "en": "How long can standard textbooks be checked out?"
+          },
+          "options": [
+            "7 days",
+            "14 days",
+            "Cannot leave the building",
+            "30 days"
+          ],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "Reference journals không được mang ra ngoài, còn standard textbooks mượn được 14 ngày.",
+            "en": "Reference editions stay inside; standard textbooks may be borrowed for 14 days."
+          }
+        },
+        {
+          "id": "lq3",
+          "prompt": {
+            "vi": "Buổi hỗ trợ kỹ năng viết học thuật & Python diễn ra khi nào và ở đâu?",
+            "en": "When and where do the weekly drop-in clinics happen?"
+          },
+          "options": [
+            "Tuesday 4:30 p.m., Level 3",
+            "Thursday 4:30 p.m., Seminar Room B",
+            "Thursday 8:15 p.m., Seminar Room B",
+            "Every weekday at noon"
+          ],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "'every Thursday afternoon at four thirty in Seminar Room B.'",
+            "en": "Every Thursday at 4:30 p.m. in Seminar Room B."
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "ielts-writing-task1-commute",
+      "trackId": "ielts",
+      "kind": "ielts-writing",
+      "writingTaskType": "task1",
+      "wordTargetMin": 150,
+      "title": {
+        "vi": "Writing Task 1: Xu hướng phương tiện đi làm (2010–2025)",
+        "en": "Writing Task 1: Urban Commute Modes (2010–2025)"
+      },
+      "instructions": {
+        "vi": "Viết ít nhất 150 từ trong 20 phút: Mở bài (paraphrase), Overview (2 xu hướng nổi bật), và 2 đoạn Body chọn lọc số liệu so sánh.",
+        "en": "Write at least 150 words in 20 minutes: Introduction (paraphrase), Overview (2 main trends), and 2 concise Body paragraphs with comparisons."
+      },
+      "level": "B1-B2",
+      "estMinutes": 20,
+      "passage": "Dataset Summary — Percentage of commuters by primary transport mode in a coastal city:\n• Private Car: 52% (2010) -> 48% (2015) -> 41% (2020) -> 34% (2025)\n• Metro Rail: 18% (2010) -> 24% (2015) -> 31% (2020) -> 39% (2025)\n• Public Bus: 22% (2010) -> 20% (2015) -> 18% (2020) -> 15% (2025)\n• Cycling: 8% (2010) -> 8% (2015) -> 10% (2020) -> 12% (2025)\nWrite a clear Academic Task 1 summary describing the shifts over the 15-year period.",
+      "questions": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "ielts-writing-task2-remote-learning",
+      "trackId": "ielts",
+      "kind": "ielts-writing",
+      "writingTaskType": "task2",
+      "wordTargetMin": 250,
+      "title": {
+        "vi": "Writing Task 2: Tự học trực tuyến vs. Lớp học truyền thống",
+        "en": "Writing Task 2: Online Self-Study vs. Traditional Classrooms"
+      },
+      "instructions": {
+        "vi": "Viết ít nhất 250 từ trong 40 phút. Nêu rõ quan điểm xuyên suốt (Introduction -> 2 Body Paragraphs có PEEL -> Conclusion).",
+        "en": "Write at least 250 words in 40 minutes. Keep a clear position across Introduction, two PEEL Body paragraphs, and Conclusion."
+      },
+      "level": "B2",
+      "estMinutes": 40,
+      "passage": "Prompt: Many universities and training programs now offer self-paced digital courses alongside traditional in-person lectures. While self-study tools improve flexibility, some educators argue that face-to-face classrooms remain essential for deep learning and discipline.\n\nDiscuss both views and give your own opinion.",
+      "questions": []
+    }
+  ]
+}

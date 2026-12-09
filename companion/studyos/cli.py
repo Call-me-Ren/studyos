@@ -25,6 +25,8 @@ from studyos.schemas import (
     FlashcardItem,
     Localized,
     PlacementTest,
+    PracticeExerciseSet,
+    PracticeSubmission,
     Profile,
     ResourceList,
     RoadmapData,
@@ -115,6 +117,11 @@ def validate_tracks(
             for deck_file in sorted(decks_dir.glob("*.json")):
                 errors.extend(_validate_model(deck_file, FlashcardDeck))
 
+        exercises_dir = pack / "exercises"
+        if exercises_dir.exists():
+            for ex_file in sorted(exercises_dir.glob("*.json")):
+                errors.extend(_validate_model(ex_file, PracticeExerciseSet))
+
     if errors:
         for err in errors:
             typer.echo(f"ERROR: {err}", err=True)
@@ -156,6 +163,7 @@ def validate_data(
     for folder, model in [
         ("logs", DailyLog),
         ("assessments", AssessmentResult),
+        ("practice", PracticeSubmission),
     ]:
         sub = data_dir / folder
         if sub.exists():

@@ -4,6 +4,7 @@ import { db, exportLocalSnapshot, getSetting, setSetting } from "./db";
 import { gradeFlashcard, type FlashcardRating } from "./fsrsEngine";
 import { syncWithGitHub, type SyncResult } from "./githubSync";
 import { serializeNoteMarkdown, slugifyTitle, type StudyNote } from "./notes";
+import { buildPracticeSubmission } from "./practice";
 import { buildCalibratedRoadmap } from "./scheduler";
 import { computeStreak } from "./streak";
 import { getAllTrackPacks, getTrackPack } from "./tracks";
@@ -16,6 +17,8 @@ import type {
   FlashcardDeck,
   FlashcardItem,
   MilestoneState,
+  PracticeExercise,
+  PracticeSubmission,
   Profile,
   RoadmapData,
   StudySession,
@@ -351,6 +354,39 @@ export async function softDeleteNote(path: string): Promise<void> {
   });
 }
 
+export async function savePracticeSubmission(input: {
+  trackId: string;
+  exerciseId: string;
+  kind: PracticeExercise["kind"];
+  durationSeconds: number;
+  codeAnswer?: string | null;
+  writingText?: string | null;
+  wordCount?: number | null;
+  mcqAnswers?: Record<string, number>;
+  passedTests?: number | null;
+  totalTests?: number | null;
+  scorePercent?: number | null;
+  aiFeedback?: string | null;
+  profile: Profile;
+  logSession?: boolean;
+}): Promise<PracticeSubmission | null> {
+  if (!db) return null;
+  const sub = buildPracticeSubmission(input);
+  await db.practiceSubmissions.put(sub);
+  if (input.logSession !== false) {
+    const mins = Math.max(1, Math.round(input.durationSeconds / 60));
+    await logStudySession({
+      trackId: input.trackId,
+      skill: input.kind,
+      durationMinutes: mins,
+      mode: "practice",
+      notes: `Practice: ${input.exerciseId}`,
+      profile: input.profile,
+    });
+  }
+  return sub;
+}
+
 export async function buildZipBackupBlob(): Promise<Blob> {
   const snap = await exportLocalSnapshot();
   const zip = new JSZip();
@@ -376,6 +412,12 @@ export async function buildZipBackupBlob(): Promise<Blob> {
   }
   for (const [p, note] of Object.entries(snap.notes ?? {})) {
     zip.file(p.startsWith("notes/") ? p : `notes/${p}`, serializeNoteMarkdown(note));
+  }
+  for (const [p, sub] of Object.entries(snap.practiceSubmissions ?? {})) {
+    zip.file(
+      p.startsWith("practice/") ? p : `practice/${sub.trackId}/${sub.id}.json`,
+      JSON.stringify(sub, null, 2) + "\n",
+    );
   }
   return zip.generateAsync({ type: "blob" });
 }

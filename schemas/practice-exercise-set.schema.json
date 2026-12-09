@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "Localized": {
+      "description": "Bilingual text pair in Vietnamese and English.",
+      "properties": {
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "title": "Localized",
+      "type": "object"
+    },
+    "PracticeExercise": {
+      "description": "Single interactive practice item inside a Track Pack.",
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "default": 1,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "trackId": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Trackid",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "python-code",
+            "ielts-reading",
+            "ielts-writing",
+            "ielts-listening"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "instructions": {
+          "$ref": "#/$defs/Localized"
+        },
+        "level": {
+          "minLength": 1,
+          "title": "Level",
+          "type": "string"
+        },
+        "estMinutes": {
+          "maximum": 120,
+          "minimum": 3,
+          "title": "Estminutes",
+          "type": "integer"
+        },
+        "starterCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Startercode"
+        },
+        "testCases": {
+          "items": {
+            "$ref": "#/$defs/PythonTestCase"
+          },
+          "title": "Testcases",
+          "type": "array"
+        },
+        "solutionHint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Localized"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "passage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passage"
+        },
+        "transcript": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transcript"
+        },
+        "speechText": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speechtext"
+        },
+        "wordTargetMin": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 50,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wordtargetmin"
+        },
+        "writingTaskType": {
+          "anyOf": [
+            {
+              "enum": [
+                "task1",
+                "task2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Writingtasktype"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/PracticeQuestion"
+          },
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "trackId",
+        "kind",
+        "title",
+        "instructions",
+        "level",
+        "estMinutes"
+      ],
+      "title": "PracticeExercise",
+      "type": "object"
+    },
+    "PracticeQuestion": {
+      "description": "Multiple-choice question for IELTS Reading or Listening practice.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "prompt": {
+          "$ref": "#/$defs/Localized"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Options",
+          "type": "array"
+        },
+        "correctIndex": {
+          "minimum": 0,
+          "title": "Correctindex",
+          "type": "integer"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Localized"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "prompt",
+        "options",
+        "correctIndex"
+      ],
+      "title": "PracticeQuestion",
+      "type": "object"
+    },
+    "PythonTestCase": {
+      "description": "Automated Python assertion test evaluated against learner solution.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "$ref": "#/$defs/Localized"
+        },
+        "assertionCode": {
+          "minLength": 1,
+          "title": "Assertioncode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "assertionCode"
+      ],
+      "title": "PythonTestCase",
+      "type": "object"
+    }
+  },
+  "description": "Collection of interactive exercises (tracks/<slug>/exercises/*.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "exercises": {
+      "items": {
+        "$ref": "#/$defs/PracticeExercise"
+      },
+      "minItems": 1,
+      "title": "Exercises",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trackId",
+    "exercises"
+  ],
+  "title": "PracticeExerciseSet",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

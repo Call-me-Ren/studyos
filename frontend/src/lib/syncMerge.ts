@@ -5,6 +5,7 @@ import type {
   Enrollment,
   FlashcardDeck,
   FlashcardItem,
+  PracticeSubmission,
   Profile,
   RoadmapData,
   StudySession,
@@ -106,6 +107,16 @@ export function mergeAssessment(
   remote: AssessmentResult | undefined,
 ): AssessmentResult {
   if (!local) return remote as AssessmentResult;
+  if (!remote) return local;
+  return local.updatedAt >= remote.updatedAt ? local : remote;
+}
+
+/** Merge two PracticeSubmission records by `updatedAt`. */
+export function mergePracticeSubmission(
+  local: PracticeSubmission | undefined,
+  remote: PracticeSubmission | undefined,
+): PracticeSubmission {
+  if (!local) return remote as PracticeSubmission;
   if (!remote) return local;
   return local.updatedAt >= remote.updatedAt ? local : remote;
 }

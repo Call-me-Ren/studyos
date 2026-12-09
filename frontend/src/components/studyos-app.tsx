@@ -8,6 +8,7 @@ import {
   BookMarked,
   CalendarCheck,
   ClipboardCheck,
+  Code2,
   Compass,
   FileText,
   Languages,
@@ -40,6 +41,7 @@ import { FlashcardsView } from "./views/flashcards-view";
 import { NotesView } from "./views/notes-view";
 import { OnboardingModal } from "./views/onboarding-modal";
 import { PlacementView } from "./views/placement-view";
+import { PracticeView } from "./views/practice-view";
 import { ResourcesView } from "./views/resources-view";
 import { RoadmapView } from "./views/roadmap-view";
 import { SettingsView } from "./views/settings-view";
@@ -51,6 +53,7 @@ type TabId =
   | "roadmap"
   | "flashcards"
   | "notes"
+  | "practice"
   | "placement"
   | "resources"
   | "settings";
@@ -88,6 +91,8 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   const logs = useLiveQuery(() => (db ? db.dailyLogs.toArray() : []), []) ?? [];
   const decks = useLiveQuery(() => (db ? db.flashcardDecks.toArray() : []), []) ?? [];
   const notes = useLiveQuery(() => (db ? db.notes.toArray() : []), []) ?? [];
+  const practiceSubmissions =
+    useLiveQuery(() => (db ? db.practiceSubmissions.toArray() : []), []) ?? [];
   const achRow = useLiveQuery(() => (db ? db.achievements.get("me") : undefined), []);
   const lastSyncRow = useLiveQuery(() => (db ? db.settings.get("lastSyncAt") : undefined), []);
 
@@ -128,6 +133,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
     { id: "roadmap", label: t("nav.roadmap"), icon: Compass },
     { id: "flashcards", label: t("nav.flashcards"), icon: Layers },
     { id: "notes", label: t("nav.notes"), icon: FileText },
+    { id: "practice", label: t("nav.practice"), icon: Code2 },
     { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
     { id: "resources", label: t("nav.resources"), icon: BookMarked },
     { id: "settings", label: t("nav.settings"), icon: Settings },
@@ -141,6 +147,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   ];
 
   const moreMobileTabs: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
+    { id: "practice", label: t("nav.practice"), icon: Code2 },
     { id: "dashboard", label: t("nav.dashboard"), icon: BarChart3 },
     { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
     { id: "resources", label: t("nav.resources"), icon: BookMarked },
@@ -297,6 +304,14 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
           ) : null}
 
           {activeTab === "notes" ? <NotesView locale={locale} notes={notes} /> : null}
+
+          {activeTab === "practice" ? (
+            <PracticeView
+              locale={locale}
+              profile={profile}
+              submissions={practiceSubmissions}
+            />
+          ) : null}
 
           {activeTab === "placement" ? <PlacementView locale={locale} profile={profile} /> : null}
 

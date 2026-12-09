@@ -39,6 +39,9 @@ exportsList.push(
 exportsList.push('export type { MilestoneState } from "./roadmap";');
 exportsList.push('export type { StudySession } from "./daily-log";');
 exportsList.push('export type { FlashcardItem, FsrsCardState } from "./flashcard-deck";');
+exportsList.push(
+  'export type { PracticeExercise, PythonTestCase, PracticeQuestion } from "./practice-exercise-set";',
+);
 
 writeFileSync(
   join(outDir, "index.ts"),

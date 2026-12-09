@@ -2,6 +2,7 @@ import bundledPacks from "@/data/tracks.generated.json";
 import type {
   FlashcardDeck,
   PlacementTest,
+  PracticeExercise,
   ResourceItem,
   ResourceList,
   RoadmapTemplate,
@@ -14,6 +15,7 @@ export interface TrackPack {
   roadmapTemplate: RoadmapTemplate | null;
   placementTest: PlacementTest | null;
   decks: FlashcardDeck[];
+  exercises: PracticeExercise[];
 }
 
 const PACKS = bundledPacks as TrackPack[];
