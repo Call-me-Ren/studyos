@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Localized": {
+      "description": "Bilingual text pair in Vietnamese and English.",
+      "properties": {
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "title": "Localized",
+      "type": "object"
+    }
+  },
+  "description": "Track Pack manifest (tracks/<slug>/track.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "$ref": "#/$defs/Localized"
+    },
+    "description": {
+      "$ref": "#/$defs/Localized"
+    },
+    "color": {
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "title": "Color",
+      "type": "string"
+    },
+    "icon": {
+      "minLength": 1,
+      "title": "Icon",
+      "type": "string"
+    },
+    "skills": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Skills",
+      "type": "array"
+    },
+    "levels": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Levels",
+      "type": "array"
+    },
+    "modules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Modules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "description",
+    "color",
+    "icon",
+    "skills",
+    "levels"
+  ],
+  "title": "Track",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

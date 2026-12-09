@@ -1,0 +1,40 @@
+{
+  "app": {
+    "name": "StudyOS",
+    "tagline": "Personal Learning OS · Local-first & coached by Anti",
+    "badge": "R0 · Foundation Build",
+    "status": "Offline-ready PWA"
+  },
+  "controls": {
+    "languageLabel": "Language",
+    "switchToEn": "EN",
+    "switchToVi": "VI",
+    "themeLabel": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "hero": {
+    "title": "Structured learning, measured every day",
+    "subtitle": "Welcome to StudyOS — a focused workspace for IELTS Academic, Python Programming, and every new skill you choose to master."
+  },
+  "tracks": {
+    "heading": "Active Learning Tracks",
+    "ielts": {
+      "name": "IELTS Academic",
+      "goal": "Target Band 6.5 – 7.0",
+      "summary": "All four skills, FSRS Academic Word List, and guided review with Anti & Gemini."
+    },
+    "python": {
+      "name": "Python Programming",
+      "goal": "From basics to real projects",
+      "summary": "In-browser Python runner (Pyodide), OOP, FastAPI, and contributing directly to StudyOS."
+    }
+  },
+  "architecture": {
+    "heading": "Built for Desktop & Mobile",
+    "localFirst": "Stored offline in IndexedDB so you can study anywhere without internet.",
+    "githubSync": "Synced as clean Markdown & JSON files to your private GitHub repository.",
+    "coach": "Antigravity reads your workspace directly to review, grade, and coach."
+  },
+  "diacriticsCheck": "Vietnamese diacritics check: Ă ă Â â Đ đ Ê ê Ô ô Ơ ơ Ư ư — crisp rendering."
+}

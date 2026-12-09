@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "Localized": {
+      "description": "Bilingual text pair in Vietnamese and English.",
+      "properties": {
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "title": "Localized",
+      "type": "object"
+    },
+    "ResourceItem": {
+      "description": "A single curated external learning resource.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "type": {
+          "enum": [
+            "website",
+            "book",
+            "video",
+            "course",
+            "app",
+            "docs"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://.+",
+          "title": "Url",
+          "type": "string"
+        },
+        "level": {
+          "minLength": 1,
+          "title": "Level",
+          "type": "string"
+        },
+        "free": {
+          "title": "Free",
+          "type": "boolean"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "vi",
+            "bilingual"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Localized"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "url",
+        "level",
+        "free",
+        "language"
+      ],
+      "title": "ResourceItem",
+      "type": "object"
+    }
+  },
+  "description": "Curated resource catalog for a track (tracks/<slug>/resources.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "resources": {
+      "items": {
+        "$ref": "#/$defs/ResourceItem"
+      },
+      "title": "Resources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trackId"
+  ],
+  "title": "ResourceList",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

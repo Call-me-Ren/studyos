@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ielts",
+  "name": {
+    "vi": "Luyện thi IELTS",
+    "en": "IELTS Academic"
+  },
+  "description": {
+    "vi": "Xây nền tảng và nâng band IELTS 4 kỹ năng lên 6.5–7.0.",
+    "en": "Build English foundations and reach IELTS Band 6.5–7.0 across all four skills."
+  },
+  "color": "#0F766E",
+  "icon": "book-open",
+  "skills": ["listening", "reading", "writing", "speaking", "grammar", "vocabulary"],
+  "levels": ["A2", "B1", "B2", "C1"],
+  "modules": ["quiz", "flashcards", "notes", "ielts-writing", "ielts-speaking", "timed-reading"]
+}

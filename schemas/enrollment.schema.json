@@ -1,0 +1,71 @@
+{
+  "description": "Active or paused track enrollment (data/enrollments/<track>.json).",
+  "properties": {
+    "id": {
+      "description": "ULID or stable unique record identifier",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "createdAt": {
+      "description": "ISO 8601 UTC timestamp",
+      "minLength": 1,
+      "title": "Createdat",
+      "type": "string"
+    },
+    "updatedAt": {
+      "description": "ISO 8601 UTC timestamp",
+      "minLength": 1,
+      "title": "Updatedat",
+      "type": "string"
+    },
+    "deleted": {
+      "default": false,
+      "title": "Deleted",
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "active": {
+      "default": true,
+      "title": "Active",
+      "type": "boolean"
+    },
+    "currentLevel": {
+      "minLength": 1,
+      "title": "Currentlevel",
+      "type": "string"
+    },
+    "targetLevel": {
+      "minLength": 1,
+      "title": "Targetlevel",
+      "type": "string"
+    },
+    "startedAt": {
+      "minLength": 1,
+      "title": "Startedat",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "createdAt",
+    "updatedAt",
+    "trackId",
+    "currentLevel",
+    "targetLevel",
+    "startedAt"
+  ],
+  "title": "Enrollment",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

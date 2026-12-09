@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "MilestoneState": {
+      "description": "Learner progress for a single roadmap task.",
+      "properties": {
+        "id": {
+          "description": "ULID or stable unique record identifier",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "ISO 8601 UTC timestamp",
+          "minLength": 1,
+          "title": "Createdat",
+          "type": "string"
+        },
+        "updatedAt": {
+          "description": "ISO 8601 UTC timestamp",
+          "minLength": 1,
+          "title": "Updatedat",
+          "type": "string"
+        },
+        "deleted": {
+          "default": false,
+          "title": "Deleted",
+          "type": "boolean"
+        },
+        "taskId": {
+          "minLength": 1,
+          "title": "Taskid",
+          "type": "string"
+        },
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "in_progress",
+            "done",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completedat"
+        },
+        "evidenceRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidenceref"
+        }
+      },
+      "required": [
+        "id",
+        "createdAt",
+        "updatedAt",
+        "taskId"
+      ],
+      "title": "MilestoneState",
+      "type": "object"
+    }
+  },
+  "description": "Personalised track roadmap state (data/roadmaps/<track>.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "currentLevel": {
+      "minLength": 1,
+      "title": "Currentlevel",
+      "type": "string"
+    },
+    "targetLevel": {
+      "minLength": 1,
+      "title": "Targetlevel",
+      "type": "string"
+    },
+    "milestones": {
+      "items": {
+        "$ref": "#/$defs/MilestoneState"
+      },
+      "title": "Milestones",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trackId",
+    "currentLevel",
+    "targetLevel"
+  ],
+  "title": "RoadmapData",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

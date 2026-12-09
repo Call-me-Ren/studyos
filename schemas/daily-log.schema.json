@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "StudySession": {
+      "description": "Single logged focus/study session.",
+      "properties": {
+        "id": {
+          "description": "ULID or stable unique record identifier",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "ISO 8601 UTC timestamp",
+          "minLength": 1,
+          "title": "Createdat",
+          "type": "string"
+        },
+        "updatedAt": {
+          "description": "ISO 8601 UTC timestamp",
+          "minLength": 1,
+          "title": "Updatedat",
+          "type": "string"
+        },
+        "deleted": {
+          "default": false,
+          "title": "Deleted",
+          "type": "boolean"
+        },
+        "trackId": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Trackid",
+          "type": "string"
+        },
+        "taskId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Taskid"
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skill"
+        },
+        "startedAt": {
+          "minLength": 1,
+          "title": "Startedat",
+          "type": "string"
+        },
+        "endedAt": {
+          "minLength": 1,
+          "title": "Endedat",
+          "type": "string"
+        },
+        "durationMinutes": {
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Durationminutes",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "pomodoro",
+          "enum": [
+            "pomodoro",
+            "free",
+            "practice"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "createdAt",
+        "updatedAt",
+        "trackId",
+        "startedAt",
+        "endedAt",
+        "durationMinutes"
+      ],
+      "title": "StudySession",
+      "type": "object"
+    }
+  },
+  "description": "Daily study log file (data/logs/YYYY/MM/YYYY-MM-DD.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Date",
+      "type": "string"
+    },
+    "sessions": {
+      "items": {
+        "$ref": "#/$defs/StudySession"
+      },
+      "title": "Sessions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "title": "DailyLog",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

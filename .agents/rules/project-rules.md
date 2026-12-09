@@ -1,19 +1,14 @@
 ---
-description: Core StudyOS project rules synced with RULE.md and AGENTS.md
+description: Core StudyOS project rules (auto-loaded). Source of truth is RULE.md and AGENTS.md.
 ---
 
-# StudyOS Project Rules (Auto-loaded)
+# StudyOS Project Rules
 
-1. **Git Workflow**:
-   - Never develop large features directly on `main`. Always branch (`feat/...`, `fix/...`, `docs/...`, `chore/...`).
-   - All Git commit messages MUST be in English using **Conventional Commits** (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
-2. **Data Architecture**:
-   - `data/` (`.md` and `.json` files) is the **Source of Truth** for all roadmaps, study logs, notes, flashcards, assessments, and resources.
-   - SQLite is a local rebuildable cache/index only; never commit `*.db` / `*.sqlite` files.
-3. **Tech Stack & Quality**:
-   - Backend: Python FastAPI, Pydantic, `pytest`, `ruff`.
-   - Frontend: Next.js (App Router), strict TypeScript, Tailwind CSS, PWA, bilingual **VI / EN** i18n (never hardcode UI strings without i18n keys).
-   - Reference UI/UX skills (`ui-ux-pro-max`, `ui-styling`) when designing UI components.
-4. **Coaching Conduct**:
-   - Always check `RULE.md`, `PLAN.md`, `INSTRUCTION.md`, and `AGENTS.md` when managing learning plans or building features.
-   - Guide step-by-step for IELTS & Python exercises; do not give away full solutions before the learner attempts or asks to compare.
+1. **Read first**: `AGENTS.md`, `RULE.md`, `PLAN.md`, relevant `docs/adr/*` and `specs/*` before changing code or learning data.
+2. **Spec-first**: every feature starts with `specs/NNN-<name>.md`; implement with the `agent-loop` skill until all quality gates exit 0 (cap 10–20 iterations, stop on blockers). Use the project skill `studyos-feature`.
+3. **Git**: never commit directly to `main`; branch `feat/NNN-*`, `fix/*`, `docs/*`, `chore/*`; English Conventional Commits; merge via PR only when CI is green.
+4. **Architecture** (ADR-0001): local-first PWA (Next.js static export on GitHub Pages) + IndexedDB + GitHub API sync to the private `studyos-data` repo cloned at `./data` (gitignored). The Python companion is a CLI/local tool, not a required server.
+5. **Schemas**: Pydantic models in `companion/studyos/schemas/` are the single source; regenerate `schemas/` and `frontend/src/types/generated/` with `uv run studyos export-schema`; never hand-edit generated files.
+6. **Data**: never commit personal data or secrets to this public repo; records use ULID ids, `updatedAt`, tombstones; logs/assessments/practice are append-only; after editing `data/` run `studyos validate` then `studyos sync`.
+7. **UI**: follow `design-system/studyos/MASTER.md`; bilingual VI/EN via i18n keys only; Vietnamese-capable fonts; mobile-first; WCAG 2.2 AA; use `ui-ux-pro-max`, `ui-styling`, Mobbin and Figma skills.
+8. **Coaching**: hints before answers; grade IELTS with official criteria; be honest about progress; use the `studyos-coach` skill.

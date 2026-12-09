@@ -1,0 +1,94 @@
+{
+  "description": "Placement, checkpoint, or mock test result (data/assessments/<track>/...).",
+  "properties": {
+    "id": {
+      "description": "ULID or stable unique record identifier",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "createdAt": {
+      "description": "ISO 8601 UTC timestamp",
+      "minLength": 1,
+      "title": "Createdat",
+      "type": "string"
+    },
+    "updatedAt": {
+      "description": "ISO 8601 UTC timestamp",
+      "minLength": 1,
+      "title": "Updatedat",
+      "type": "string"
+    },
+    "deleted": {
+      "default": false,
+      "title": "Deleted",
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "kind": {
+      "default": "placement",
+      "enum": [
+        "placement",
+        "mock",
+        "checkpoint"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "takenAt": {
+      "minLength": 1,
+      "title": "Takenat",
+      "type": "string"
+    },
+    "score": {
+      "minimum": 0,
+      "title": "Score",
+      "type": "number"
+    },
+    "maxScore": {
+      "exclusiveMinimum": 0,
+      "title": "Maxscore",
+      "type": "number"
+    },
+    "estimatedLevel": {
+      "minLength": 1,
+      "title": "Estimatedlevel",
+      "type": "string"
+    },
+    "skillBreakdown": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Skillbreakdown",
+      "type": "object"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "createdAt",
+    "updatedAt",
+    "trackId",
+    "takenAt",
+    "score",
+    "maxScore",
+    "estimatedLevel"
+  ],
+  "title": "AssessmentResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

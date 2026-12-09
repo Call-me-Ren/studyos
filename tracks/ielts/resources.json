@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "trackId": "ielts",
+  "resources": [
+    {
+      "id": "ielts-org",
+      "title": {
+        "vi": "IELTS Official — Cấu trúc đề & thông tin chính thức",
+        "en": "IELTS Official — Test Format & Sample Questions"
+      },
+      "type": "website",
+      "url": "https://ielts.org/",
+      "level": "A2-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["listening", "reading", "writing", "speaking"]
+    },
+    {
+      "id": "bc-learnenglish",
+      "title": {
+        "vi": "British Council LearnEnglish (Ngữ pháp, Từ vựng, Nghe, Đọc)",
+        "en": "British Council LearnEnglish"
+      },
+      "type": "website",
+      "url": "https://learnenglish.britishcouncil.org/",
+      "level": "A2-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["grammar", "vocabulary", "listening", "reading"]
+    },
+    {
+      "id": "bc-takeielts",
+      "title": {
+        "vi": "British Council Take IELTS — Đề luyện miễn phí",
+        "en": "British Council Take IELTS — Free Practice Tests"
+      },
+      "type": "website",
+      "url": "https://takeielts.britishcouncil.org/",
+      "level": "B1-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["listening", "reading", "writing", "speaking"]
+    },
+    {
+      "id": "idp-ielts",
+      "title": {
+        "vi": "IDP IELTS — Tài liệu ôn thi chính thống",
+        "en": "IDP IELTS — Official Preparation"
+      },
+      "type": "website",
+      "url": "https://ielts.idp.com/",
+      "level": "B1-C1",
+      "free": true,
+      "language": "bilingual",
+      "skills": ["listening", "reading", "writing", "speaking"]
+    },
+    {
+      "id": "bbc-learning-english",
+      "title": {
+        "vi": "BBC Learning English — 6 Minute English & Phát âm",
+        "en": "BBC Learning English"
+      },
+      "type": "website",
+      "url": "https://www.bbc.co.uk/learningenglish/",
+      "level": "A2-B2",
+      "free": true,
+      "language": "en",
+      "skills": ["listening", "vocabulary", "speaking"]
+    },
+    {
+      "id": "ielts-liz",
+      "title": {
+        "vi": "IELTS Liz — Mẹo & bài mẫu Writing, Speaking",
+        "en": "IELTS Liz — Writing & Speaking Guides"
+      },
+      "type": "website",
+      "url": "https://ieltsliz.com/",
+      "level": "B1-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["writing", "speaking", "reading", "listening"]
+    },
+    {
+      "id": "e2-ielts-yt",
+      "title": {
+        "vi": "E2 IELTS (YouTube) — Phương pháp làm bài từng dạng",
+        "en": "E2 IELTS (YouTube)"
+      },
+      "type": "video",
+      "url": "https://www.youtube.com/@E2IELTS",
+      "level": "B1-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["listening", "reading", "writing", "speaking"]
+    },
+    {
+      "id": "ielts-advantage-yt",
+      "title": {
+        "vi": "IELTS Advantage (YouTube) — Tư duy Writing & Speaking band 7+",
+        "en": "IELTS Advantage (YouTube)"
+      },
+      "type": "video",
+      "url": "https://www.youtube.com/@Ieltsadvantage",
+      "level": "B1-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["writing", "speaking"]
+    },
+    {
+      "id": "cambridge-ielts-books",
+      "title": {
+        "vi": "Bộ sách Cambridge IELTS Academic (Đề thi thật các năm)",
+        "en": "Cambridge IELTS Academic Official Practice Books"
+      },
+      "type": "book",
+      "url": "https://www.cambridge.org/elt",
+      "level": "B1-C1",
+      "free": false,
+      "language": "en",
+      "skills": ["listening", "reading", "writing", "speaking"],
+      "notes": {
+        "vi": "Nên luyện từ quyển 12 trở lên để sát đề hiện tại.",
+        "en": "Prefer volumes 12+ for current exam patterns."
+      }
+    },
+    {
+      "id": "academic-word-list",
+      "title": {
+        "vi": "Academic Word List (AWL) — 570 nhóm từ học thuật cốt lõi",
+        "en": "Academic Word List (Victoria University of Wellington)"
+      },
+      "type": "website",
+      "url": "https://www.wgtn.ac.nz/lals/resources/academicwordlist",
+      "level": "B1-C1",
+      "free": true,
+      "language": "en",
+      "skills": ["vocabulary", "reading", "writing"]
+    }
+  ]
+}
