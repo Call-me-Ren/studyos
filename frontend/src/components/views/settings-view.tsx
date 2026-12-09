@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Download, RefreshCw, ShieldCheck, Upload } from "lucide-react";
 import { applyLocalSnapshot, exportLocalSnapshot, getSetting, setSetting } from "@/lib/db";
 import type { LocalSyncSnapshot } from "@/lib/githubSync";
-import { runCloudSync, saveProfileUpdate } from "@/lib/store";
+import { buildZipBackupBlob, runCloudSync, saveProfileUpdate } from "@/lib/store";
 import type { Profile } from "@/types/generated";
 
 interface SettingsViewProps {
@@ -94,6 +94,16 @@ export function SettingsView({ profile }: SettingsViewProps) {
     const a = document.createElement("a");
     a.href = url;
     a.download = `studyos-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportZip = async () => {
+    const blob = await buildZipBackupBlob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `studyos-backup-${new Date().toISOString().slice(0, 10)}.zip`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -301,6 +311,16 @@ export function SettingsView({ profile }: SettingsViewProps) {
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>{t("exportBackup")}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="export-zip-btn"
+            onClick={() => void handleExportZip()}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 text-sm font-medium hover:bg-[var(--color-muted)]"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>{t("exportZip")}</span>
           </button>
 
           <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 text-sm font-medium hover:bg-[var(--color-muted)]">

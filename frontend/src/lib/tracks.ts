@@ -1,11 +1,19 @@
 import bundledPacks from "@/data/tracks.generated.json";
-import type { PlacementTest, ResourceItem, ResourceList, RoadmapTemplate, Track } from "@/types/generated";
+import type {
+  FlashcardDeck,
+  PlacementTest,
+  ResourceItem,
+  ResourceList,
+  RoadmapTemplate,
+  Track,
+} from "@/types/generated";
 
 export interface TrackPack {
   track: Track;
   resources: ResourceList | null;
   roadmapTemplate: RoadmapTemplate | null;
   placementTest: PlacementTest | null;
+  decks: FlashcardDeck[];
 }
 
 const PACKS = bundledPacks as TrackPack[];

@@ -9,7 +9,10 @@ import {
   CalendarCheck,
   ClipboardCheck,
   Compass,
+  FileText,
   Languages,
+  Layers,
+  Menu,
   Moon,
   Search,
   Settings,
@@ -33,6 +36,8 @@ import { DEFAULT_PROFILE } from "@/lib/store";
 import type { Profile, RoadmapData } from "@/types/generated";
 import { CommandPalette, type CommandItem } from "./views/command-palette";
 import { DashboardView } from "./views/dashboard-view";
+import { FlashcardsView } from "./views/flashcards-view";
+import { NotesView } from "./views/notes-view";
 import { OnboardingModal } from "./views/onboarding-modal";
 import { PlacementView } from "./views/placement-view";
 import { ResourcesView } from "./views/resources-view";
@@ -40,7 +45,15 @@ import { RoadmapView } from "./views/roadmap-view";
 import { SettingsView } from "./views/settings-view";
 import { TodayView } from "./views/today-view";
 
-type TabId = "today" | "dashboard" | "roadmap" | "placement" | "resources" | "settings";
+type TabId =
+  | "today"
+  | "dashboard"
+  | "roadmap"
+  | "flashcards"
+  | "notes"
+  | "placement"
+  | "resources"
+  | "settings";
 
 const MESSAGES = {
   vi: viMessages,
@@ -58,22 +71,23 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   const t = useTranslations();
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
-  const onboardingState = useLiveQuery(
-    async () => {
-      if (!db) return { loaded: true, onboarded: true };
-      const [flag, prof] = await Promise.all([
-        db.settings.get("onboarded"),
-        db.profiles.get("me"),
-      ]);
-      return { loaded: true, onboarded: Boolean(flag || prof) };
-    },
-    [],
-  );
+  const onboardingState = useLiveQuery(async () => {
+    if (!db) return { loaded: true, onboarded: true };
+    const [flag, prof] = await Promise.all([
+      db.settings.get("onboarded"),
+      db.profiles.get("me"),
+    ]);
+    return { loaded: true, onboarded: Boolean(flag || prof) };
+  }, []);
+
   const profileRow = useLiveQuery(() => (db ? db.profiles.get("me") : undefined), []);
   const enrollments = useLiveQuery(() => (db ? db.enrollments.toArray() : []), []) ?? [];
   const roadmapRows = useLiveQuery(() => (db ? db.roadmaps.toArray() : []), []);
   const logs = useLiveQuery(() => (db ? db.dailyLogs.toArray() : []), []) ?? [];
+  const decks = useLiveQuery(() => (db ? db.flashcardDecks.toArray() : []), []) ?? [];
+  const notes = useLiveQuery(() => (db ? db.notes.toArray() : []), []) ?? [];
   const achRow = useLiveQuery(() => (db ? db.achievements.get("me") : undefined), []);
   const lastSyncRow = useLiveQuery(() => (db ? db.settings.get("lastSyncAt") : undefined), []);
 
@@ -94,7 +108,6 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   const todayDate = getStudyDate(new Date(), profile.timezone, profile.dayCutoffHour);
   const todayLog = logs.find((l) => l.date === todayDate);
 
-  // Ctrl+K / Cmd+K shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -102,6 +115,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
         setCmdOpen((o) => !o);
       } else if (e.key === "Escape") {
         setCmdOpen(false);
+        setMoreOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -112,16 +126,24 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
     { id: "today", label: t("nav.today"), icon: CalendarCheck },
     { id: "dashboard", label: t("nav.dashboard"), icon: BarChart3 },
     { id: "roadmap", label: t("nav.roadmap"), icon: Compass },
+    { id: "flashcards", label: t("nav.flashcards"), icon: Layers },
+    { id: "notes", label: t("nav.notes"), icon: FileText },
     { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
     { id: "resources", label: t("nav.resources"), icon: BookMarked },
     { id: "settings", label: t("nav.settings"), icon: Settings },
   ];
 
-  const mobileTabs: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
+  const primaryMobileTabs: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
     { id: "today", label: t("nav.today"), icon: CalendarCheck },
     { id: "roadmap", label: t("nav.roadmap"), icon: Compass },
+    { id: "flashcards", label: t("nav.flashcards"), icon: Layers },
+    { id: "notes", label: t("nav.notes"), icon: FileText },
+  ];
+
+  const moreMobileTabs: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
     { id: "dashboard", label: t("nav.dashboard"), icon: BarChart3 },
     { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
+    { id: "resources", label: t("nav.resources"), icon: BookMarked },
     { id: "settings", label: t("nav.settings"), icon: Settings },
   ];
 
@@ -217,15 +239,6 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setActiveTab("resources")}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 text-xs font-medium hover:bg-[var(--color-muted)] lg:hidden"
-              >
-                <BookMarked className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only sm:not-sr-only">{t("nav.resources")}</span>
-              </button>
-
-              <button
-                type="button"
                 data-testid="locale-toggle"
                 aria-label={t("controls.languageLabel")}
                 onClick={onToggleLocale}
@@ -271,12 +284,19 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
               enrollments={enrollments}
               roadmaps={roadmapsByTrack}
               achievements={achRow}
+              decks={decks}
             />
           ) : null}
 
           {activeTab === "roadmap" ? (
             <RoadmapView locale={locale} profile={profile} roadmaps={roadmapsByTrack} />
           ) : null}
+
+          {activeTab === "flashcards" ? (
+            <FlashcardsView locale={locale} decks={decks} />
+          ) : null}
+
+          {activeTab === "notes" ? <NotesView locale={locale} notes={notes} /> : null}
 
           {activeTab === "placement" ? <PlacementView locale={locale} profile={profile} /> : null}
 
@@ -286,12 +306,48 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
         </main>
       </div>
 
+      {/* Mobile "More" Sheet */}
+      {moreOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setMoreOpen(false)}
+          className="fixed inset-0 z-40 flex items-end bg-slate-950/40 lg:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-card)] p-4 pb-20 shadow-xl"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {moreMobileTabs.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-testid={`mobile-nav-${item.id}`}
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setMoreOpen(false);
+                    }}
+                    className="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-sm font-medium"
+                  >
+                    <Icon className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {/* Mobile 5-Tab Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[var(--color-border)] bg-[var(--color-card)] px-1 py-1 lg:hidden"
       >
-        {mobileTabs.map((item) => {
+        {primaryMobileTabs.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
           return (
@@ -299,7 +355,10 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
               key={item.id}
               type="button"
               data-testid={`mobile-nav-${item.id}`}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => {
+                setMoreOpen(false);
+                setActiveTab(item.id);
+              }}
               className={`flex min-h-[48px] min-w-[56px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-2 text-[11px] font-medium ${
                 active
                   ? "text-[var(--color-primary)]"
@@ -311,12 +370,24 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
             </button>
           );
         })}
+
+        <button
+          type="button"
+          data-testid="mobile-nav-more"
+          onClick={() => setMoreOpen((v) => !v)}
+          className={`flex min-h-[48px] min-w-[56px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-2 text-[11px] font-medium ${
+            moreMobileTabs.some((m) => m.id === activeTab) || moreOpen
+              ? "text-[var(--color-primary)]"
+              : "text-[var(--color-muted-foreground)]"
+          }`}
+        >
+          <Menu className="h-4 w-4" aria-hidden="true" />
+          <span>{t("nav.more")}</span>
+        </button>
       </nav>
 
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} items={commandItems} />
-      {needsOnboarding ? (
-        <OnboardingModal locale={locale} onComplete={() => undefined} />
-      ) : null}
+      {needsOnboarding ? <OnboardingModal locale={locale} onComplete={() => undefined} /> : null}
     </div>
   );
 }

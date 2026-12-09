@@ -8,7 +8,14 @@ import { computeTrackPace } from "@/lib/scheduler";
 import { computeStreak } from "@/lib/streak";
 import { getAllTrackPacks } from "@/lib/tracks";
 import { BADGE_CATALOG, computeXpSummary } from "@/lib/xp";
-import type { AchievementState, DailyLog, Enrollment, Profile, RoadmapData } from "@/types/generated";
+import type {
+  AchievementState,
+  DailyLog,
+  Enrollment,
+  FlashcardDeck,
+  Profile,
+  RoadmapData,
+} from "@/types/generated";
 
 interface DashboardViewProps {
   locale: Locale;
@@ -17,6 +24,7 @@ interface DashboardViewProps {
   enrollments: Enrollment[];
   roadmaps: Record<string, RoadmapData | undefined>;
   achievements: AchievementState | undefined;
+  decks?: FlashcardDeck[];
 }
 
 export function DashboardView({
@@ -26,6 +34,7 @@ export function DashboardView({
   enrollments,
   roadmaps,
   achievements,
+  decks = [],
 }: DashboardViewProps) {
   const t = useTranslations("dashboard");
   const packs = getAllTrackPacks();
@@ -53,7 +62,7 @@ export function DashboardView({
   const activeDates = Object.keys(minutesByDate);
   const streak = computeStreak(activeDates, today);
   const roadmapList = Object.values(roadmaps).filter((r): r is RoadmapData => Boolean(r));
-  const xp = computeXpSummary(logs, roadmapList, streak.longestStreak);
+  const xp = computeXpSummary(logs, roadmapList, streak.longestStreak, decks);
   const heatmap = buildHeatmapCells(minutesByDate, today, 16);
 
   const activeEnrollments = enrollments.filter((e) => !e.deleted && e.active !== false);

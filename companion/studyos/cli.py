@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import json
+import re
+import sqlite3
 import subprocess
+import tempfile
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
@@ -18,6 +22,8 @@ from studyos.schemas import (
     DailyLog,
     Enrollment,
     FlashcardDeck,
+    FlashcardItem,
+    Localized,
     PlacementTest,
     Profile,
     ResourceList,
@@ -103,6 +109,11 @@ def validate_tracks(
         placement_file = pack / "placement" / "test.json"
         if placement_file.exists():
             errors.extend(_validate_model(placement_file, PlacementTest))
+
+        decks_dir = pack / "decks"
+        if decks_dir.exists():
+            for deck_file in sorted(decks_dir.glob("*.json")):
+                errors.extend(_validate_model(deck_file, FlashcardDeck))
 
     if errors:
         for err in errors:
@@ -243,6 +254,78 @@ def weekly_report(
 
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     typer.echo(f"Wrote weekly report to {report_path}")
+
+
+def _strip_html(raw: str) -> str:
+    return re.sub(r"<[^>]+>", "", raw).replace("&nbsp;", " ").strip()
+
+
+@app.command("import-anki")
+def import_anki(
+    apkg_path: Annotated[Path, typer.Argument(help="Path to an Anki .apkg archive.")],
+    track_id: Annotated[str, typer.Option("--track", help="Target StudyOS track ID.")] = "ielts",
+    deck_id: Annotated[str, typer.Option("--deck-id", help="Output deck ID.")] = "imported-anki",
+    out_dir: Annotated[
+        Path,
+        typer.Option("--out-dir", help="Target flashcards directory."),
+    ] = REPO_ROOT / "data" / "flashcards",
+) -> None:
+    """Import an Anki .apkg file into StudyOS FlashcardDeck JSON format."""
+    if not apkg_path.exists():
+        typer.echo(f"File not found: {apkg_path}", err=True)
+        raise typer.Exit(code=1)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        with zipfile.ZipFile(apkg_path, "r") as zf:
+            names = zf.namelist()
+            db_name = next(
+                (n for n in ("collection.anki21", "collection.anki2") if n in names),
+                None,
+            )
+            if not db_name:
+                typer.echo("Invalid .apkg: missing collection.anki2/anki21", err=True)
+                raise typer.Exit(code=1)
+            extracted = Path(zf.extract(db_name, tmp_dir))
+
+        conn = sqlite3.connect(extracted)
+        try:
+            rows = conn.execute("SELECT id, flds, tags FROM notes").fetchall()
+        finally:
+            conn.close()
+
+    now_iso = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    cards: list[FlashcardItem] = []
+    for idx, (note_id, flds, tags_raw) in enumerate(rows):
+        parts = [_strip_html(p) for p in str(flds).split("\x1f")]
+        if len(parts) < 2 or not parts[0] or not parts[1]:
+            continue
+        tags = [t for t in str(tags_raw).split() if t]
+        cards.append(
+            FlashcardItem(
+                id=f"ANKI{note_id}_{idx}",
+                createdAt=now_iso,
+                updatedAt=now_iso,
+                deleted=False,
+                trackId=track_id,
+                front=parts[0],
+                back=parts[1],
+                example=parts[2] if len(parts) > 2 else "",
+                tags=tags,
+            )
+        )
+
+    deck = FlashcardDeck(
+        schemaVersion=1,
+        deckId=deck_id,
+        trackId=track_id,
+        title=Localized(vi=f"Bộ thẻ Anki: {deck_id}", en=f"Anki Deck: {deck_id}"),
+        cards=cards,
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / f"{deck_id}.json"
+    target.write_text(deck.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    typer.echo(f"Imported {len(cards)} card(s) to {target}")
 
 
 if __name__ == "__main__":

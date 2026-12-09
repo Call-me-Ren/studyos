@@ -1,6 +1,9 @@
+import JSZip from "jszip";
 import { getStudyDate } from "./dates";
 import { db, exportLocalSnapshot, getSetting, setSetting } from "./db";
+import { gradeFlashcard, type FlashcardRating } from "./fsrsEngine";
 import { syncWithGitHub, type SyncResult } from "./githubSync";
+import { serializeNoteMarkdown, slugifyTitle, type StudyNote } from "./notes";
 import { buildCalibratedRoadmap } from "./scheduler";
 import { computeStreak } from "./streak";
 import { getAllTrackPacks, getTrackPack } from "./tracks";
@@ -10,6 +13,8 @@ import type {
   AssessmentResult,
   DailyLog,
   Enrollment,
+  FlashcardDeck,
+  FlashcardItem,
   MilestoneState,
   Profile,
   RoadmapData,
@@ -72,6 +77,13 @@ export async function initializeDefaultsIfNeeded(
         now,
       );
       await db.roadmaps.put(rm);
+    }
+
+    for (const starterDeck of pack.decks ?? []) {
+      const existingDeck = await db.flashcardDecks.get(starterDeck.deckId);
+      if (!existingDeck) {
+        await db.flashcardDecks.put(starterDeck);
+      }
     }
   }
 
@@ -250,4 +262,120 @@ export async function runCloudSync(): Promise<SyncResult> {
   await applyLocalSnapshot(result.merged);
   await setSetting("lastSyncAt", new Date().toISOString());
   return result;
+}
+
+export async function ensureStarterDecks(): Promise<void> {
+  if (!db) return;
+  for (const pack of getAllTrackPacks()) {
+    for (const deck of pack.decks ?? []) {
+      const existing = await db.flashcardDecks.get(deck.deckId);
+      if (!existing) {
+        await db.flashcardDecks.put(deck);
+      }
+    }
+  }
+}
+
+export async function reviewFlashcard(
+  deckId: string,
+  cardId: string,
+  rating: FlashcardRating,
+): Promise<void> {
+  if (!db) return;
+  const deck = await db.flashcardDecks.get(deckId);
+  if (!deck) return;
+  const now = new Date();
+  const cards = (deck.cards ?? []).map((c) => (c.id === cardId ? gradeFlashcard(c, rating, now) : c));
+  await db.flashcardDecks.put({ ...deck, cards });
+}
+
+export async function addCardsToDeck(
+  deckId: string,
+  newCards: FlashcardItem[],
+  trackId: string,
+): Promise<void> {
+  if (!db) return;
+  const existing = await db.flashcardDecks.get(deckId);
+  if (existing) {
+    await db.flashcardDecks.put({
+      ...existing,
+      cards: [...(existing.cards ?? []), ...newCards],
+    });
+    return;
+  }
+  const deck: FlashcardDeck = {
+    schemaVersion: 1,
+    deckId,
+    trackId,
+    title: { vi: deckId, en: deckId },
+    cards: newCards,
+  };
+  await db.flashcardDecks.put(deck);
+}
+
+export async function saveStudyNote(input: {
+  path?: string;
+  trackId: string;
+  title: string;
+  tags: string[];
+  body: string;
+}): Promise<StudyNote | null> {
+  if (!db) return null;
+  const now = new Date().toISOString();
+  const existing = input.path ? await db.notes.get(input.path) : undefined;
+  const path =
+    input.path ?? `notes/${input.trackId}/${slugifyTitle(input.title)}.md`;
+  const note: StudyNote = {
+    path,
+    id: existing?.id ?? createUlid(),
+    trackId: input.trackId,
+    title: input.title.trim() || "Untitled",
+    tags: input.tags,
+    body: input.body,
+    createdAt: existing?.createdAt ?? now,
+    updatedAt: now,
+    deleted: false,
+  };
+  await db.notes.put(note);
+  return note;
+}
+
+export async function softDeleteNote(path: string): Promise<void> {
+  if (!db) return;
+  const existing = await db.notes.get(path);
+  if (!existing) return;
+  await db.notes.put({
+    ...existing,
+    deleted: true,
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function buildZipBackupBlob(): Promise<Blob> {
+  const snap = await exportLocalSnapshot();
+  const zip = new JSZip();
+  if (snap.profile) zip.file("profile.json", JSON.stringify(snap.profile, null, 2) + "\n");
+  if (snap.achievements) {
+    zip.file("achievements.json", JSON.stringify(snap.achievements, null, 2) + "\n");
+  }
+  for (const [id, enr] of Object.entries(snap.enrollments)) {
+    zip.file(`enrollments/${id}.json`, JSON.stringify(enr, null, 2) + "\n");
+  }
+  for (const [id, rm] of Object.entries(snap.roadmaps)) {
+    zip.file(`roadmaps/${id}.json`, JSON.stringify(rm, null, 2) + "\n");
+  }
+  for (const [dateStr, log] of Object.entries(snap.dailyLogs)) {
+    const [y, m] = dateStr.split("-");
+    if (y && m) zip.file(`logs/${y}/${m}/${dateStr}.json`, JSON.stringify(log, null, 2) + "\n");
+  }
+  for (const [p, a] of Object.entries(snap.assessments)) {
+    zip.file(p.startsWith("assessments/") ? p : `assessments/${p}`, JSON.stringify(a, null, 2) + "\n");
+  }
+  for (const [id, deck] of Object.entries(snap.flashcardDecks ?? {})) {
+    zip.file(`flashcards/${id}.json`, JSON.stringify(deck, null, 2) + "\n");
+  }
+  for (const [p, note] of Object.entries(snap.notes ?? {})) {
+    zip.file(p.startsWith("notes/") ? p : `notes/${p}`, serializeNoteMarkdown(note));
+  }
+  return zip.generateAsync({ type: "blob" });
 }

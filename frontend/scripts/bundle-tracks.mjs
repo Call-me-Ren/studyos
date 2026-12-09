@@ -17,12 +17,21 @@ for (const slug of slugs) {
   const resourcesPath = join(dir, "resources.json");
   const roadmapPath = join(dir, "roadmap.template.json");
   const placementPath = join(dir, "placement", "test.json");
+  const decksDir = join(dir, "decks");
+
+  const decks = existsSync(decksDir)
+    ? readdirSync(decksDir)
+        .filter((f) => f.endsWith(".json"))
+        .sort()
+        .map((f) => JSON.parse(readFileSync(join(decksDir, f), "utf-8")))
+    : [];
 
   packs.push({
     track,
     resources: existsSync(resourcesPath) ? JSON.parse(readFileSync(resourcesPath, "utf-8")) : null,
-    roadmapTemplate: existsSync(roadmapPath) ? JSON.parse(readFileSync(roadmapPath, "utf-8")) : null,
+    roadmapTemplate: existsSync(roadmapPath) ? JSON.parse(readFileSync(join(dir, "roadmap.template.json"), "utf-8")) : null,
     placementTest: existsSync(placementPath) ? JSON.parse(readFileSync(placementPath, "utf-8")) : null,
+    decks,
   });
 }
 

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "deckId": "ielts-awl-core",
+  "trackId": "ielts",
+  "title": {
+    "vi": "Academic Word List (Cốt lõi)",
+    "en": "Academic Word List (Core)"
+  },
+  "cards": [
+    {
+      "id": "01K0AWLCARD00000000000001",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "ubiquitous (adj) /juːˈbɪk.wɪ.təs/",
+      "back": "Có mặt ở khắp mọi nơi, phổ biến rộng rãi (present everywhere)",
+      "example": "Smartphones have become ubiquitous in modern classrooms.",
+      "tags": ["awl", "band7"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000002",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "exacerbate (v) /ɪɡˈzæs.ə.beɪt/",
+      "back": "Làm trầm trọng thêm (make a problem worse)",
+      "example": "Rapid urbanization can exacerbate housing affordability issues.",
+      "tags": ["awl", "writing"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000003",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "mitigate (v) /ˈmɪt.ɪ.ɡeɪt/",
+      "back": "Giảm nhẹ, làm dịu bớt tác động xấu (make less severe)",
+      "example": "Green roofs help mitigate the urban heat island effect.",
+      "tags": ["awl", "environment"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000004",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "alleviate (v) /əˈliː.vi.eɪt/",
+      "back": "Làm giảm bớt (nỗi đau, khó khăn, tắc nghẽn)",
+      "example": "Expanding metro lines will alleviate peak-hour congestion.",
+      "tags": ["awl", "writing"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000005",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "disparity (n) /dɪˈspær.ə.ti/",
+      "back": "Sự chênh lệch, bất bình đẳng (a great difference)",
+      "example": "There remains a wide disparity in healthcare access across regions.",
+      "tags": ["awl", "society"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000006",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "incentivize (v) /ɪnˈsen.tɪ.vaɪz/",
+      "back": "Khuyến khích, tạo động lực (motivate via rewards)",
+      "example": "Tax rebates incentivize households to install solar panels.",
+      "tags": ["awl", "policy"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000007",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "viable (adj) /ˈvaɪ.ə.bəl/",
+      "back": "Khả thi, có thể thực hiện được (capable of working successfully)",
+      "example": "Remote work has proven to be a viable model for tech teams.",
+      "tags": ["awl", "work"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000008",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "empirical (adj) /ɪmˈpɪr.ɪ.kəl/",
+      "back": "Dựa trên thực nghiệm, quan sát thực tế (based on observation)",
+      "example": "The researchers provided empirical evidence to back their claim.",
+      "tags": ["awl", "science"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000009",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "detrimental (adj) /ˌdet.rɪˈmen.təl/",
+      "back": "Có hại, gây tổn hại (tending to cause harm)",
+      "example": "Chronic sleep deprivation is detrimental to academic performance.",
+      "tags": ["awl", "health"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000010",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "predominantly (adv) /prɪˈdɒm.ɪ.nənt.li/",
+      "back": "Phần lớn, chủ yếu là (mainly; for the most part)",
+      "example": "The region relies predominantly on renewable energy.",
+      "tags": ["awl", "task1"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000011",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "fluctuate (v) /ˈflʌk.tʃu.eɪt/",
+      "back": "Dao động lên xuống thất thường (rise and fall irregularly)",
+      "example": "Electricity demand fluctuated sharply between winter and summer.",
+      "tags": ["awl", "task1"]
+    },
+    {
+      "id": "01K0AWLCARD00000000000012",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "ielts",
+      "front": "allocate (v) /ˈæl.ə.keɪt/",
+      "back": "Phân bổ (ngân sách, thời gian, nguồn lực)",
+      "example": "Governments should allocate more funding to vocational training.",
+      "tags": ["awl", "policy"]
+    }
+  ]
+}

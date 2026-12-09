@@ -1,15 +1,19 @@
+import { parseNoteMarkdown, serializeNoteMarkdown, type StudyNote } from "./notes";
 import {
   mergeAchievements,
   mergeAssessment,
   mergeDailyLog,
   mergeEnrollment,
+  mergeFlashcardDeck,
   mergeRoadmapData,
+  mergeStudyNote,
 } from "./syncMerge";
 import type {
   AchievementState,
   AssessmentResult,
   DailyLog,
   Enrollment,
+  FlashcardDeck,
   Profile,
   RoadmapData,
 } from "@/types/generated";
@@ -28,8 +32,11 @@ export interface LocalSyncSnapshot {
   roadmaps: Record<string, RoadmapData>;
   dailyLogs: Record<string, DailyLog>;
   assessments: Record<string, AssessmentResult>;
+  flashcardDecks?: Record<string, FlashcardDeck>;
+  notes?: Record<string, StudyNote>;
   achievements?: AchievementState;
   lastSyncedTreeSha?: string | null;
+  lastSyncAt?: string | null;
 }
 
 export interface SyncResult {
@@ -110,6 +117,13 @@ function serializeSnapshotFiles(snap: LocalSyncSnapshot): Record<string, string>
     const cleanPath = relPath.startsWith("assessments/") ? relPath : `assessments/${relPath}`;
     files[cleanPath] = JSON.stringify(ass, null, 2) + "\n";
   }
+  for (const [deckId, deck] of Object.entries(snap.flashcardDecks ?? {})) {
+    files[`flashcards/${deckId}.json`] = JSON.stringify(deck, null, 2) + "\n";
+  }
+  for (const [notePath, note] of Object.entries(snap.notes ?? {})) {
+    const cleanPath = notePath.startsWith("notes/") ? notePath : `notes/${notePath}`;
+    files[cleanPath] = serializeNoteMarkdown(note);
+  }
   return files;
 }
 
@@ -120,7 +134,9 @@ function isManagedDataPath(path: string): boolean {
     /^enrollments\/[^/]+\.json$/.test(path) ||
     /^roadmaps\/[^/]+\.json$/.test(path) ||
     /^logs\/\d{4}\/\d{2}\/\d{4}-\d{2}-\d{2}\.json$/.test(path) ||
-    /^assessments\/.+\.json$/.test(path)
+    /^assessments\/.+\.json$/.test(path) ||
+    /^flashcards\/[^/]+\.json$/.test(path) ||
+    /^notes\/.+\.md$/.test(path)
   );
 }
 
@@ -186,8 +202,11 @@ export async function syncWithGitHub(
       roadmaps: { ...initialLocal.roadmaps },
       dailyLogs: { ...initialLocal.dailyLogs },
       assessments: { ...initialLocal.assessments },
+      flashcardDecks: { ...(initialLocal.flashcardDecks ?? {}) },
+      notes: { ...(initialLocal.notes ?? {}) },
       achievements: initialLocal.achievements,
       lastSyncedTreeSha: remoteTreeSha,
+      lastSyncAt: initialLocal.lastSyncAt ?? null,
     };
 
     if (remoteRawMap["profile.json"]) {
@@ -232,6 +251,23 @@ export async function syncWithGitHub(
           merged.assessments[path],
           JSON.parse(raw) as AssessmentResult,
         );
+      } else if (path.startsWith("flashcards/")) {
+        const deckId = path.replace(/^flashcards\//, "").replace(/\.json$/, "");
+        merged.flashcardDecks![deckId] = mergeFlashcardDeck(
+          merged.flashcardDecks![deckId],
+          JSON.parse(raw) as FlashcardDeck,
+        );
+      } else if (path.startsWith("notes/")) {
+        const remoteNote = parseNoteMarkdown(path, raw);
+        const { primary, conflictCopy } = mergeStudyNote(
+          merged.notes![path],
+          remoteNote,
+          initialLocal.lastSyncAt,
+        );
+        merged.notes![path] = primary;
+        if (conflictCopy) {
+          merged.notes![conflictCopy.path] = conflictCopy;
+        }
       }
     }
 
