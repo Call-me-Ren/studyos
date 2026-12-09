@@ -9,6 +9,7 @@ async function openTab(
     | "flashcards"
     | "notes"
     | "practice"
+    | "tutor"
     | "dashboard"
     | "placement"
     | "settings",
@@ -79,6 +80,53 @@ test.describe("StudyOS R2+R3 E2E", () => {
       await route.fulfill({ status: 404, body: "{}" });
     });
 
+    await page.route("https://generativelanguage.googleapis.com/**", async (route) => {
+      const postData = route.request().postData() ?? "";
+      let outputText = "Try structuring your loop with a dictionary accumulator.";
+      if (postData.includes("overallBand") && postData.includes("taskResponse")) {
+        outputText = JSON.stringify({
+          overallBand: 6.5,
+          taskResponse: 6.5,
+          coherenceCohesion: 6.5,
+          lexicalResource: 6.0,
+          grammaticalRange: 6.5,
+          strengths: ["Clear overview sentence"],
+          improvements: ["Expand data comparisons"],
+          upgradedSentence: "Whereas car commutes declined steadily, rail usage rose.",
+        });
+      } else if (postData.includes("fluencyCoherence")) {
+        outputText = JSON.stringify({
+          overallBand: 6.5,
+          fluencyCoherence: 6.5,
+          lexicalResource: 6.5,
+          grammaticalRange: 6.0,
+          pronunciation: 6.5,
+          strengths: ["Smooth pacing"],
+          improvements: ["Add idiomatic time markers"],
+          sampleUpgrade: "I usually allocate forty minutes after dinner.",
+        });
+      } else if (postData.includes("Create 4 flashcards")) {
+        outputText = JSON.stringify([
+          {
+            front: "dict.get(k, default)",
+            back: "Safe dictionary lookup",
+            example: "d.get('x', 0)",
+            tags: ["python"],
+          },
+        ]);
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          id: "int-mock-1",
+          status: "completed",
+          steps: [{ type: "model_output", content: [{ type: "text", text: outputText }] }],
+          outputs: [{ type: "text", text: outputText }],
+        }),
+      });
+    });
+
     await page.goto("./");
 
     // 1. Onboarding
@@ -135,11 +183,26 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
-    // 7. Settings & Mocked GitHub Sync
+    // 7. Settings, Gemini Key & Mocked GitHub Sync
     await openTab(page, isMobile, "settings");
+    await page.getByTestId("gemini-key-input").fill("AIzaSyMockKeyForE2E");
+    await page.getByTestId("save-gemini-btn").click();
     await page.getByTestId("sync-token-input").fill("github_pat_mock_12345");
     await page.getByTestId("sync-now-btn").click();
     await expect(page.getByTestId("sync-status-msg")).toContainText("Synced cleanly");
+
+    // 8. Practice AI Writing + Tutor Chat (with mocked Gemini API)
+    await openTab(page, isMobile, "practice");
+    await page.getByTestId("practice-mode-ielts").click();
+    await page.getByTestId("exercise-item-ielts-writing-task1-commute").click();
+    await page.getByTestId("ielts-writing-editor").fill("Private car commutes dropped while metro usage grew steadily.");
+    await page.getByTestId("ielts-ai-grade-btn").click();
+    await expect(page.getByTestId("ielts-ai-scorecard")).toContainText("Band 6.5");
+
+    await openTab(page, isMobile, "tutor");
+    await page.getByTestId("tutor-input").fill("How do I avoid KeyError?");
+    await page.getByTestId("tutor-send-btn").click();
+    await expect(page.getByTestId("tutor-messages")).toContainText("dictionary accumulator");
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

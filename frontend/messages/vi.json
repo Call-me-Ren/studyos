@@ -11,6 +11,7 @@
     "flashcards": "Flashcards",
     "notes": "Ghi chú",
     "practice": "Thực hành",
+    "tutor": "Gia sư AI",
     "placement": "Test đầu vào",
     "resources": "Tài nguyên",
     "settings": "Cài đặt",
@@ -141,7 +142,12 @@
     "exportZip": "Tải toàn bộ dữ liệu (.zip)",
     "importBackup": "Nhập từ Backup (.json)",
     "importSuccess": "Đã khôi phục dữ liệu từ backup!",
-    "importError": "File backup không hợp lệ."
+    "importError": "File backup không hợp lệ.",
+    "aiSection": "Trợ lý Gemini AI (Tùy chọn)",
+    "aiHint": "Gemini API key chỉ lưu cục bộ trong IndexedDB trên thiết bị này, không bao giờ đồng bộ lên GitHub.",
+    "geminiKeyLabel": "Gemini API Key",
+    "geminiModelLabel": "Model Gemini sử dụng",
+    "saveAi": "Lưu cấu hình AI"
   },
   "flashcards": {
     "title": "Ôn tập Flashcards (FSRS)",
@@ -177,7 +183,10 @@
     "bodyPlaceholder": "# Tiêu đề\n\nViết tóm tắt kiến thức bằng lời của chính bạn...",
     "save": "Lưu ghi chú",
     "saved": "Đã lưu!",
-    "delete": "Xóa ghi chú"
+    "delete": "Xóa ghi chú",
+    "generateAiCards": "Tạo Flashcard AI",
+    "aiGenerating": "Đang tạo...",
+    "aiCardsCreated": "Đã thêm {count} thẻ vào bộ {deck}!"
   },
   "command": {
     "title": "Điều hướng nhanh",
@@ -212,6 +221,31 @@
     "answerCorrect": "Chính xác!",
     "answerIncorrect": "Chưa đúng — xem giải thích bên dưới.",
     "recentSubmissions": "Lịch sử làm bài gần đây",
-    "noSubmissions": "Chưa có bài thực hành nào được lưu."
+    "noSubmissions": "Chưa có bài thực hành nào được lưu.",
+    "gradeWritingAi": "Chấm bài bằng Gemini AI",
+    "aiGrading": "Đang chấm...",
+    "aiWritingScorecard": "Đánh giá IELTS Writing (Gemini)",
+    "aiStrengths": "Điểm mạnh",
+    "aiImprovements": "Cần cải thiện",
+    "aiUpgrade": "Câu gợi ý nâng band",
+    "speakingStudioTitle": "Phòng Luyện Speaking AI",
+    "startRecording": "Ghi âm giọng nói",
+    "stopRecording": "Dừng ghi âm",
+    "audioReady": "Đã thu âm xong! Sẵn sàng transcribe & chấm điểm.",
+    "micUnavailable": "Không có micro — bạn có thể gõ câu trả lời Speaking vào ô bên dưới.",
+    "gradeSpeakingAi": "Chấm Speaking với Gemini",
+    "speakingTranscriptPlaceholder": "Ghi âm phía trên hoặc nhập nội dung câu trả lời IELTS Speaking để nhận đánh giá 4 tiêu chí..."
+  },
+  "tutor": {
+    "title": "Gia sư AI StudyOS",
+    "subtitle": "Trợ lý Python & IELTS hiểu tiến độ thực tế qua Gemini Interactions API",
+    "contextLabel": "Ngữ cảnh tiến độ hiện tại",
+    "promptPythonHint": "Gợi ý tư duy giải bài Python vòng lặp & dictionary",
+    "promptIeltsPlan": "Hôm nay nên chia 90 phút học IELTS và Python thế nào?",
+    "promptWritingReview": "Tiêu chí nào giúp IELTS Task 2 đạt Band 7.0?",
+    "emptyChat": "Đặt câu hỏi bên dưới hoặc chọn một gợi ý nhanh để bắt đầu trao đổi với Gia sư AI.",
+    "inputPlaceholder": "Hỏi gia sư AI của bạn...",
+    "send": "Gửi",
+    "thinking": "Đang trả lời..."
   }
 }

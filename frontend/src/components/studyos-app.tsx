@@ -3,23 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
-import {
-  BarChart3,
-  BookMarked,
-  CalendarCheck,
-  ClipboardCheck,
-  Code2,
-  Compass,
-  FileText,
-  Languages,
-  Layers,
-  Menu,
-  Moon,
-  Search,
-  Settings,
-  Sparkles,
-  Sun,
-} from "lucide-react";
+import { BarChart3, BookMarked, Bot, CalendarCheck, ClipboardCheck, Code2, Compass, FileText, Languages, Layers, Menu, Moon, Search, Settings, Sparkles, Sun } from "lucide-react";
 import enMessages from "../../messages/en.json";
 import viMessages from "../../messages/vi.json";
 import { getStudyDate } from "@/lib/dates";
@@ -46,6 +30,7 @@ import { ResourcesView } from "./views/resources-view";
 import { RoadmapView } from "./views/roadmap-view";
 import { SettingsView } from "./views/settings-view";
 import { TodayView } from "./views/today-view";
+import { TutorView } from "./views/tutor-view";
 
 type TabId =
   | "today"
@@ -54,6 +39,7 @@ type TabId =
   | "flashcards"
   | "notes"
   | "practice"
+  | "tutor"
   | "placement"
   | "resources"
   | "settings";
@@ -134,6 +120,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
     { id: "flashcards", label: t("nav.flashcards"), icon: Layers },
     { id: "notes", label: t("nav.notes"), icon: FileText },
     { id: "practice", label: t("nav.practice"), icon: Code2 },
+    { id: "tutor", label: t("nav.tutor"), icon: Bot },
     { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
     { id: "resources", label: t("nav.resources"), icon: BookMarked },
     { id: "settings", label: t("nav.settings"), icon: Settings },
@@ -148,6 +135,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
 
   const moreMobileTabs: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
     { id: "practice", label: t("nav.practice"), icon: Code2 },
+    { id: "tutor", label: t("nav.tutor"), icon: Bot },
     { id: "dashboard", label: t("nav.dashboard"), icon: BarChart3 },
     { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
     { id: "resources", label: t("nav.resources"), icon: BookMarked },
@@ -309,6 +297,17 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
             <PracticeView
               locale={locale}
               profile={profile}
+              submissions={practiceSubmissions}
+            />
+          ) : null}
+
+          {activeTab === "tutor" ? (
+            <TutorView
+              locale={locale}
+              profile={profile}
+              enrollments={enrollments}
+              logs={logs}
+              decks={decks}
               submissions={practiceSubmissions}
             />
           ) : null}
