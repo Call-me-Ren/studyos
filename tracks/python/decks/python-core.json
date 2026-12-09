@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "deckId": "python-core-idioms",
+  "trackId": "python",
+  "title": {
+    "vi": "Cú pháp & Idiom Python cốt lõi",
+    "en": "Core Python Syntax & Idioms"
+  },
+  "cards": [
+    {
+      "id": "01K0PYCARD000000000000001",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "dict.get(key, default)",
+      "back": "Lấy giá trị trong dict mà không ném KeyError nếu thiếu key; trả về `default` (mặc định None).",
+      "example": "score = results.get('writing', 0.0)",
+      "tags": ["dict", "data-structures"]
+    },
+    {
+      "id": "01K0PYCARD000000000000002",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "enumerate(iterable, start=0)",
+      "back": "Lặp qua chuỗi vừa lấy được chỉ số (index) vừa lấy giá trị thay vì dùng `range(len(...))`.",
+      "example": "for idx, item in enumerate(tasks, start=1): print(idx, item)",
+      "tags": ["loops", "pythonic"]
+    },
+    {
+      "id": "01K0PYCARD000000000000003",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "List Comprehension: [expr for x in items if cond]",
+      "back": "Tạo list mới ngắn gọn và nhanh hơn vòng `for` + `.append()` thông thường.",
+      "example": "evens = [x * 2 for x in nums if x % 2 == 0]",
+      "tags": ["list", "comprehension"]
+    },
+    {
+      "id": "01K0PYCARD000000000000004",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "with open(path, encoding='utf-8') as f:",
+      "back": "Context manager đảm bảo file luôn được đóng an toàn kể cả khi xảy ra exception.",
+      "example": "with open('note.md', 'r', encoding='utf-8') as f: text = f.read()",
+      "tags": ["files", "context-manager"]
+    },
+    {
+      "id": "01K0PYCARD000000000000005",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "pathlib.Path vs os.path",
+      "back": "`Path` hướng đối tượng, nối đường dẫn bằng `/` đa nền tảng, có `.read_text()` / `.write_text()`.",
+      "example": "content = Path('data/profile.json').read_text(encoding='utf-8')",
+      "tags": ["files", "stdlib"]
+    },
+    {
+      "id": "01K0PYCARD000000000000006",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "set trong Python khác gì list?",
+      "back": "Không có thứ tự, loại bỏ phần tử trùng lặp, kiểm tra `x in my_set` mất O(1) trung bình.",
+      "example": "unique_tags = set(['oop', 'oop', 'pytest'])  # {'oop', 'pytest'}",
+      "tags": ["set", "data-structures"]
+    },
+    {
+      "id": "01K0PYCARD000000000000007",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "Mutable default argument pitfall: def f(items=[])",
+      "back": "List mặc định được khởi tạo MỘT lần khi định nghĩa hàm. Luôn dùng `items: list | None = None`.",
+      "example": "def add(x, items=None): items = [] if items is None else items",
+      "tags": ["functions", "gotcha"]
+    },
+    {
+      "id": "01K0PYCARD000000000000008",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "@dataclass trong Python",
+      "back": "Tự sinh `__init__`, `__repr__`, `__eq__` cho class lưu dữ liệu gọn gàng.",
+      "example": "@dataclass\nclass Card:\n    front: str\n    back: str",
+      "tags": ["oop", "dataclass"]
+    },
+    {
+      "id": "01K0PYCARD000000000000009",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "zip(a, b)",
+      "back": "Ghép từng cặp phần tử tương ứng từ nhiều iterable cùng lúc; dừng ở iterable ngắn nhất.",
+      "example": "for k, v in zip(['a', 'b'], [1, 2]): print(k, v)",
+      "tags": ["loops", "builtins"]
+    },
+    {
+      "id": "01K0PYCARD000000000000010",
+      "createdAt": "2026-12-09T00:00:00Z",
+      "updatedAt": "2026-12-09T00:00:00Z",
+      "deleted": false,
+      "trackId": "python",
+      "front": "try / except SpecificError as exc:",
+      "back": "Chỉ bắt ngoại lệ cụ thể (như `ValueError`, `FileNotFoundError`), tránh `except:` trần che giấu bug.",
+      "example": "try:\n    n = int(raw)\nexcept ValueError:\n    n = 0",
+      "tags": ["exceptions"]
+    }
+  ]
+}

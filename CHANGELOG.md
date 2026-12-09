@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Entries are generated from Conventional Commits by release-please.
 
+## [0.2.0] - 2026-12-09
+
+### Added
+- Spaced Repetition Flashcards (`ts-fsrs`, target retention 0.9) with interval previews, starter IELTS AWL & Python Idioms decks, and CSV import/export.
+- Markdown Knowledge Vault with YAML frontmatter, search, tag filters, preview, and GitHub conflict-copy sync.
+- `.zip` full archive backup download in Settings and `studyos import-anki` CLI command in companion.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

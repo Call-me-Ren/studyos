@@ -1,4 +1,4 @@
-import type { AssessmentResult, DailyLog, RoadmapData } from "@/types/generated";
+import type { AssessmentResult, DailyLog, FlashcardDeck, RoadmapData } from "@/types/generated";
 import type { Localized } from "@/types/generated";
 
 export interface BadgeDefinition {
@@ -118,6 +118,7 @@ export function computeXpSummary(
   logs: DailyLog[],
   roadmaps: RoadmapData[],
   longestStreak: number,
+  decks: FlashcardDeck[] = [],
 ): XpSummary {
   let totalMinutes = 0;
   for (const log of logs) {
@@ -133,8 +134,15 @@ export function computeXpSummary(
     }
   }
 
+  let reviewedReps = 0;
+  for (const deck of decks) {
+    for (const card of deck.cards ?? []) {
+      if (!card.deleted && card.fsrs) reviewedReps += card.fsrs.reps;
+    }
+  }
+
   const streakBonus = longestStreak * 5;
-  const totalXp = totalMinutes + completedTasks * 10 + streakBonus;
+  const totalXp = totalMinutes + completedTasks * 10 + reviewedReps + streakBonus;
   const level = computeLevel(totalXp);
   const currentLevelFloorXp = level * level * 50;
   const nextLevelXp = (level + 1) * (level + 1) * 50;

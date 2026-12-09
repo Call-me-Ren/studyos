@@ -3,10 +3,13 @@ import type {
   AssessmentResult,
   DailyLog,
   Enrollment,
+  FlashcardDeck,
+  FlashcardItem,
   Profile,
   RoadmapData,
   StudySession,
 } from "@/types/generated";
+import type { StudyNote } from "./notes";
 
 export interface SyncRecordLike {
   id: string;
@@ -122,6 +125,59 @@ export function mergeAchievements(
     }
   }
   return { schemaVersion: 1, unlocked: merged };
+}
+
+/** Merge two FlashcardDeck objects using record-level LWW on `cards`. */
+export function mergeFlashcardDeck(
+  local: FlashcardDeck | undefined,
+  remote: FlashcardDeck | undefined,
+): FlashcardDeck {
+  if (!local) return remote as FlashcardDeck;
+  if (!remote) return local;
+  const cards = mergeSyncRecords<FlashcardItem>(local.cards ?? [], remote.cards ?? []);
+  return {
+    schemaVersion: 1,
+    deckId: local.deckId,
+    trackId: local.trackId,
+    title: local.title,
+    cards,
+  };
+}
+
+/**
+ * Merge a StudyNote edited locally and remotely.
+ * Returns the primary note plus an optional conflict copy if both sides changed body differently.
+ */
+export function mergeStudyNote(
+  local: StudyNote | undefined,
+  remote: StudyNote | undefined,
+  lastSyncedAt: string | null | undefined,
+): { primary: StudyNote; conflictCopy?: StudyNote } {
+  if (!local) return { primary: remote as StudyNote };
+  if (!remote) return { primary: local };
+
+  if (local.body === remote.body && local.title === remote.title && local.deleted === remote.deleted) {
+    return { primary: local.updatedAt >= remote.updatedAt ? local : remote };
+  }
+
+  const syncMark = lastSyncedAt ?? "";
+  const bothEdited =
+    Boolean(syncMark) && local.updatedAt > syncMark && remote.updatedAt > syncMark;
+
+  if (bothEdited) {
+    const primary = local.updatedAt >= remote.updatedAt ? local : remote;
+    const secondary = local.updatedAt >= remote.updatedAt ? remote : local;
+    return {
+      primary,
+      conflictCopy: {
+        ...secondary,
+        path: buildConflictCopyPath(secondary.path, primary.updatedAt),
+        title: `${secondary.title} (conflict copy)`,
+      },
+    };
+  }
+
+  return { primary: local.updatedAt >= remote.updatedAt ? local : remote };
 }
 
 /** Build conflict-copy file path for Markdown notes edited on both devices. */

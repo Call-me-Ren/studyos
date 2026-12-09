@@ -1,11 +1,13 @@
 import Dexie, { type Table } from "dexie";
-import type { Locale, ThemeMode } from "./preferences";
 import type { LocalSyncSnapshot } from "./githubSync";
+import type { StudyNote } from "./notes";
+import type { Locale, ThemeMode } from "./preferences";
 import type {
   AchievementState,
   AssessmentResult,
   DailyLog,
   Enrollment,
+  FlashcardDeck,
   Profile,
   RoadmapData,
 } from "@/types/generated";
@@ -28,6 +30,8 @@ export class StudyOSDatabase extends Dexie {
   dailyLogs!: Table<DailyLog, string>;
   assessments!: Table<StoredAssessment, string>;
   achievements!: Table<AchievementState & { key: string }, string>;
+  flashcardDecks!: Table<FlashcardDeck, string>;
+  notes!: Table<StudyNote, string>;
 
   constructor() {
     super("studyos-local-db");
@@ -42,6 +46,17 @@ export class StudyOSDatabase extends Dexie {
       dailyLogs: "date",
       assessments: "path",
       achievements: "key",
+    });
+    this.version(3).stores({
+      settings: "key",
+      profiles: "key",
+      enrollments: "trackId",
+      roadmaps: "trackId",
+      dailyLogs: "date",
+      assessments: "path",
+      achievements: "key",
+      flashcardDecks: "deckId",
+      notes: "path",
     });
   }
 }
@@ -71,16 +86,37 @@ export async function getSetting(key: string): Promise<string | undefined> {
 
 export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
   if (!db) {
-    return { enrollments: {}, roadmaps: {}, dailyLogs: {}, assessments: {} };
+    return {
+      enrollments: {},
+      roadmaps: {},
+      dailyLogs: {},
+      assessments: {},
+      flashcardDecks: {},
+      notes: {},
+    };
   }
-  const [profRow, enrList, rmList, logList, assList, achRow, treeSha] = await Promise.all([
+  const [
+    profRow,
+    enrList,
+    rmList,
+    logList,
+    assList,
+    deckList,
+    noteList,
+    achRow,
+    treeSha,
+    lastSyncAt,
+  ] = await Promise.all([
     db.profiles.get("me"),
     db.enrollments.toArray(),
     db.roadmaps.toArray(),
     db.dailyLogs.toArray(),
     db.assessments.toArray(),
+    db.flashcardDecks.toArray(),
+    db.notes.toArray(),
     db.achievements.get("me"),
     getSetting("lastSyncedTreeSha"),
+    getSetting("lastSyncAt"),
   ]);
 
   let profile: Profile | undefined;
@@ -111,6 +147,12 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
   const assessments: Record<string, AssessmentResult> = {};
   for (const a of assList) assessments[a.path] = a.data;
 
+  const flashcardDecks: Record<string, FlashcardDeck> = {};
+  for (const d of deckList) flashcardDecks[d.deckId] = d;
+
+  const notes: Record<string, StudyNote> = {};
+  for (const n of noteList) notes[n.path] = n;
+
   return {
     profile,
     profileUpdatedAt,
@@ -118,8 +160,11 @@ export async function exportLocalSnapshot(): Promise<LocalSyncSnapshot> {
     roadmaps,
     dailyLogs,
     assessments,
+    flashcardDecks,
+    notes,
     achievements,
     lastSyncedTreeSha: treeSha ?? null,
+    lastSyncAt: lastSyncAt ?? null,
   };
 }
 
@@ -135,6 +180,8 @@ export async function applyLocalSnapshot(snap: LocalSyncSnapshot): Promise<void>
       db.dailyLogs,
       db.assessments,
       db.achievements,
+      db.flashcardDecks,
+      db.notes,
     ],
     async () => {
       if (snap.profile) {
@@ -158,6 +205,12 @@ export async function applyLocalSnapshot(snap: LocalSyncSnapshot): Promise<void>
       }
       for (const [path, data] of Object.entries(snap.assessments)) {
         await db.assessments.put({ path, data });
+      }
+      for (const deck of Object.values(snap.flashcardDecks ?? {})) {
+        await db.flashcardDecks.put(deck);
+      }
+      for (const note of Object.values(snap.notes ?? {})) {
+        await db.notes.put(note);
       }
       if (snap.lastSyncedTreeSha) {
         await db.settings.put({ key: "lastSyncedTreeSha", value: snap.lastSyncedTreeSha });
