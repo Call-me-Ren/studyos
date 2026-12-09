@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Entries are generated from Conventional Commits by release-please.
 
+## [0.5.0] - 2026-12-09
+
+### Added
+- Calendar & Notifications (`ics.ts` + `SettingsView`): RFC 5545 `.ics` export (recurring daily focus block + weekly Sunday review), 1-click Google Calendar template deep-link, daily focus start time preference, and Web Notification permission helper.
+- Full IELTS 4-Skill Mock Exam inside `PlacementView` (`mockTest.ts`): evaluates Listening, Reading, Writing, and Speaking with official 0.5-band rounding and persists `kind: "mock"` `AssessmentResult`.
+- Enhanced companion `studyos report --json-summary` aggregating weekly logs, practice scores, and latest assessments for `/schedule` Gmail digests.
+
 ## [0.4.0] - 2026-12-09
 
 ### Added

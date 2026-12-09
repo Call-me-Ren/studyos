@@ -109,7 +109,14 @@
     "resultTitle": "Kết quả đánh giá: {level} ({percent}%)",
     "appliedNotice": "Đã lưu kết quả và hiệu chỉnh Roadmap của bạn!",
     "retake": "Làm lại bài test",
-    "explanation": "Giải thích"
+    "explanation": "Giải thích",
+    "placementModeBtn": "Test Đầu Vào",
+    "mockModeBtn": "Thi Thử IELTS 4 Kỹ Năng",
+    "mockOverallBand": "Điểm IELTS Ước Tính: Band {band}",
+    "mockSavedNotice": "Đã lưu kết quả Mock Exam và ghi nhận phiên học hôm nay!",
+    "mockWritingPlaceholder": "Viết bài IELTS Writing tại đây...",
+    "mockSpeakingSelect": "Band Speaking (tự chấm hoặc điểm Gemini)",
+    "submitMockExam": "Nộp bài & Tính Band IELTS"
   },
   "resources": {
     "title": "Thư viện tài nguyên uy tín",
@@ -147,7 +154,16 @@
     "aiHint": "Gemini API key chỉ lưu cục bộ trong IndexedDB trên thiết bị này, không bao giờ đồng bộ lên GitHub.",
     "geminiKeyLabel": "Gemini API Key",
     "geminiModelLabel": "Model Gemini sử dụng",
-    "saveAi": "Lưu cấu hình AI"
+    "saveAi": "Lưu cấu hình AI",
+    "calendarSection": "Lịch học, Google Calendar (.ics) & Nhắc nhở",
+    "calendarHint": "Xuất lịch học cố định mỗi ngày + buổi tổng kết Chủ nhật sang Google Calendar / Apple Calendar hoặc bật thông báo trình duyệt.",
+    "dailyStartTime": "Giờ bắt đầu học mỗi ngày",
+    "downloadIcs": "Tải file lịch (.ics)",
+    "addToGcal": "Thêm vào Google Calendar",
+    "enableNotifications": "Bật nhắc nhở trình duyệt",
+    "notifyEnabled": "Đã bật thông báo nhắc học thành công!",
+    "notifyDenied": "Trình duyệt đang chặn quyền thông báo.",
+    "notifyUnsupported": "Trình duyệt này không hỗ trợ Web Notifications."
   },
   "flashcards": {
     "title": "Ôn tập Flashcards (FSRS)",
