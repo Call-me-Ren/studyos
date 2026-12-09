@@ -25,7 +25,8 @@
     "syncing": "Đang đồng bộ...",
     "localOnly": "Chỉ lưu máy",
     "syncedAt": "Đã đồng bộ",
-    "syncError": "Lỗi đồng bộ"
+    "syncError": "Lỗi đồng bộ",
+    "skipToContent": "Bỏ qua đến nội dung chính"
   },
   "onboarding": {
     "title": "Chào mừng đến với StudyOS",
@@ -263,5 +264,18 @@
     "inputPlaceholder": "Hỏi gia sư AI của bạn...",
     "send": "Gửi",
     "thinking": "Đang trả lời..."
+  },
+  "shortcuts": {
+    "title": "Phím tắt bàn phím",
+    "close": "Đóng hộp thoại phím tắt",
+    "commandPalette": "Mở tìm kiếm & chuyển tab nhanh",
+    "helpDialog": "Bật/tắt bảng phím tắt",
+    "closeModal": "Đóng hộp thoại hoặc menu đang mở",
+    "tabNavigation": "Di chuyển focus giữa các nút"
+  },
+  "errors": {
+    "boundaryTitle": "Có sự cố hiển thị ở màn hình này",
+    "boundaryDescription": "Dữ liệu học tập trong IndexedDB vẫn an toàn. Nhấn nút dưới để quay lại Hôm nay.",
+    "boundaryRetry": "Quay lại Hôm nay"
   }
 }

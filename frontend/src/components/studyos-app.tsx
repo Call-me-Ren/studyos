@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
-import { BarChart3, BookMarked, Bot, CalendarCheck, ClipboardCheck, Code2, Compass, FileText, Languages, Layers, Menu, Moon, Search, Settings, Sparkles, Sun } from "lucide-react";
+import { BarChart3, BookMarked, Bot, CalendarCheck, ClipboardCheck, Code2, Compass, FileText, HelpCircle, Languages, Layers, Menu, Moon, Search, Settings, Sparkles, Sun, X } from "lucide-react";
 import enMessages from "../../messages/en.json";
 import viMessages from "../../messages/vi.json";
 import { getStudyDate } from "@/lib/dates";
@@ -19,6 +19,7 @@ import {
 } from "@/lib/preferences";
 import { DEFAULT_PROFILE } from "@/lib/store";
 import type { Profile, RoadmapData } from "@/types/generated";
+import { StudyOSErrorBoundary } from "./error-boundary";
 import { CommandPalette, type CommandItem } from "./views/command-palette";
 import { DashboardView } from "./views/dashboard-view";
 import { FlashcardsView } from "./views/flashcards-view";
@@ -60,6 +61,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
   const t = useTranslations();
   const [activeTab, setActiveTab] = useState<TabId>("today");
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
   const onboardingState = useLiveQuery(async () => {
@@ -101,11 +103,22 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.tagName === "SELECT" ||
+        target?.isContentEditable;
+
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setCmdOpen((o) => !o);
+      } else if (!isTyping && e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((o) => !o);
       } else if (e.key === "Escape") {
         setCmdOpen(false);
+        setShortcutsOpen(false);
         setMoreOpen(false);
       }
     };
@@ -164,6 +177,12 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)] lg:flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--color-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-on-primary)]"
+      >
+        {t("controls.skipToContent")}
+      </a>
       {/* Desktop Left Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-[var(--color-border)] bg-[var(--color-card)] p-4 lg:flex">
         <div className="space-y-6">
@@ -188,6 +207,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
                   key={item.id}
                   type="button"
                   data-testid={`nav-${item.id}`}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setActiveTab(item.id)}
                   className={`flex min-h-[44px] w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                     active
@@ -234,6 +254,16 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                data-testid="shortcuts-open-btn"
+                aria-label={t("shortcuts.title")}
+                onClick={() => setShortcutsOpen(true)}
+                className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 hover:bg-[var(--color-muted)]"
+              >
+                <HelpCircle className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
                 data-testid="locale-toggle"
                 aria-label={t("controls.languageLabel")}
                 onClick={onToggleLocale}
@@ -260,7 +290,18 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 lg:py-8"
+        >
+          <StudyOSErrorBoundary
+            key={activeTab}
+            title={t("errors.boundaryTitle")}
+            description={t("errors.boundaryDescription")}
+            retryLabel={t("errors.boundaryRetry")}
+            onReset={() => setActiveTab("today")}
+          >
           {activeTab === "today" ? (
             <TodayView
               locale={locale}
@@ -317,6 +358,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
           {activeTab === "resources" ? <ResourcesView locale={locale} /> : null}
 
           {activeTab === "settings" ? <SettingsView profile={profile} /> : null}
+          </StudyOSErrorBoundary>
         </main>
       </div>
 
@@ -369,6 +411,7 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
               key={item.id}
               type="button"
               data-testid={`mobile-nav-${item.id}`}
+              aria-current={active ? "page" : undefined}
               onClick={() => {
                 setMoreOpen(false);
                 setActiveTab(item.id);
@@ -401,6 +444,61 @@ function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellPro
       </nav>
 
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} items={commandItems} />
+      {shortcutsOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="shortcuts-dialog-title"
+          data-testid="shortcuts-modal"
+          onClick={() => setShortcutsOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 shadow-xl"
+          >
+            <div className="flex items-center justify-between">
+              <h2 id="shortcuts-dialog-title" className="text-lg font-bold">
+                {t("shortcuts.title")}
+              </h2>
+              <button
+                type="button"
+                aria-label={t("shortcuts.close")}
+                onClick={() => setShortcutsOpen(false)}
+                className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-muted)]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <ul className="space-y-2 text-sm">
+              <li className="flex items-center justify-between border-b border-[var(--color-border)] pb-2">
+                <span>{t("shortcuts.commandPalette")}</span>
+                <kbd className="rounded bg-[var(--color-muted)] px-2 py-0.5 font-mono text-xs">
+                  Ctrl / ⌘ + K
+                </kbd>
+              </li>
+              <li className="flex items-center justify-between border-b border-[var(--color-border)] pb-2">
+                <span>{t("shortcuts.helpDialog")}</span>
+                <kbd className="rounded bg-[var(--color-muted)] px-2 py-0.5 font-mono text-xs">
+                  ?
+                </kbd>
+              </li>
+              <li className="flex items-center justify-between border-b border-[var(--color-border)] pb-2">
+                <span>{t("shortcuts.closeModal")}</span>
+                <kbd className="rounded bg-[var(--color-muted)] px-2 py-0.5 font-mono text-xs">
+                  Esc
+                </kbd>
+              </li>
+              <li className="flex items-center justify-between">
+                <span>{t("shortcuts.tabNavigation")}</span>
+                <kbd className="rounded bg-[var(--color-muted)] px-2 py-0.5 font-mono text-xs">
+                  Tab / Shift+Tab
+                </kbd>
+              </li>
+            </ul>
+          </div>
+        </div>
+      ) : null}
       {needsOnboarding ? <OnboardingModal locale={locale} onComplete={() => undefined} /> : null}
     </div>
   );

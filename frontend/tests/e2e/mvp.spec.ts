@@ -215,6 +215,14 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("tutor-send-btn").click();
     await expect(page.getByTestId("tutor-messages")).toContainText("dictionary accumulator");
 
+    // 9. R7 Accessibility & Keyboard Shortcuts Check
+    await page.getByTestId("shortcuts-open-btn").click();
+    await expect(page.getByTestId("shortcuts-modal")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("shortcuts-modal")).toBeHidden();
+    await expect(page.locator("main#main-content")).toBeVisible();
+    await expect(page.locator("h1")).toHaveCount(1);
+
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );

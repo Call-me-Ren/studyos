@@ -2,11 +2,13 @@
 
 ## 1. Thiết lập lần đầu
 
-1. Mở app: `https://<username>.github.io/studyos/` (hoặc `./scripts/dev.ps1` trên PC).
+1. Mở app: `https://call-me-ren.github.io/studyos/` (hoặc `./scripts/dev.ps1` trên PC).
 2. **Cài như app**: Edge/Chrome → menu → *Install StudyOS* (PC) · trên điện thoại: *Thêm vào màn hình chính*.
 3. **Onboarding**: chọn ngôn ngữ (VI/EN), mục tiêu, thời gian học/ngày, các track.
 4. **Kết nối đồng bộ** (Settings → Sync): tạo GitHub *fine-grained token* chỉ cho repo `studyos-data`, quyền **Contents: Read and write**, dán vào app. Làm trên từng thiết bị.
-5. **Placement Test** cho từng track (trong app, hoặc nói với Anti: *"Bắt đầu placement test IELTS"*). Kết quả sinh roadmap cá nhân.
+5. **Gemini AI (tùy chọn)** (Settings → Gemini AI): dán Gemini API key cá nhân (chỉ lưu IndexedDB cục bộ) để dùng chấm Writing 4 tiêu chí, Speaking AI Studio, sinh Flashcard từ Notes và Gia sư AI.
+6. **Lịch học** (Settings → Calendar): xuất file `.ics` hoặc thêm trực tiếp vào Google Calendar + bật thông báo trình duyệt.
+7. **Placement Test & Mock Exam** cho từng track (trong app, hoặc nói với Anti: *"Bắt đầu placement test IELTS"*). Kết quả sinh roadmap cá nhân.
 
 ## 2. Mỗi ngày
 

@@ -25,7 +25,8 @@
     "syncing": "Syncing...",
     "localOnly": "Local only",
     "syncedAt": "Synced",
-    "syncError": "Sync error"
+    "syncError": "Sync error",
+    "skipToContent": "Skip to main content"
   },
   "onboarding": {
     "title": "Welcome to StudyOS",
@@ -263,5 +264,18 @@
     "inputPlaceholder": "Ask your AI study coach...",
     "send": "Send",
     "thinking": "Thinking..."
+  },
+  "shortcuts": {
+    "title": "Keyboard Shortcuts",
+    "close": "Close shortcuts",
+    "commandPalette": "Open Quick Jump palette",
+    "helpDialog": "Toggle keyboard shortcuts help",
+    "closeModal": "Close active dialog or drawer",
+    "tabNavigation": "Move focus across controls"
+  },
+  "errors": {
+    "boundaryTitle": "Something went wrong in this panel",
+    "boundaryDescription": "Your local IndexedDB study data is safe. Reset this view to return to Today.",
+    "boundaryRetry": "Return to Today"
   }
 }
