@@ -1,0 +1,40 @@
+{
+  "app": {
+    "name": "StudyOS",
+    "tagline": "Hệ điều hành tự học cá nhân · Local-first & đồng hành cùng Anti",
+    "badge": "R0 · Bản dựng nền tảng",
+    "status": "Offline-ready PWA"
+  },
+  "controls": {
+    "languageLabel": "Ngôn ngữ",
+    "switchToEn": "EN",
+    "switchToVi": "VI",
+    "themeLabel": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "hero": {
+    "title": "Học có lộ trình, đo lường từng ngày",
+    "subtitle": "Chào mừng đến với StudyOS — không gian tập trung cho IELTS Academic, Lập trình Python và mọi kỹ năng mới bạn muốn chinh phục."
+  },
+  "tracks": {
+    "heading": "Lộ trình đang kích hoạt",
+    "ielts": {
+      "name": "IELTS Academic",
+      "goal": "Mục tiêu Band 6.5 – 7.0",
+      "summary": "4 kỹ năng, từ vựng AWL theo FSRS, chấm bài cùng Anti & Gemini."
+    },
+    "python": {
+      "name": "Lập trình Python",
+      "goal": "Từ nền tảng đến dự án thực tế",
+      "summary": "Chạy code trực tiếp trong trình duyệt (Pyodide), OOP, FastAPI và tự nâng cấp StudyOS."
+    }
+  },
+  "architecture": {
+    "heading": "Sẵn sàng cho cả PC & Điện thoại",
+    "localFirst": "Dữ liệu lưu cục bộ trên trình duyệt (IndexedDB), học không cần mạng.",
+    "githubSync": "Đồng bộ file Markdown/JSON về repo riêng tư trên GitHub.",
+    "coach": "Antigravity đọc trực tiếp dữ liệu để chấm bài, kiểm tra và báo cáo tuần."
+  },
+  "diacriticsCheck": "Kiểm tra tiếng Việt có dấu: Ă ă Â â Đ đ Ê ê Ô ô Ơ ơ Ư ư — Tiếng Việt rõ nét."
+}

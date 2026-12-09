@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "FlashcardItem": {
+      "description": "Individual flashcard inside a deck.",
+      "properties": {
+        "id": {
+          "description": "ULID or stable unique record identifier",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "createdAt": {
+          "description": "ISO 8601 UTC timestamp",
+          "minLength": 1,
+          "title": "Createdat",
+          "type": "string"
+        },
+        "updatedAt": {
+          "description": "ISO 8601 UTC timestamp",
+          "minLength": 1,
+          "title": "Updatedat",
+          "type": "string"
+        },
+        "deleted": {
+          "default": false,
+          "title": "Deleted",
+          "type": "boolean"
+        },
+        "trackId": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Trackid",
+          "type": "string"
+        },
+        "front": {
+          "minLength": 1,
+          "title": "Front",
+          "type": "string"
+        },
+        "back": {
+          "minLength": 1,
+          "title": "Back",
+          "type": "string"
+        },
+        "example": {
+          "default": "",
+          "title": "Example",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "fsrs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FsrsCardState"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "createdAt",
+        "updatedAt",
+        "trackId",
+        "front",
+        "back"
+      ],
+      "title": "FlashcardItem",
+      "type": "object"
+    },
+    "FsrsCardState": {
+      "description": "Persisted FSRS scheduling state compatible with ts-fsrs.",
+      "properties": {
+        "due": {
+          "minLength": 1,
+          "title": "Due",
+          "type": "string"
+        },
+        "stability": {
+          "minimum": 0,
+          "title": "Stability",
+          "type": "number"
+        },
+        "difficulty": {
+          "minimum": 0,
+          "title": "Difficulty",
+          "type": "number"
+        },
+        "elapsedDays": {
+          "minimum": 0,
+          "title": "Elapseddays",
+          "type": "integer"
+        },
+        "scheduledDays": {
+          "minimum": 0,
+          "title": "Scheduleddays",
+          "type": "integer"
+        },
+        "reps": {
+          "minimum": 0,
+          "title": "Reps",
+          "type": "integer"
+        },
+        "lapses": {
+          "minimum": 0,
+          "title": "Lapses",
+          "type": "integer"
+        },
+        "state": {
+          "default": 0,
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "title": "State",
+          "type": "integer"
+        },
+        "lastReview": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lastreview"
+        }
+      },
+      "required": [
+        "due",
+        "stability",
+        "difficulty",
+        "elapsedDays",
+        "scheduledDays",
+        "reps",
+        "lapses"
+      ],
+      "title": "FsrsCardState",
+      "type": "object"
+    },
+    "Localized": {
+      "description": "Bilingual text pair in Vietnamese and English.",
+      "properties": {
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "title": "Localized",
+      "type": "object"
+    }
+  },
+  "description": "Flashcard deck file (data/flashcards/<deck>.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "deckId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Deckid",
+      "type": "string"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "title": {
+      "$ref": "#/$defs/Localized"
+    },
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/FlashcardItem"
+      },
+      "title": "Cards",
+      "type": "array"
+    }
+  },
+  "required": [
+    "deckId",
+    "trackId",
+    "title"
+  ],
+  "title": "FlashcardDeck",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,179 @@
+{
+  "$defs": {
+    "Localized": {
+      "description": "Bilingual text pair in Vietnamese and English.",
+      "properties": {
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "title": "Localized",
+      "type": "object"
+    },
+    "RoadmapPhaseTemplate": {
+      "description": "Template phase inside a track roadmap.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "weeks": {
+          "items": {
+            "$ref": "#/$defs/RoadmapWeekTemplate"
+          },
+          "minItems": 1,
+          "title": "Weeks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "weeks"
+      ],
+      "title": "RoadmapPhaseTemplate",
+      "type": "object"
+    },
+    "RoadmapTaskTemplate": {
+      "description": "Template task inside a roadmap week.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "skill": {
+          "minLength": 1,
+          "title": "Skill",
+          "type": "string"
+        },
+        "level": {
+          "minLength": 1,
+          "title": "Level",
+          "type": "string"
+        },
+        "estMinutes": {
+          "maximum": 300,
+          "minimum": 5,
+          "title": "Estminutes",
+          "type": "integer"
+        },
+        "exerciseType": {
+          "anyOf": [
+            {
+              "enum": [
+                "mcq",
+                "fill-blank",
+                "short-answer",
+                "predict-output",
+                "essay",
+                "code",
+                "audio-response",
+                "timed-reading",
+                "listening",
+                "flashcard"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exercisetype"
+        },
+        "resourceRefs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resourcerefs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "skill",
+        "level",
+        "estMinutes"
+      ],
+      "title": "RoadmapTaskTemplate",
+      "type": "object"
+    },
+    "RoadmapWeekTemplate": {
+      "description": "Template week inside a roadmap phase.",
+      "properties": {
+        "week": {
+          "minimum": 1,
+          "title": "Week",
+          "type": "integer"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/RoadmapTaskTemplate"
+          },
+          "minItems": 1,
+          "title": "Tasks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "week",
+        "title",
+        "tasks"
+      ],
+      "title": "RoadmapWeekTemplate",
+      "type": "object"
+    }
+  },
+  "description": "Public roadmap template (tracks/<slug>/roadmap.template.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "phases": {
+      "items": {
+        "$ref": "#/$defs/RoadmapPhaseTemplate"
+      },
+      "minItems": 1,
+      "title": "Phases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trackId",
+    "phases"
+  ],
+  "title": "RoadmapTemplate",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

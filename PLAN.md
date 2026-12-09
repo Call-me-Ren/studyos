@@ -1,83 +1,57 @@
-# PLAN.md — Development & Learning Roadmap
+# PLAN.md — Release Roadmap & Learning Tracks
 
-Tài liệu này gồm 2 phần:
-- **Phần A**: Kế hoạch xây dựng ứng dụng **StudyOS** (theo từng Phase).
-- **Phần B**: Khung lộ trình học **IELTS** và **Python** (sẽ được hiệu chỉnh sau Placement Test).
+- **Phần A**: Kế hoạch phát triển StudyOS theo release (R0 → R7).
+- **Phần B**: Khung lộ trình học IELTS & Python (cá nhân hoá sau Placement Test).
 
----
-
-## Phần A: Kế hoạch phát triển ứng dụng (App Roadmap)
-
-### Phase 0: Foundation, Docs & Git/CI (Hiện tại)
-- [x] Khởi tạo Git repository (`main`) và `.gitignore`
-- [x] Thiết lập bộ tài liệu: `README.md`, `RULE.md`, `PLAN.md`, `INSTRUCTION.md`, `AGENTS.md`
-- [x] Đồng bộ rule vào `.agents/rules/` cho Antigravity
-- [x] Thiết lập GitHub Actions CI/CD (`.github/workflows/ci.yml`)
-
-### Phase 1: Data Schema & Placement Tests
-- [ ] Thiết kế cấu trúc thư mục `data/` (`subjects/`, `roadmaps/`, `logs/`, `notes/`, `flashcards/`, `resources/`, `assessments/`)
-- [ ] Xây dựng bộ **Placement Test đầu vào** cho IELTS (Grammar, Vocab, Reading, Writing prompt) và Python (Logic, Basics, Problem-solving)
-- [ ] Tổng hợp danh sách **Curated Learning Resources** uy tín (Web, App, Sách, Kênh YouTube) cho cả 2 môn
-
-### Phase 2: Backend (FastAPI + SQLite Indexer)
-- [ ] Khởi tạo project FastAPI trong `backend/` + `pytest` + `ruff`
-- [ ] Xây dựng Sync Engine: đọc `data/*.md, *.json` -> index vào SQLite
-- [ ] API Endpoints:
-  - `/api/dashboard` (thống kê tổng quan, streak, cảnh báo tiến độ)
-  - `/api/roadmaps` (xem & cập nhật milestone)
-  - `/api/study-logs` (Pomodoro & nhật ký học hàng ngày)
-  - `/api/notes` (Knowledge Vault CRUD Markdown)
-  - `/api/flashcards` (Spaced Repetition — SM-2 algorithm)
-  - `/api/practice` (Code Log & IELTS Writing/Quiz)
-  - `/api/resources` (Nguồn học tham khảo)
-
-### Phase 3: Frontend (Next.js + Tailwind + i18n + PWA)
-- [ ] Khởi tạo Next.js (TypeScript + Tailwind CSS) trong `frontend/`
-- [ ] Thiết kế UI/UX thân thiện (áp dụng `ui-ux-pro-max` & `ui-styling`), hỗ trợ Dark/Light mode
-- [ ] Tích hợp hệ thống **i18n (VI / EN)** cho phép chuyển đổi ngôn ngữ toàn app
-- [ ] Xây dựng các màn hình chính:
-  - Dashboard & Progress Analytics
-  - Placement Test & Roadmap View
-  - Study Timer (Pomodoro) & Daily Log
-  - Knowledge Vault (Markdown Editor & Viewer)
-  - Flashcards (Spaced Repetition)
-  - Practice Hub (Python Code Log + IELTS Review) & Resources Library
-- [ ] Cấu hình PWA manifest để cài đặt mở như Desktop App trên Windows
-
-### Phase 4: Verification, Testing & Release v1.0
-- [ ] Hoàn thiện unit tests (backend) và build/lint checks (frontend)
-- [ ] Chạy thử nghiệm thực tế phiên học đầu tiên cùng Anti
-- [ ] Đóng gói hướng dẫn chạy local 1-click (script khởi động backend + frontend)
+Chi tiết kỹ thuật: `implementation_plan.md` (bản duyệt) · quyết định kiến trúc: [docs/adr/](docs/adr/) · spec: [specs/](specs/).
 
 ---
 
-## Phần B: Khung lộ trình học tập (Learning Tracks)
+## Phần A — Release Roadmap
 
-> **Lưu ý**: Sau khi hoàn thành **Placement Test**, Anti sẽ điều chỉnh điểm xuất phát và thời lượng từng giai đoạn cho sát với trình độ thực tế của bạn.
+| Release | Phiên bản | Nội dung chính | Trạng thái |
+|---|---|---|---|
+| R0 Foundation | — | Docs, ADR, specs, Anti skills, scaffold frontend/companion/tracks, CI + Pages, design system | 🚧 In progress |
+| R1 Design | — | Mobbin research, Figma library (tokens/components), 8 màn chính desktop + mobile | ⏳ |
+| R2 MVP | v0.1.0 | Track engine, Placement Test, Roadmap, Today + Pomodoro + Log, Dashboard, XP/streak/heatmap, i18n, PWA, GitHub Sync, Onboarding | ⏳ |
+| R3 | v0.2.0 | Flashcards (FSRS), Knowledge Vault, Ctrl+K, import/export CSV, backup zip, Anki `.apkg` (companion) | ⏳ |
+| R4 | v0.3.0 | Practice Hub: Pyodide runner + bài có test; IELTS Reading/Listening có giờ; Writing editor | ⏳ |
+| R5 | v0.4.0 | AI (Gemini): chấm Writing, Speaking (ghi âm → transcribe → chấm), sinh quiz/flashcard, Tutor chat | ⏳ |
+| R6 | v0.5.0 | Google Calendar + `.ics`, thông báo PWA, báo cáo tuần Gmail (Anti `/schedule`), Mock Test full | ⏳ |
+| R7 | v1.0.0 | a11y WCAG AA, Lighthouse ≥ 90, empty/error states, phím tắt, docs người dùng | ⏳ |
 
-### Track 1: IELTS (Mục tiêu: Nền tảng -> 6.5–7.0 trong ~6 tháng)
-1. **Giai đoạn 1 — Foundation (Tháng 1–2)**:
-   - Củng cố phát âm (IPA), ngữ pháp cốt lõi (thì, câu phức, mệnh đề quan hệ, bị động).
-   - Xây dựng vốn từ vựng nền tảng theo chủ đề thông dụng (15–20 từ/ngày qua Spaced Repetition).
-   - Làm quen kỹ năng Nghe/Đọc cơ bản (nghe chép chính tả, đọc hiểu ý chính).
-2. **Giai đoạn 2 — Skill Building (Tháng 3–4)**:
-   - Phân tích cấu trúc đề thi IELTS (Listening Part 1–4, Reading Academic).
-   - Luyện viết câu học thuật, Task 1 (mô tả biểu đồ) và Task 2 (bố cục đoạn văn).
-   - Luyện Speaking Part 1 & Part 2 (mở rộng ý, phát âm tự nhiên).
-3. **Giai đoạn 3 — Exam Mastery & Mock Tests (Tháng 5–6)**:
-   - Giải đề Cambridge chính thống theo thời gian thực.
-   - Anti chấm & sửa chi tiết bài Writing/Speaking theo 4 tiêu chí chấm điểm IELTS.
-   - Tập trung khắc phục điểm yếu qua Analytics Dashboard.
+### Điểm dừng cần người dùng duyệt
+1. Sau R0: docs + design system.
+2. Sau R1: thiết kế Figma.
+3. Sau R2: dùng thử MVP thực tế ~1 tuần.
+4. R5 cần Gemini API key · R6 cần kết nối Google Calendar.
 
-### Track 2: Python (Mục tiêu: Cơ bản -> Mini-project & Tự sửa app trong ~3–4 tháng)
-1. **Giai đoạn 1 — Core Fundamentals (Tuần 1–4)**:
-   - Biến, kiểu dữ liệu, toán tử, câu điều kiện (`if/elif/else`), vòng lặp (`for`, `while`).
-   - Hàm (Functions), phạm vi biến, cấu trúc dữ liệu (`list`, `tuple`, `dict`, `set`).
-2. **Giai đoạn 2 — Practical Python & OOP (Tuần 5–8)**:
-   - Đọc/ghi file (`.txt`, `.json`, `.csv`, `.md`), xử lý ngoại lệ (`try/except`).
-   - Lập trình hướng đối tượng (OOP: Class, Object, Inheritance).
-   - Môi trường ảo (`venv`), quản lý thư viện (`pip`), viết test cơ bản với `pytest`.
-3. **Giai đoạn 3 — Web Backend & Real Project (Tuần 9–14)**:
-   - Làm việc với API (`requests`, HTTP, JSON).
-   - Làm quen **FastAPI** và **SQLite** — hiểu cách hoạt động của chính backend StudyOS.
-   - Thực hành đọc code, tạo nhánh Git mới và tự thêm 1 tính năng nhỏ vào app cùng Anti.
+### R0 Foundation — checklist
+- [x] Git repo, `.gitignore`, docs ban đầu
+- [x] Docs cập nhật theo kiến trúc local-first + 2 repo
+- [x] ADR 0001–0003, `specs/_TEMPLATE.md`, `specs/000-foundation.md`
+- [x] Anti project skills: `studyos-coach`, `studyos-track-author`, `studyos-feature`
+- [x] `companion/` (uv, Pydantic schemas, CLI `studyos`)
+- [x] `tracks/ielts`, `tracks/python` (track.json + resources.json)
+- [x] `design-system/studyos/MASTER.md`
+- [x] `frontend/` (Next.js static export, Tailwind, i18n VI/EN, theme, Vitest, Playwright)
+- [x] CI (`ci.yml`) + deploy GitHub Pages (`deploy-pages.yml`)
+- [ ] Repo GitHub `studyos` (public) + `studyos-data` (private) & CI xanh trên GitHub
+
+---
+
+## Phần B — Learning Tracks
+
+> Sau **Placement Test**, roadmap cá nhân hoá được lưu ở `data/roadmaps/<track>.json`; template công khai ở `tracks/<track>/roadmap.template.json`. Ngân sách thời gian: **60–90 phút/ngày** + chế độ thích ứng theo log thực tế.
+
+### Track IELTS — mục tiêu 6.5–7.0
+1. **Foundation** — phát âm (IPA), ngữ pháp cốt lõi (thì, câu phức, mệnh đề quan hệ, bị động), từ vựng chủ đề + Academic Word List qua FSRS, nghe chép chính tả, đọc ý chính.
+2. **Skill Building** — dạng câu hỏi Listening/Reading, Writing Task 1 (biểu đồ) & Task 2 (lập luận), Speaking Part 1–3.
+3. **Exam Mastery** — đề Cambridge bấm giờ, chấm Writing/Speaking theo band descriptors, sửa điểm yếu theo analytics.
+
+> ⚠️ Với 60–90 phút/ngày, thời gian thực tế có thể là 6–10 tháng tuỳ điểm xuất phát; app luôn hiển thị ngày dự kiến trung thực.
+
+### Track Python — từ nền tảng đến tự nâng cấp StudyOS
+1. **Core** — biến, kiểu dữ liệu, điều kiện, vòng lặp, hàm, list/tuple/dict/set, comprehension.
+2. **Practical** — file (txt/json/csv/md), exceptions, modules, venv/uv, OOP, `pytest`, Git cơ bản.
+3. **Real projects** — HTTP/JSON với `requests`, Pydantic, Typer CLI, FastAPI, SQLite → đóng góp tính năng vào `companion/` của StudyOS qua đúng Git workflow.

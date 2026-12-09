@@ -1,0 +1,77 @@
+{
+  "description": "Learner profile and preferences (data/profile.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "displayName": {
+      "default": "Learner",
+      "minLength": 1,
+      "title": "Displayname",
+      "type": "string"
+    },
+    "locale": {
+      "default": "vi",
+      "enum": [
+        "vi",
+        "en"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "theme": {
+      "default": "system",
+      "enum": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "title": "Theme",
+      "type": "string"
+    },
+    "dailyMinutes": {
+      "default": 90,
+      "maximum": 480,
+      "minimum": 15,
+      "title": "Dailyminutes",
+      "type": "integer"
+    },
+    "adaptiveMode": {
+      "default": true,
+      "title": "Adaptivemode",
+      "type": "boolean"
+    },
+    "timezone": {
+      "default": "Asia/Ho_Chi_Minh",
+      "title": "Timezone",
+      "type": "string"
+    },
+    "dayCutoffHour": {
+      "default": 4,
+      "maximum": 6,
+      "minimum": 0,
+      "title": "Daycutoffhour",
+      "type": "integer"
+    },
+    "pomodoroMinutes": {
+      "default": 25,
+      "maximum": 90,
+      "minimum": 5,
+      "title": "Pomodorominutes",
+      "type": "integer"
+    },
+    "breakMinutes": {
+      "default": 5,
+      "maximum": 30,
+      "minimum": 1,
+      "title": "Breakminutes",
+      "type": "integer"
+    }
+  },
+  "title": "Profile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

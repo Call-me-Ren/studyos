@@ -18,18 +18,26 @@ out/
 dist/
 build/
 .turbo/
+*.tsbuildinfo
+next-env.d.ts
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Local Data Cache & Environment
+# Personal Data Repo (private studyos-data clone)
+data/
 *.db
 *.sqlite
 *.sqlite3
 .env
 .env.local
 .env.*.local
+
+# Testing & Coverage
+playwright-report/
+test-results/
+coverage/
 
 # OS & Editors
 .DS_Store

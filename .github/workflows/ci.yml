@@ -2,111 +2,110 @@ name: CI
 
 on:
   push:
-    branches: [main, dev, "feat/**", "fix/**"]
+    branches: [main, "feat/**", "fix/**", "docs/**", "chore/**"]
   pull_request:
-    branches: [main, dev]
+    branches: [main]
 
 jobs:
-  repo-checks:
-    name: Repository & Docs Check
+  docs:
+    name: Docs & Specs Check
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Verify required root documentation
+      - uses: actions/checkout@v4
+      - name: Verify required files
         run: |
-          for file in README.md RULE.md PLAN.md INSTRUCTION.md AGENTS.md; do
-            if [ ! -f "$file" ]; then
-              echo "Missing required file: $file"
-              exit 1
-            fi
+          for f in README.md RULE.md PLAN.md INSTRUCTION.md AGENTS.md CHANGELOG.md LICENSE specs/_TEMPLATE.md design-system/studyos/MASTER.md; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
           done
-          echo "All required markdown files are present."
 
-  backend-ci:
-    name: Backend CI (Python / FastAPI)
+  companion:
+    name: Companion (Python / uv)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check if backend exists
-        id: check_backend
-        run: |
-          if [ -d "backend" ] && { [ -f "backend/pyproject.toml" ] || [ -f "backend/requirements.txt" ]; }; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Set up Python 3.11
-        if: steps.check_backend.outputs.exists == 'true'
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.11"
-
-      - name: Install backend dependencies
-        if: steps.check_backend.outputs.exists == 'true'
-        working-directory: backend
+          enable-cache: true
+          cache-dependency-glob: "companion/pyproject.toml"
+      - name: Install dependencies
+        working-directory: companion
+        run: uv sync --extra dev
+      - name: Ruff lint & format
+        working-directory: companion
         run: |
-          python -m pip install --upgrade pip
-          if [ -f "requirements.txt" ]; then pip install -r requirements.txt; fi
-          if [ -f "pyproject.toml" ]; then pip install -e ".[dev]" || pip install .; fi
-          pip install ruff pytest
-
-      - name: Run Ruff lint & format check
-        if: steps.check_backend.outputs.exists == 'true'
-        working-directory: backend
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Pytest
+        working-directory: companion
+        run: uv run pytest
+      - name: Validate track packs
+        working-directory: companion
+        run: uv run studyos validate-tracks
+      - name: Check JSON schema drift
+        working-directory: companion
         run: |
-          ruff check .
-          ruff format --check .
+          uv run studyos export-schema
+          git diff --exit-code ../schemas
 
-      - name: Run Pytest
-        if: steps.check_backend.outputs.exists == 'true'
-        working-directory: backend
-        run: pytest
-
-  frontend-ci:
-    name: Frontend CI (Next.js / TypeScript)
+  frontend:
+    name: Frontend (Next.js / TypeScript)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check if frontend exists
-        id: check_frontend
-        run: |
-          if [ -f "frontend/package.json" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Set up Node.js 20
-        if: steps.check_frontend.outputs.exists == 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
-
-      - name: Install frontend dependencies
-        if: steps.check_frontend.outputs.exists == 'true'
+      - name: Install dependencies
         working-directory: frontend
         run: npm ci
-
-      - name: Run ESLint
-        if: steps.check_frontend.outputs.exists == 'true'
+      - name: Check generated TS types drift
+        working-directory: frontend
+        run: |
+          npm run gen:types
+          git diff --exit-code src/types/generated
+      - name: ESLint
         working-directory: frontend
         run: npm run lint
-
-      - name: Run TypeScript typecheck
-        if: steps.check_frontend.outputs.exists == 'true'
+      - name: TypeScript typecheck
         working-directory: frontend
-        run: npx tsc --noEmit
-
-      - name: Build Next.js app
-        if: steps.check_frontend.outputs.exists == 'true'
+        run: npm run typecheck
+      - name: Vitest unit tests
+        working-directory: frontend
+        run: npm run test
+      - name: Build static export
         working-directory: frontend
         run: npm run build
+      - name: Upload built site for E2E
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-out
+          path: frontend/out
+          retention-days: 1
+
+  e2e:
+    name: Playwright E2E (Desktop + Mobile)
+    needs: frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Install Playwright Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Download built static site
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-out
+          path: frontend/out
+      - name: Run Playwright tests
+        working-directory: frontend
+        run: npm run e2e

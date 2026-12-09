@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "python",
+  "name": {
+    "vi": "Lập trình Python",
+    "en": "Python Programming"
+  },
+  "description": {
+    "vi": "Học Python từ nền tảng tới xây dựng mini-project, FastAPI và tự nâng cấp StudyOS.",
+    "en": "Learn Python from fundamentals to real mini-projects, FastAPI, and contributing to StudyOS."
+  },
+  "color": "#2563EB",
+  "icon": "terminal",
+  "skills": ["fundamentals", "data-structures", "oop", "files-errors", "testing", "web-api"],
+  "levels": ["L0", "L1", "L2", "L3", "L4"],
+  "modules": ["quiz", "flashcards", "notes", "python-runner"]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "trackId": "python",
+  "resources": [
+    {
+      "id": "python-official-tutorial",
+      "title": {
+        "vi": "Python Official Tutorial — Tài liệu chuẩn chính thức",
+        "en": "The Python Official Tutorial"
+      },
+      "type": "docs",
+      "url": "https://docs.python.org/3/tutorial/",
+      "level": "L0-L3",
+      "free": true,
+      "language": "en",
+      "skills": ["fundamentals", "data-structures", "oop", "files-errors"]
+    },
+    {
+      "id": "automate-boring-stuff",
+      "title": {
+        "vi": "Automate the Boring Stuff with Python (Đọc online miễn phí)",
+        "en": "Automate the Boring Stuff with Python"
+      },
+      "type": "book",
+      "url": "https://automatetheboringstuff.com/",
+      "level": "L0-L2",
+      "free": true,
+      "language": "en",
+      "skills": ["fundamentals", "files-errors"]
+    },
+    {
+      "id": "cs50p",
+      "title": {
+        "vi": "Harvard CS50P — Nhập môn Lập trình với Python (Miễn phí)",
+        "en": "Harvard CS50's Introduction to Programming with Python"
+      },
+      "type": "course",
+      "url": "https://cs50.harvard.edu/python/",
+      "level": "L0-L3",
+      "free": true,
+      "language": "en",
+      "skills": ["fundamentals", "data-structures", "oop", "testing"]
+    },
+    {
+      "id": "python-crash-course",
+      "title": {
+        "vi": "Python Crash Course (Eric Matthes)",
+        "en": "Python Crash Course (3rd Edition)"
+      },
+      "type": "book",
+      "url": "https://nostarch.com/python-crash-course-3rd-edition",
+      "level": "L0-L2",
+      "free": false,
+      "language": "en",
+      "skills": ["fundamentals", "data-structures", "oop", "testing"]
+    },
+    {
+      "id": "exercism-python",
+      "title": {
+        "vi": "Exercism Python Track — Luyện bài tập có test & mentor",
+        "en": "Exercism Python Track"
+      },
+      "type": "website",
+      "url": "https://exercism.org/tracks/python",
+      "level": "L0-L4",
+      "free": true,
+      "language": "en",
+      "skills": ["fundamentals", "data-structures", "oop", "testing"]
+    },
+    {
+      "id": "real-python",
+      "title": {
+        "vi": "Real Python — Bài viết chuyên sâu dễ hiểu",
+        "en": "Real Python Tutorials"
+      },
+      "type": "website",
+      "url": "https://realpython.com/",
+      "level": "L1-L4",
+      "free": true,
+      "language": "en",
+      "skills": ["fundamentals", "oop", "testing", "web-api"]
+    },
+    {
+      "id": "corey-schafer-yt",
+      "title": {
+        "vi": "Corey Schafer (YouTube) — Chuỗi video Python & OOP kinh điển",
+        "en": "Corey Schafer Python Playlists (YouTube)"
+      },
+      "type": "video",
+      "url": "https://www.youtube.com/@coreyms",
+      "level": "L0-L3",
+      "free": true,
+      "language": "en",
+      "skills": ["fundamentals", "oop", "files-errors"]
+    },
+    {
+      "id": "fastapi-docs",
+      "title": {
+        "vi": "FastAPI Official Tutorial — Xây dựng REST API hiện đại",
+        "en": "FastAPI Official User Guide"
+      },
+      "type": "docs",
+      "url": "https://fastapi.tiangolo.com/",
+      "level": "L3-L4",
+      "free": true,
+      "language": "en",
+      "skills": ["web-api"]
+    },
+    {
+      "id": "pytest-docs",
+      "title": {
+        "vi": "Pytest Documentation — Viết unit test chuẩn Python",
+        "en": "Pytest Official Documentation"
+      },
+      "type": "docs",
+      "url": "https://docs.pytest.org/",
+      "level": "L2-L4",
+      "free": true,
+      "language": "en",
+      "skills": ["testing"]
+    }
+  ]
+}

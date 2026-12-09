@@ -1,0 +1,21 @@
+{
+  "description": "Unlocked achievement badges (data/achievements.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "unlocked": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Unlocked",
+      "type": "object"
+    }
+  },
+  "title": "AchievementState",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
