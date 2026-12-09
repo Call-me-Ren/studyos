@@ -29,7 +29,9 @@ jobs:
         run: npm ci
       - name: Build static export
         working-directory: frontend
-        run: npm run build
+        run: |
+          npm run sync:tracks
+          npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

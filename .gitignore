@@ -26,7 +26,7 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Personal Data Repo (private studyos-data clone)
-data/
+/data/
 *.db
 *.sqlite
 *.sqlite3
