@@ -11,7 +11,7 @@ jobs:
     name: Docs & Specs Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify required files
         run: |
           for f in README.md RULE.md PLAN.md INSTRUCTION.md AGENTS.md CHANGELOG.md LICENSE specs/_TEMPLATE.md design-system/studyos/MASTER.md; do
@@ -22,7 +22,7 @@ jobs:
     name: Companion (Python / uv)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
@@ -51,7 +51,7 @@ jobs:
     name: Frontend (Next.js / TypeScript)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -89,7 +89,7 @@ jobs:
     needs: frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
