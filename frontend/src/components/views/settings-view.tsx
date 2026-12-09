@@ -6,6 +6,7 @@ import { Bell, Calendar, Download, ExternalLink, RefreshCw, ShieldCheck, Sparkle
 import { applyLocalSnapshot, exportLocalSnapshot, getSetting, setSetting } from "@/lib/db";
 import {
   DEFAULT_GEMINI_MODEL,
+  listSupportedGeminiModels,
   LITE_GEMINI_MODEL,
   type GeminiModelId,
 } from "@/lib/geminiClient";
@@ -44,6 +45,10 @@ export function SettingsView({ profile }: SettingsViewProps) {
   const [geminiKey, setGeminiKey] = useState("");
   const [geminiModel, setGeminiModel] = useState<GeminiModelId>(DEFAULT_GEMINI_MODEL);
   const [aiSaved, setAiSaved] = useState(false);
+  const [discoveredModels, setDiscoveredModels] = useState<string[]>([]);
+  const [aiTestNotice, setAiTestNotice] = useState<string | null>(null);
+  const [aiTestError, setAiTestError] = useState<string | null>(null);
+  const [aiTesting, setAiTesting] = useState(false);
   const [studyTime, setStudyTime] = useState("20:00");
   const [notifyStatus, setNotifyStatus] = useState<string | null>(null);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
@@ -64,7 +69,7 @@ export function SettingsView({ profile }: SettingsViewProps) {
       if (b) setBranch(b);
       if (tok) setToken(tok);
       if (gKey) setGeminiKey(gKey);
-      if (gModel === LITE_GEMINI_MODEL || gModel === DEFAULT_GEMINI_MODEL) {
+      if (gModel && gModel.trim()) {
         setGeminiModel(gModel);
       }
       if (savedTime) setStudyTime(savedTime);
@@ -114,10 +119,27 @@ export function SettingsView({ profile }: SettingsViewProps) {
   const handleSaveAi = async () => {
     await Promise.all([
       setSetting("geminiApiKey", geminiKey.trim()),
-      setSetting("geminiModel", geminiModel),
+      setSetting("geminiModel", geminiModel.trim() || DEFAULT_GEMINI_MODEL),
     ]);
     setAiSaved(true);
     window.setTimeout(() => setAiSaved(false), 2500);
+  };
+
+  const handleTestGeminiKey = async () => {
+    setAiTesting(true);
+    setAiTestNotice(null);
+    setAiTestError(null);
+    try {
+      await handleSaveAi();
+      const models = await listSupportedGeminiModels(geminiKey);
+      const chatModels = models.filter((m) => m.includes("gemini"));
+      setDiscoveredModels(chatModels);
+      setAiTestNotice(t("aiKeyVerified", { count: chatModels.length }));
+    } catch (err) {
+      setAiTestError(err instanceof Error ? err.message : "Failed to verify Gemini API key");
+    } finally {
+      setAiTesting(false);
+    }
   };
 
   const parsedScheduleParts = studyTime.split(":").map((v) => Number(v));
@@ -396,17 +418,44 @@ export function SettingsView({ profile }: SettingsViewProps) {
               onChange={(e) => setGeminiModel(e.target.value as GeminiModelId)}
               className="min-h-[44px] w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-sm"
             >
-              <option value={DEFAULT_GEMINI_MODEL}>
+              <option
+                value={DEFAULT_GEMINI_MODEL}
+                className="bg-[var(--color-card)] text-[var(--color-foreground)]"
+              >
                 {DEFAULT_GEMINI_MODEL} (Balanced / Quality)
               </option>
-              <option value={LITE_GEMINI_MODEL}>
+              <option
+                value={LITE_GEMINI_MODEL}
+                className="bg-[var(--color-card)] text-[var(--color-foreground)]"
+              >
                 {LITE_GEMINI_MODEL} (Fast / Low Cost)
               </option>
+              {discoveredModels
+                .filter((m) => m !== DEFAULT_GEMINI_MODEL && m !== LITE_GEMINI_MODEL)
+                .map((m) => (
+                  <option
+                    key={m}
+                    value={m}
+                    className="bg-[var(--color-card)] text-[var(--color-foreground)]"
+                  >
+                    {m}
+                  </option>
+                ))}
+              {geminiModel !== DEFAULT_GEMINI_MODEL &&
+              geminiModel !== LITE_GEMINI_MODEL &&
+              !discoveredModels.includes(geminiModel) ? (
+                <option
+                  value={geminiModel}
+                  className="bg-[var(--color-card)] text-[var(--color-foreground)]"
+                >
+                  {geminiModel}
+                </option>
+              ) : null}
             </select>
           </label>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             data-testid="save-gemini-btn"
@@ -415,12 +464,27 @@ export function SettingsView({ profile }: SettingsViewProps) {
           >
             {t("saveAi")}
           </button>
+          <button
+            type="button"
+            data-testid="test-gemini-btn"
+            disabled={aiTesting || !geminiKey.trim()}
+            onClick={() => void handleTestGeminiKey()}
+            className="min-h-[44px] cursor-pointer rounded-lg border border-[var(--color-border)] px-4 text-sm font-medium hover:bg-[var(--color-muted)] disabled:opacity-50"
+          >
+            {aiTesting ? t("aiTesting") : t("testGeminiKey")}
+          </button>
           {aiSaved ? (
             <span className="text-xs font-semibold text-[var(--color-success)]">
               {t("saved")}
             </span>
           ) : null}
         </div>
+        {aiTestNotice ? (
+          <p className="text-xs font-semibold text-[var(--color-success)]">{aiTestNotice}</p>
+        ) : null}
+        {aiTestError ? (
+          <p className="text-xs font-semibold text-[var(--color-destructive)]">{aiTestError}</p>
+        ) : null}
       </section>
 
       {/* Schedule, Calendar (.ics) & Notifications */}
