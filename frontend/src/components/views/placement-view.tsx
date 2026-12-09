@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, ClipboardCheck } from "lucide-react";
+import { Award, CheckCircle2, ClipboardCheck } from "lucide-react";
+import { evaluateFullIeltsMockTest, type MockTestOutcome } from "@/lib/mockTest";
 import type { Locale } from "@/lib/preferences";
+import { gradePracticeMcqs } from "@/lib/practice";
 import { evaluatePlacementTest, type PlacementEvaluation } from "@/lib/scheduler";
-import { savePlacementOutcome } from "@/lib/store";
+import { saveMockTestOutcome, savePlacementOutcome } from "@/lib/store";
 import { getAllTrackPacks } from "@/lib/tracks";
 import type { Profile } from "@/types/generated";
 
@@ -19,8 +21,23 @@ export function PlacementView({ locale, profile }: PlacementViewProps) {
   const packs = getAllTrackPacks().filter((p) => p.placementTest !== null);
 
   const [selectedTrackId, setSelectedTrackId] = useState<string>(packs[0]?.track.id ?? "ielts");
+  const [examMode, setExamMode] = useState<"placement" | "mock">("placement");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<PlacementEvaluation | null>(null);
+
+  // Full IELTS Mock Exam state
+  const ieltsPack = useMemo(
+    () => getAllTrackPacks().find((p) => p.track.id === "ielts"),
+    [],
+  );
+  const listeningEx = ieltsPack?.exercises.find((e) => e.kind === "ielts-listening");
+  const readingEx = ieltsPack?.exercises.find((e) => e.kind === "ielts-reading");
+  const writingEx = ieltsPack?.exercises.find((e) => e.kind === "ielts-writing");
+
+  const [mockAnswers, setMockAnswers] = useState<Record<string, number>>({});
+  const [mockWriting, setMockWriting] = useState("");
+  const [mockSpeakingBand, setMockSpeakingBand] = useState<number>(6.0);
+  const [mockOutcome, setMockOutcome] = useState<MockTestOutcome | null>(null);
 
   const activePack = packs.find((p) => p.track.id === selectedTrackId) ?? packs[0];
   const test = activePack?.placementTest;
@@ -36,14 +53,216 @@ export function PlacementView({ locale, profile }: PlacementViewProps) {
     setResult(evaluation);
   };
 
+  const handleSubmitMock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const listSummary = gradePracticeMcqs(listeningEx?.questions ?? [], mockAnswers);
+    const readSummary = gradePracticeMcqs(readingEx?.questions ?? [], mockAnswers);
+    const outcome = evaluateFullIeltsMockTest({
+      listeningCorrect: listSummary.correctCount,
+      listeningTotal: listSummary.totalCount,
+      readingCorrect: readSummary.correctCount,
+      readingTotal: readSummary.totalCount,
+      writingText: mockWriting,
+      speakingBandSelfOrAi: mockSpeakingBand,
+    });
+    await saveMockTestOutcome(outcome.assessment, profile);
+    setMockOutcome(outcome);
+  };
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("title")}</h1>
-        <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">{t("subtitle")}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("title")}</h1>
+          <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">{t("subtitle")}</p>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-1">
+          <button
+            type="button"
+            data-testid="mode-placement-test"
+            onClick={() => setExamMode("placement")}
+            className={`min-h-[40px] cursor-pointer rounded-lg px-3.5 text-xs font-semibold ${
+              examMode === "placement"
+                ? "bg-[var(--color-primary)] text-[var(--color-on-primary)]"
+                : "text-[var(--color-muted-foreground)]"
+            }`}
+          >
+            {t("placementModeBtn")}
+          </button>
+          <button
+            type="button"
+            data-testid="mode-mock-exam"
+            onClick={() => setExamMode("mock")}
+            className={`min-h-[40px] cursor-pointer rounded-lg px-3.5 text-xs font-semibold ${
+              examMode === "mock"
+                ? "bg-[var(--color-track-ielts)] text-white"
+                : "text-[var(--color-muted-foreground)]"
+            }`}
+          >
+            {t("mockModeBtn")}
+          </button>
+        </div>
       </div>
 
-      {/* Track selector */}
+      {examMode === "mock" ? (
+        <div className="space-y-5" data-testid="mock-exam-view">
+          {mockOutcome ? (
+            <div
+              data-testid="mock-exam-result"
+              className="space-y-4 rounded-2xl border border-[var(--color-track-ielts)] bg-[var(--color-card)] p-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <Award className="h-6 w-6 text-[var(--color-track-ielts)]" aria-hidden="true" />
+                  <h2 className="text-xl font-bold">
+                    {t("mockOverallBand", { band: mockOutcome.overallBand.toFixed(1) })}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMockOutcome(null)}
+                  className="min-h-[40px] cursor-pointer rounded-lg border border-[var(--color-border)] px-3 text-xs font-semibold"
+                >
+                  {t("retake")}
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-xl border border-[var(--color-border)] p-3 text-center">
+                  <span className="block text-xs text-[var(--color-muted-foreground)]">Listening</span>
+                  <strong className="font-mono text-lg">{mockOutcome.listeningBand.toFixed(1)}</strong>
+                </div>
+                <div className="rounded-xl border border-[var(--color-border)] p-3 text-center">
+                  <span className="block text-xs text-[var(--color-muted-foreground)]">Reading</span>
+                  <strong className="font-mono text-lg">{mockOutcome.readingBand.toFixed(1)}</strong>
+                </div>
+                <div className="rounded-xl border border-[var(--color-border)] p-3 text-center">
+                  <span className="block text-xs text-[var(--color-muted-foreground)]">Writing</span>
+                  <strong className="font-mono text-lg">{mockOutcome.writingBand.toFixed(1)}</strong>
+                </div>
+                <div className="rounded-xl border border-[var(--color-border)] p-3 text-center">
+                  <span className="block text-xs text-[var(--color-muted-foreground)]">Speaking</span>
+                  <strong className="font-mono text-lg">{mockOutcome.speakingBand.toFixed(1)}</strong>
+                </div>
+              </div>
+              <p className="text-xs text-[var(--color-success)]">{t("mockSavedNotice")}</p>
+            </div>
+          ) : (
+            <form onSubmit={(e) => void handleSubmitMock(e)} className="space-y-5">
+              {listeningEx ? (
+                <section className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+                  <h2 className="text-base font-bold">1. Listening — {listeningEx.title[locale]}</h2>
+                  {(listeningEx.questions ?? []).map((q, idx) => (
+                    <div key={q.id} className="space-y-1.5">
+                      <p className="text-sm font-semibold">
+                        {idx + 1}. {q.prompt[locale]}
+                      </p>
+                      <div className="grid gap-1.5 sm:grid-cols-2">
+                        {q.options.map((opt, optIdx) => (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            data-testid={`mock-q-${q.id}-opt-${optIdx}`}
+                            onClick={() =>
+                              setMockAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
+                            }
+                            className={`min-h-[40px] cursor-pointer rounded-lg border px-3 text-left text-xs ${
+                              mockAnswers[q.id] === optIdx
+                                ? "border-[var(--color-track-ielts)] bg-[var(--color-track-ielts)]/10 font-semibold"
+                                : "border-[var(--color-border)]"
+                            }`}
+                          >
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </section>
+              ) : null}
+
+              {readingEx ? (
+                <section className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+                  <h2 className="text-base font-bold">2. Reading — {readingEx.title[locale]}</h2>
+                  {readingEx.passage ? (
+                    <p className="max-h-40 overflow-y-auto rounded-lg bg-[var(--color-background)] p-3 text-xs leading-relaxed">
+                      {readingEx.passage}
+                    </p>
+                  ) : null}
+                  {(readingEx.questions ?? []).map((q, idx) => (
+                    <div key={q.id} className="space-y-1.5">
+                      <p className="text-sm font-semibold">
+                        {idx + 1}. {q.prompt[locale]}
+                      </p>
+                      <div className="grid gap-1.5 sm:grid-cols-2">
+                        {q.options.map((opt, optIdx) => (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            data-testid={`mock-q-${q.id}-opt-${optIdx}`}
+                            onClick={() =>
+                              setMockAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
+                            }
+                            className={`min-h-[40px] cursor-pointer rounded-lg border px-3 text-left text-xs ${
+                              mockAnswers[q.id] === optIdx
+                                ? "border-[var(--color-track-ielts)] bg-[var(--color-track-ielts)]/10 font-semibold"
+                                : "border-[var(--color-border)]"
+                            }`}
+                          >
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </section>
+              ) : null}
+
+              <section className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+                <h2 className="text-base font-bold">
+                  3. Writing — {writingEx?.title[locale] ?? "Task 2"}
+                </h2>
+                <textarea
+                  rows={5}
+                  data-testid="mock-writing-input"
+                  value={mockWriting}
+                  onChange={(e) => setMockWriting(e.target.value)}
+                  placeholder={t("mockWritingPlaceholder")}
+                  className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-3 text-sm"
+                />
+              </section>
+
+              <section className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+                <h2 className="text-base font-bold">4. Speaking Self / AI Band</h2>
+                <label className="flex items-center gap-3 text-sm">
+                  <span>{t("mockSpeakingSelect")}</span>
+                  <select
+                    value={mockSpeakingBand}
+                    onChange={(e) => setMockSpeakingBand(Number(e.target.value))}
+                    className="min-h-[40px] rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 font-mono"
+                  >
+                    {[4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0].map((b) => (
+                      <option key={b} value={b}>
+                        {b.toFixed(1)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </section>
+
+              <button
+                type="submit"
+                data-testid="submit-mock-exam-btn"
+                className="min-h-[48px] cursor-pointer rounded-xl bg-[var(--color-track-ielts)] px-6 text-sm font-semibold text-white"
+              >
+                {t("submitMockExam")}
+              </button>
+            </form>
+          )}
+        </div>
+      ) : (
+        <>
+          {/* Track selector */}
       <div className="flex flex-wrap items-center gap-2">
         {packs.map((pack) => {
           const active = pack.track.id === activePack.track.id;
@@ -211,6 +430,8 @@ export function PlacementView({ locale, profile }: PlacementViewProps) {
             {t("submit")}
           </button>
         </form>
+      )}
+        </>
       )}
     </div>
   );

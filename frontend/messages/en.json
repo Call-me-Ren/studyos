@@ -109,7 +109,14 @@
     "resultTitle": "Estimated Level: {level} ({percent}%)",
     "appliedNotice": "Saved assessment and calibrated your roadmap!",
     "retake": "Retake test",
-    "explanation": "Explanation"
+    "explanation": "Explanation",
+    "placementModeBtn": "Diagnostic Placement",
+    "mockModeBtn": "Full IELTS Mock Exam",
+    "mockOverallBand": "Estimated IELTS Band {band}",
+    "mockSavedNotice": "Saved as official mock assessment and logged to Today!",
+    "mockWritingPlaceholder": "Write your IELTS essay response here (Task 1/2)...",
+    "mockSpeakingSelect": "Estimated or AI Speaking Band",
+    "submitMockExam": "Complete & Score Mock Exam"
   },
   "resources": {
     "title": "Curated Resource Library",
@@ -147,7 +154,16 @@
     "aiHint": "Your Gemini API key stays strictly in local IndexedDB on this device and is never synced or committed.",
     "geminiKeyLabel": "Gemini API Key",
     "geminiModelLabel": "Preferred Gemini Model",
-    "saveAi": "Save AI Settings"
+    "saveAi": "Save AI Settings",
+    "calendarSection": "Study Schedule, Calendar (.ics) & Notifications",
+    "calendarHint": "Export recurring daily focus blocks + weekly review to Google Calendar, Apple Calendar, or enable browser reminders.",
+    "dailyStartTime": "Daily focus start time",
+    "downloadIcs": "Download Calendar (.ics)",
+    "addToGcal": "Add to Google Calendar",
+    "enableNotifications": "Enable Browser Reminder",
+    "notifyEnabled": "Browser reminder permission granted!",
+    "notifyDenied": "Notifications blocked by browser settings.",
+    "notifyUnsupported": "This browser does not support Web Notifications."
   },
   "flashcards": {
     "title": "Flashcards (FSRS)",

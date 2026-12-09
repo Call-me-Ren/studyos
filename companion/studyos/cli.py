@@ -222,8 +222,12 @@ def weekly_report(
         Path,
         typer.Argument(help="Path to personal data/ directory."),
     ] = REPO_ROOT / "data",
+    json_summary: Annotated[
+        bool,
+        typer.Option("--json-summary", help="Print JSON summary to stdout for automations."),
+    ] = False,
 ) -> None:
-    """Summarize logged study minutes from data/logs/ into a weekly report."""
+    """Summarize logged study minutes, practice attempts, and assessments into a weekly report."""
     logs_dir = data_dir / "logs"
     if not logs_dir.exists():
         typer.echo(f"No logs directory found at {logs_dir}", err=True)
@@ -242,11 +246,35 @@ def weekly_report(
             total_minutes += s.durationMinutes
             by_track[s.trackId] = by_track.get(s.trackId, 0) + s.durationMinutes
 
+    practice_count = 0
+    practice_scores: list[float] = []
+    practice_dir = data_dir / "practice"
+    if practice_dir.exists():
+        for pf in sorted(practice_dir.rglob("*.json")):
+            sub = PracticeSubmission.model_validate(_load_json(pf))
+            if sub.deleted:
+                continue
+            practice_count += 1
+            if sub.scorePercent is not None:
+                practice_scores.append(sub.scorePercent)
+
+    latest_assessments: dict[str, str] = {}
+    assessments_dir = data_dir / "assessments"
+    if assessments_dir.exists():
+        for af in sorted(assessments_dir.rglob("*.json")):
+            ass = AssessmentResult.model_validate(_load_json(af))
+            if not ass.deleted:
+                latest_assessments[ass.trackId] = f"{ass.estimatedLevel} ({ass.kind})"
+
     now = datetime.now(UTC)
     iso_year, iso_week, _ = now.isocalendar()
     report_dir = data_dir / "reports" / "weekly"
     report_dir.mkdir(parents=True, exist_ok=True)
     report_path = report_dir / f"{iso_year}-W{iso_week:02d}.md"
+
+    avg_practice = (
+        round(sum(practice_scores) / len(practice_scores), 1) if practice_scores else None
+    )
 
     lines = [
         f"# StudyOS Weekly Report — {iso_year}-W{iso_week:02d}",
@@ -254,14 +282,37 @@ def weekly_report(
         f"- Generated: {now.isoformat()}",
         f"- Total sessions: {session_count}",
         f"- Total study time: {total_minutes} minutes ({total_minutes / 60:.1f} hours)",
+        f"- Practice submissions: {practice_count}"
+        + (f" (avg {avg_practice}%)" if avg_practice is not None else ""),
         "",
         "## Breakdown by track",
     ]
     for track_id, mins in sorted(by_track.items()):
         lines.append(f"- **{track_id}**: {mins} minutes ({mins / 60:.1f} hours)")
 
+    if latest_assessments:
+        lines.extend(["", "## Latest assessments"])
+        for track_id, summary in sorted(latest_assessments.items()):
+            lines.append(f"- **{track_id}**: {summary}")
+
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    typer.echo(f"Wrote weekly report to {report_path}")
+    if json_summary:
+        typer.echo(
+            json.dumps(
+                {
+                    "week": f"{iso_year}-W{iso_week:02d}",
+                    "reportPath": str(report_path),
+                    "totalSessions": session_count,
+                    "totalMinutes": total_minutes,
+                    "byTrack": by_track,
+                    "practiceCount": practice_count,
+                    "averagePracticePercent": avg_practice,
+                    "latestAssessments": latest_assessments,
+                }
+            )
+        )
+    else:
+        typer.echo(f"Wrote weekly report to {report_path}")
 
 
 def _strip_html(raw: str) -> str:

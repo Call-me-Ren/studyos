@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Download, RefreshCw, ShieldCheck, Sparkles, Upload } from "lucide-react";
+import { Bell, Calendar, Download, ExternalLink, RefreshCw, ShieldCheck, Sparkles, Upload } from "lucide-react";
 import { applyLocalSnapshot, exportLocalSnapshot, getSetting, setSetting } from "@/lib/db";
 import {
   DEFAULT_GEMINI_MODEL,
@@ -10,6 +10,12 @@ import {
   type GeminiModelId,
 } from "@/lib/geminiClient";
 import type { LocalSyncSnapshot } from "@/lib/githubSync";
+import {
+  buildGoogleCalendarLink,
+  buildStudyScheduleIcs,
+  requestStudyNotificationPermission,
+  triggerLocalStudyReminder,
+} from "@/lib/ics";
 import { buildZipBackupBlob, runCloudSync, saveProfileUpdate } from "@/lib/store";
 import type { Profile } from "@/types/generated";
 
@@ -38,17 +44,20 @@ export function SettingsView({ profile }: SettingsViewProps) {
   const [geminiKey, setGeminiKey] = useState("");
   const [geminiModel, setGeminiModel] = useState<GeminiModelId>(DEFAULT_GEMINI_MODEL);
   const [aiSaved, setAiSaved] = useState(false);
+  const [studyTime, setStudyTime] = useState("20:00");
+  const [notifyStatus, setNotifyStatus] = useState<string | null>(null);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadSyncConfig() {
-      const [o, r, b, tok, gKey, gModel] = await Promise.all([
+      const [o, r, b, tok, gKey, gModel, savedTime] = await Promise.all([
         getSetting("syncOwner"),
         getSetting("syncRepo"),
         getSetting("syncBranch"),
         getSetting("syncToken"),
         getSetting("geminiApiKey"),
         getSetting("geminiModel"),
+        getSetting("studyScheduleTime"),
       ]);
       if (o) setOwner(o);
       if (r) setRepo(r);
@@ -58,6 +67,7 @@ export function SettingsView({ profile }: SettingsViewProps) {
       if (gModel === LITE_GEMINI_MODEL || gModel === DEFAULT_GEMINI_MODEL) {
         setGeminiModel(gModel);
       }
+      if (savedTime) setStudyTime(savedTime);
     }
     void loadSyncConfig();
   }, []);
@@ -108,6 +118,41 @@ export function SettingsView({ profile }: SettingsViewProps) {
     ]);
     setAiSaved(true);
     window.setTimeout(() => setAiSaved(false), 2500);
+  };
+
+  const parsedScheduleParts = studyTime.split(":").map((v) => Number(v));
+  const scheduleCfg = {
+    title: "StudyOS Focus Block (IELTS & Python)",
+    description: `Daily ${dailyMinutes}-minute deliberate practice block in StudyOS.`,
+    startHour: Number.isFinite(parsedScheduleParts[0]) ? parsedScheduleParts[0] : 20,
+    startMinute: Number.isFinite(parsedScheduleParts[1]) ? parsedScheduleParts[1] : 0,
+    durationMinutes: dailyMinutes,
+    timezone: profile.timezone || "Asia/Ho_Chi_Minh",
+  };
+
+  const handleDownloadIcs = async () => {
+    await setSetting("studyScheduleTime", studyTime);
+    const ics = buildStudyScheduleIcs(scheduleCfg);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "studyos-schedule.ics";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleEnableNotifications = async () => {
+    await setSetting("studyScheduleTime", studyTime);
+    const perm = await requestStudyNotificationPermission();
+    if (perm === "granted") {
+      triggerLocalStudyReminder("StudyOS Reminder Active", `Scheduled daily at ${studyTime}.`);
+      setNotifyStatus(t("notifyEnabled"));
+    } else if (perm === "unsupported") {
+      setNotifyStatus(t("notifyUnsupported"));
+    } else {
+      setNotifyStatus(t("notifyDenied"));
+    }
   };
 
   const handleExportBackup = async () => {
@@ -376,6 +421,65 @@ export function SettingsView({ profile }: SettingsViewProps) {
             </span>
           ) : null}
         </div>
+      </section>
+
+      {/* Schedule, Calendar (.ics) & Notifications */}
+      <section className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 shadow-xs">
+        <div className="flex items-center gap-2">
+          <Calendar className="h-5 w-5 text-[var(--color-primary)]" aria-hidden="true" />
+          <h2 className="text-lg font-bold">{t("calendarSection")}</h2>
+        </div>
+        <p className="text-xs text-[var(--color-muted-foreground)]">{t("calendarHint")}</p>
+
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="block space-y-1 text-sm">
+            <span className="font-medium">{t("dailyStartTime")}</span>
+            <input
+              type="time"
+              data-testid="schedule-time-input"
+              value={studyTime}
+              onChange={(e) => setStudyTime(e.target.value)}
+              className="min-h-[44px] rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 font-mono text-sm"
+            />
+          </label>
+
+          <button
+            type="button"
+            data-testid="download-ics-btn"
+            onClick={() => void handleDownloadIcs()}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 text-sm font-medium hover:bg-[var(--color-muted)]"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>{t("downloadIcs")}</span>
+          </button>
+
+          <a
+            href={buildGoogleCalendarLink(scheduleCfg)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="gcal-link-btn"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 text-sm font-semibold text-[var(--color-on-primary)]"
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            <span>{t("addToGcal")}</span>
+          </a>
+
+          <button
+            type="button"
+            data-testid="notify-perm-btn"
+            onClick={() => void handleEnableNotifications()}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 text-sm font-medium hover:bg-[var(--color-muted)]"
+          >
+            <Bell className="h-4 w-4" aria-hidden="true" />
+            <span>{t("enableNotifications")}</span>
+          </button>
+        </div>
+
+        {notifyStatus ? (
+          <p data-testid="notify-status-msg" className="text-xs font-semibold text-[var(--color-primary)]">
+            {notifyStatus}
+          </p>
+        ) : null}
       </section>
 
       {/* JSON Backup */}

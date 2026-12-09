@@ -246,6 +246,23 @@ export async function savePlacementOutcome(
   await refreshUnlockedBadges(profile);
 }
 
+export async function saveMockTestOutcome(
+  assessment: AssessmentResult,
+  profile: Profile,
+): Promise<void> {
+  if (!db) return;
+  const path = `assessments/${assessment.trackId}/${assessment.takenAt.slice(0, 10)}-mock-${assessment.id}.json`;
+  await db.assessments.put({ path, data: assessment });
+  await logStudySession({
+    trackId: assessment.trackId,
+    skill: "mock-exam",
+    durationMinutes: 45,
+    mode: "practice",
+    notes: assessment.summary,
+    profile,
+  });
+}
+
 export async function runCloudSync(): Promise<SyncResult> {
   const [owner, repo, branch, token] = await Promise.all([
     getSetting("syncOwner"),

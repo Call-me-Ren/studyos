@@ -168,12 +168,18 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("ielts-save-writing-btn").click();
     await expect(page.getByTestId("practice-history")).toContainText("ielts-writing-task1-commute");
 
-    // 5. Placement Test
+    // 5. Placement Test + Full IELTS Mock Exam
     await openTab(page, isMobile, "placement");
     await page.getByTestId("question-ielts-q1-opt-2").click();
     await page.getByTestId("question-ielts-q2-opt-2").click();
     await page.getByTestId("placement-submit").click();
     await expect(page.getByTestId("placement-result")).toBeVisible();
+    await page.getByTestId("mode-mock-exam").click();
+    await page.getByTestId("mock-q-lq1-opt-0").click();
+    await page.getByTestId("mock-q-rq1-opt-1").click();
+    await page.getByTestId("mock-writing-input").fill("Sample IELTS essay paragraph for mock scoring.");
+    await page.getByTestId("submit-mock-exam-btn").click();
+    await expect(page.getByTestId("mock-exam-result")).toContainText("Band");
 
     // 6. Dashboard + VI/EN + Dark Mode
     await openTab(page, isMobile, "dashboard");
@@ -183,10 +189,15 @@ test.describe("StudyOS R2+R3 E2E", () => {
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).toHaveClass(/dark/);
 
-    // 7. Settings, Gemini Key & Mocked GitHub Sync
+    // 7. Settings, Gemini Key, Schedule (.ics/GCal) & Mocked GitHub Sync
     await openTab(page, isMobile, "settings");
     await page.getByTestId("gemini-key-input").fill("AIzaSyMockKeyForE2E");
     await page.getByTestId("save-gemini-btn").click();
+    await expect(page.getByTestId("gcal-link-btn")).toHaveAttribute(
+      "href",
+      /calendar\.google\.com\/calendar\/render/,
+    );
+    await expect(page.getByTestId("download-ics-btn")).toBeVisible();
     await page.getByTestId("sync-token-input").fill("github_pat_mock_12345");
     await page.getByTestId("sync-now-btn").click();
     await expect(page.getByTestId("sync-status-msg")).toContainText("Synced cleanly");

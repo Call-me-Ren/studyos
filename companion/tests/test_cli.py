@@ -70,3 +70,35 @@ def test_import_anki_apkg(tmp_path: Path) -> None:
     assert deck_json["deckId"] == "sample-anki"
     assert deck_json["cards"][0]["front"] == "mitigate"
     assert deck_json["cards"][0]["back"] == "make less severe"
+
+
+def test_weekly_report_summary(tmp_path: Path) -> None:
+    logs_dir = tmp_path / "logs" / "2026" / "12"
+    logs_dir.mkdir(parents=True)
+    (logs_dir / "2026-12-09.json").write_text(
+        json.dumps(
+            {
+                "schemaVersion": 1,
+                "date": "2026-12-09",
+                "sessions": [
+                    {
+                        "id": "01TEST",
+                        "createdAt": "2026-12-09T10:00:00Z",
+                        "updatedAt": "2026-12-09T10:30:00Z",
+                        "trackId": "python",
+                        "startedAt": "2026-12-09T10:00:00Z",
+                        "endedAt": "2026-12-09T10:30:00Z",
+                        "durationMinutes": 30,
+                        "mode": "pomodoro",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    res = runner.invoke(app, ["report", str(tmp_path), "--json-summary"])
+    assert res.exit_code == 0
+    payload = json.loads(res.stdout)
+    assert payload["totalMinutes"] == 30
+    assert payload["totalSessions"] == 1
+    assert Path(payload["reportPath"]).exists()
