@@ -18,6 +18,7 @@ from studyos.schemas import (
     DailyLog,
     Enrollment,
     FlashcardDeck,
+    PlacementTest,
     Profile,
     ResourceList,
     RoadmapData,
@@ -98,6 +99,10 @@ def validate_tracks(
         roadmap_file = pack / "roadmap.template.json"
         if roadmap_file.exists():
             errors.extend(_validate_model(roadmap_file, RoadmapTemplate))
+
+        placement_file = pack / "placement" / "test.json"
+        if placement_file.exists():
+            errors.extend(_validate_model(placement_file, PlacementTest))
 
     if errors:
         for err in errors:

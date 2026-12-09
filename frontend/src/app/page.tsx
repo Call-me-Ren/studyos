@@ -1,5 +1,5 @@
-import { HelloStudyOS } from "@/components/hello-studyos";
+import { StudyOSApp } from "@/components/studyos-app";
 
 export default function HomePage() {
-  return <HelloStudyOS />;
+  return <StudyOSApp />;
 }

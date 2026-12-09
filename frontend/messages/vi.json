@@ -1,40 +1,147 @@
 {
   "app": {
     "name": "StudyOS",
-    "tagline": "Hệ điều hành tự học cá nhân · Local-first & đồng hành cùng Anti",
-    "badge": "R0 · Bản dựng nền tảng",
-    "status": "Offline-ready PWA"
+    "tagline": "Hệ điều hành tự học cá nhân",
+    "offlineReady": "Sẵn sàng offline"
+  },
+  "nav": {
+    "today": "Hôm nay",
+    "dashboard": "Tiến độ",
+    "roadmap": "Roadmap",
+    "placement": "Test đầu vào",
+    "resources": "Tài nguyên",
+    "settings": "Cài đặt",
+    "more": "Thêm",
+    "searchPlaceholder": "Tìm nhanh (Ctrl+K)..."
   },
   "controls": {
-    "languageLabel": "Ngôn ngữ",
-    "switchToEn": "EN",
-    "switchToVi": "VI",
-    "themeLabel": "Giao diện",
-    "light": "Sáng",
-    "dark": "Tối"
+    "languageLabel": "Chuyển ngôn ngữ",
+    "themeLabel": "Đổi giao diện sáng/tối",
+    "syncNow": "Đồng bộ ngay",
+    "syncing": "Đang đồng bộ...",
+    "localOnly": "Chỉ lưu máy",
+    "syncedAt": "Đã đồng bộ",
+    "syncError": "Lỗi đồng bộ"
   },
-  "hero": {
-    "title": "Học có lộ trình, đo lường từng ngày",
-    "subtitle": "Chào mừng đến với StudyOS — không gian tập trung cho IELTS Academic, Lập trình Python và mọi kỹ năng mới bạn muốn chinh phục."
+  "onboarding": {
+    "title": "Chào mừng đến với StudyOS",
+    "subtitle": "Thiết lập nhanh trong 30 giây — dữ liệu lưu trên máy của bạn và có thể đồng bộ GitHub sau.",
+    "nameLabel": "Tên hiển thị",
+    "dailyBudgetLabel": "Thời gian học mỗi ngày (phút)",
+    "adaptiveLabel": "Chế độ thích ứng (tự cân đối theo lịch sử học)",
+    "tracksLabel": "Chọn lộ trình muốn học",
+    "startButton": "Bắt đầu học ngay",
+    "skipButton": "Dùng cấu hình mặc định"
   },
-  "tracks": {
-    "heading": "Lộ trình đang kích hoạt",
-    "ielts": {
-      "name": "IELTS Academic",
-      "goal": "Mục tiêu Band 6.5 – 7.0",
-      "summary": "4 kỹ năng, từ vựng AWL theo FSRS, chấm bài cùng Anti & Gemini."
+  "today": {
+    "title": "Hôm nay",
+    "budget": "Ngân sách: {logged} / {budget} phút",
+    "tasksHeading": "Nhiệm vụ hôm nay",
+    "emptyTasks": "Bạn đã hoàn thành toàn bộ nhiệm vụ hiện có hoặc chưa chọn lộ trình!",
+    "startFocus": "Bắt đầu Pomodoro",
+    "markDone": "Hoàn thành",
+    "weekLabel": "Tuần {week}",
+    "minutesUnit": "{mins} phút",
+    "pomodoroTitle": "Pomodoro Tập Trung",
+    "focusMode": "Tập trung",
+    "breakMode": "Nghỉ ngơi",
+    "wakeLock": "Giữ màn hình sáng",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "reset": "Đặt lại",
+    "completeAndLog": "Lưu phiên này",
+    "manualLogTitle": "Ghi nhanh phiên học ngoài app",
+    "trackLabel": "Môn học",
+    "minutesLabel": "Số phút",
+    "notesLabel": "Ghi chú ngắn",
+    "notesPlaceholder": "Hôm nay bạn đã học hoặc luyện tập gì?",
+    "addLog": "Ghi nhật ký",
+    "recentSessions": "Phiên học hôm nay",
+    "noSessions": "Chưa có phiên học nào hôm nay. Bắt đầu một Pomodoro 25 phút nhé!"
+  },
+  "dashboard": {
+    "title": "Dashboard tiến độ",
+    "subtitle": "Theo dõi chuỗi ngày học, biểu đồ chuyên cần, XP và dự báo hoàn thành trung thực",
+    "streakTitle": "Chuỗi ngày học",
+    "streakDays": "{count} ngày",
+    "streakLongest": "Kỷ lục: {count} ngày",
+    "freezeReady": "Đóng băng tuần: Còn 1/1",
+    "freezeUsed": "Đóng băng tuần: Đã dùng (0/1)",
+    "hoursTitle": "Tổng giờ đã học",
+    "hoursValue": "{hours} giờ",
+    "recent7d": "7 ngày qua: {hours} giờ",
+    "levelTitle": "Cấp độ & XP",
+    "levelValue": "Lv. {level} · {xp} XP",
+    "nextLevel": "Còn {remaining} XP lên Lv. {next}",
+    "paceTitle": "Nhịp độ lộ trình",
+    "heatmapTitle": "Biểu đồ chuyên cần 16 tuần",
+    "less": "Ít",
+    "more": "Nhiều",
+    "tracksHeading": "Tiến độ từng lộ trình",
+    "projectedFinish": "Dự kiến xong: {date} (~{days} ngày)",
+    "paceAhead": "Vượt nhịp",
+    "paceOnTrack": "Đúng tiến độ",
+    "paceBehind": "Chậm nhịp",
+    "badgesTitle": "Huy hiệu ({unlocked}/{total})"
+  },
+  "roadmap": {
+    "title": "Lộ trình học tập",
+    "subtitle": "Tự động bỏ qua phần đã biết sau Placement Test và cập nhật tiến độ thực tế",
+    "doneCount": "Đã xong {done}/{total} nhiệm vụ",
+    "status": {
+      "pending": "Chờ học",
+      "in_progress": "Đang học",
+      "done": "Hoàn thành",
+      "skipped": "Đã vượt qua"
     },
-    "python": {
-      "name": "Lập trình Python",
-      "goal": "Từ nền tảng đến dự án thực tế",
-      "summary": "Chạy code trực tiếp trong trình duyệt (Pyodide), OOP, FastAPI và tự nâng cấp StudyOS."
-    }
+    "resources": "Tài nguyên"
   },
-  "architecture": {
-    "heading": "Sẵn sàng cho cả PC & Điện thoại",
-    "localFirst": "Dữ liệu lưu cục bộ trên trình duyệt (IndexedDB), học không cần mạng.",
-    "githubSync": "Đồng bộ file Markdown/JSON về repo riêng tư trên GitHub.",
-    "coach": "Antigravity đọc trực tiếp dữ liệu để chấm bài, kiểm tra và báo cáo tuần."
+  "placement": {
+    "title": "Kiểm tra đầu vào (Placement Test)",
+    "subtitle": "Chẩn đoán trình độ thực tế để xếp đúng điểm xuất phát cho lộ trình",
+    "selectTrack": "Chọn môn kiểm tra",
+    "estimated": "Thời gian dự kiến: ~{mins} phút",
+    "submit": "Chấm điểm & Cập nhật lộ trình",
+    "resultTitle": "Kết quả đánh giá: {level} ({percent}%)",
+    "appliedNotice": "Đã lưu kết quả và hiệu chỉnh Roadmap của bạn!",
+    "retake": "Làm lại bài test",
+    "explanation": "Giải thích"
   },
-  "diacriticsCheck": "Kiểm tra tiếng Việt có dấu: Ă ă Â â Đ đ Ê ê Ô ô Ơ ơ Ư ư — Tiếng Việt rõ nét."
+  "resources": {
+    "title": "Thư viện tài nguyên uy tín",
+    "subtitle": "Các trang web, sách, khóa học và kênh luyện thi chọn lọc",
+    "allTracks": "Tất cả môn",
+    "freeBadge": "Miễn phí",
+    "paidBadge": "Trả phí",
+    "openLink": "Mở nguồn"
+  },
+  "settings": {
+    "title": "Cài đặt & Đồng bộ GitHub",
+    "profileSection": "Hồ sơ & Ngân sách học",
+    "displayName": "Tên hiển thị",
+    "dailyMinutes": "Mục tiêu phút/ngày",
+    "pomodoroMinutes": "Thời lượng Pomodoro (phút)",
+    "breakMinutes": "Thời lượng nghỉ (phút)",
+    "cutoffHour": "Giờ chốt ngày học mới (0–6h sáng)",
+    "saveProfile": "Lưu cài đặt",
+    "saved": "Đã lưu!",
+    "syncSection": "Đồng bộ GitHub (studyos-data)",
+    "syncHint": "Token chỉ lưu cục bộ trong IndexedDB trên thiết bị này, không bao giờ đồng bộ hay đẩy lên repo.",
+    "owner": "GitHub Username / Owner",
+    "repo": "Tên Repo dữ liệu (Private)",
+    "branch": "Nhánh (Branch)",
+    "token": "Fine-grained Personal Access Token",
+    "saveToken": "Lưu cấu hình Sync",
+    "syncSuccess": "Đồng bộ thành công: nhận {pulled} file, đẩy {pushed} file.",
+    "backupSection": "Sao lưu & Khôi phục JSON",
+    "exportBackup": "Tải file Backup (.json)",
+    "importBackup": "Nhập từ Backup (.json)",
+    "importSuccess": "Đã khôi phục dữ liệu từ backup!",
+    "importError": "File backup không hợp lệ."
+  },
+  "command": {
+    "title": "Điều hướng nhanh",
+    "placeholder": "Gõ tên màn hình hoặc hành động...",
+    "empty": "Không tìm thấy lệnh phù hợp."
+  }
 }

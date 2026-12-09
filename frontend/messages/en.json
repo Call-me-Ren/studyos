@@ -1,40 +1,147 @@
 {
   "app": {
     "name": "StudyOS",
-    "tagline": "Personal Learning OS · Local-first & coached by Anti",
-    "badge": "R0 · Foundation Build",
-    "status": "Offline-ready PWA"
+    "tagline": "Personal Learning OS",
+    "offlineReady": "Offline-ready"
+  },
+  "nav": {
+    "today": "Today",
+    "dashboard": "Dashboard",
+    "roadmap": "Roadmap",
+    "placement": "Placement",
+    "resources": "Resources",
+    "settings": "Settings",
+    "more": "More",
+    "searchPlaceholder": "Quick jump (Ctrl+K)..."
   },
   "controls": {
-    "languageLabel": "Language",
-    "switchToEn": "EN",
-    "switchToVi": "VI",
-    "themeLabel": "Theme",
-    "light": "Light",
-    "dark": "Dark"
+    "languageLabel": "Switch language",
+    "themeLabel": "Toggle light/dark theme",
+    "syncNow": "Sync Now",
+    "syncing": "Syncing...",
+    "localOnly": "Local only",
+    "syncedAt": "Synced",
+    "syncError": "Sync error"
   },
-  "hero": {
-    "title": "Structured learning, measured every day",
-    "subtitle": "Welcome to StudyOS — a focused workspace for IELTS Academic, Python Programming, and every new skill you choose to master."
+  "onboarding": {
+    "title": "Welcome to StudyOS",
+    "subtitle": "30-second setup — data stays on your device and can sync with your private GitHub repo anytime.",
+    "nameLabel": "Display name",
+    "dailyBudgetLabel": "Daily study budget (minutes)",
+    "adaptiveLabel": "Adaptive mode (adjusts smoothly to your actual study logs)",
+    "tracksLabel": "Choose learning tracks",
+    "startButton": "Start Learning",
+    "skipButton": "Use defaults"
   },
-  "tracks": {
-    "heading": "Active Learning Tracks",
-    "ielts": {
-      "name": "IELTS Academic",
-      "goal": "Target Band 6.5 – 7.0",
-      "summary": "All four skills, FSRS Academic Word List, and guided review with Anti & Gemini."
+  "today": {
+    "title": "Today",
+    "budget": "Budget: {logged} / {budget} min",
+    "tasksHeading": "Today's Tasks",
+    "emptyTasks": "All scheduled tasks are complete or no track is active yet!",
+    "startFocus": "Start Pomodoro",
+    "markDone": "Mark done",
+    "weekLabel": "Week {week}",
+    "minutesUnit": "{mins} min",
+    "pomodoroTitle": "Pomodoro Focus",
+    "focusMode": "Focus",
+    "breakMode": "Break",
+    "wakeLock": "Keep screen awake",
+    "start": "Start",
+    "pause": "Pause",
+    "reset": "Reset",
+    "completeAndLog": "Save Session",
+    "manualLogTitle": "Quick Log External Session",
+    "trackLabel": "Track",
+    "minutesLabel": "Minutes",
+    "notesLabel": "Short note",
+    "notesPlaceholder": "What did you study or practice?",
+    "addLog": "Save Log",
+    "recentSessions": "Today's Sessions",
+    "noSessions": "No sessions logged yet today. Kick off a 25-minute Pomodoro!"
+  },
+  "dashboard": {
+    "title": "Progress Dashboard",
+    "subtitle": "Track your streak, 16-week activity heatmap, XP, and honest completion forecasts",
+    "streakTitle": "Study Streak",
+    "streakDays": "{count} days",
+    "streakLongest": "Best: {count} days",
+    "freezeReady": "Weekly freeze: 1/1 ready",
+    "freezeUsed": "Weekly freeze: Used (0/1)",
+    "hoursTitle": "Total Study Time",
+    "hoursValue": "{hours} hrs",
+    "recent7d": "Last 7d: {hours} hrs",
+    "levelTitle": "Level & XP",
+    "levelValue": "Lv. {level} · {xp} XP",
+    "nextLevel": "{remaining} XP to Lv. {next}",
+    "paceTitle": "Track Pace",
+    "heatmapTitle": "16-Week Activity Heatmap",
+    "less": "Less",
+    "more": "More",
+    "tracksHeading": "Track Progress",
+    "projectedFinish": "Est. finish: {date} (~{days}d)",
+    "paceAhead": "Ahead",
+    "paceOnTrack": "On track",
+    "paceBehind": "Behind",
+    "badgesTitle": "Badges ({unlocked}/{total})"
+  },
+  "roadmap": {
+    "title": "Learning Roadmap",
+    "subtitle": "Automatically skips basics verified by Placement Test and adapts as you log work",
+    "doneCount": "{done}/{total} tasks completed",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "done": "Done",
+      "skipped": "Skipped"
     },
-    "python": {
-      "name": "Python Programming",
-      "goal": "From basics to real projects",
-      "summary": "In-browser Python runner (Pyodide), OOP, FastAPI, and contributing directly to StudyOS."
-    }
+    "resources": "Resources"
   },
-  "architecture": {
-    "heading": "Built for Desktop & Mobile",
-    "localFirst": "Stored offline in IndexedDB so you can study anywhere without internet.",
-    "githubSync": "Synced as clean Markdown & JSON files to your private GitHub repository.",
-    "coach": "Antigravity reads your workspace directly to review, grade, and coach."
+  "placement": {
+    "title": "Placement Test",
+    "subtitle": "Diagnose your current level to calibrate each track roadmap accurately",
+    "selectTrack": "Select track",
+    "estimated": "Estimated time: ~{mins} min",
+    "submit": "Grade & Calibrate Roadmap",
+    "resultTitle": "Estimated Level: {level} ({percent}%)",
+    "appliedNotice": "Saved assessment and calibrated your roadmap!",
+    "retake": "Retake test",
+    "explanation": "Explanation"
   },
-  "diacriticsCheck": "Vietnamese diacritics check: Ă ă Â â Đ đ Ê ê Ô ô Ơ ơ Ư ư — crisp rendering."
+  "resources": {
+    "title": "Curated Resource Library",
+    "subtitle": "Vetted websites, books, courses, and documentation for each track",
+    "allTracks": "All tracks",
+    "freeBadge": "Free",
+    "paidBadge": "Paid",
+    "openLink": "Open"
+  },
+  "settings": {
+    "title": "Settings & GitHub Sync",
+    "profileSection": "Profile & Daily Budget",
+    "displayName": "Display name",
+    "dailyMinutes": "Daily goal (minutes)",
+    "pomodoroMinutes": "Pomodoro duration (min)",
+    "breakMinutes": "Break duration (min)",
+    "cutoffHour": "Study day cutoff hour (0–6 AM)",
+    "saveProfile": "Save Settings",
+    "saved": "Saved!",
+    "syncSection": "GitHub Sync (studyos-data)",
+    "syncHint": "Your token stays only in local IndexedDB on this device and is never synced or committed.",
+    "owner": "GitHub Username / Owner",
+    "repo": "Private Data Repo Name",
+    "branch": "Branch",
+    "token": "Fine-grained Personal Access Token",
+    "saveToken": "Save Sync Config",
+    "syncSuccess": "Synced cleanly: pulled {pulled} file(s), pushed {pushed} file(s).",
+    "backupSection": "JSON Backup & Restore",
+    "exportBackup": "Download Backup (.json)",
+    "importBackup": "Restore Backup (.json)",
+    "importSuccess": "Backup restored successfully!",
+    "importError": "Invalid backup JSON file."
+  },
+  "command": {
+    "title": "Quick Jump",
+    "placeholder": "Type a screen or action...",
+    "empty": "No matching commands."
+  }
 }

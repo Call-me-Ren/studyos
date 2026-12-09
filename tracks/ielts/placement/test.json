@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "trackId": "ielts",
+  "title": {
+    "vi": "Kiểm tra đầu vào IELTS Academic",
+    "en": "IELTS Academic Placement Test"
+  },
+  "description": {
+    "vi": "Đánh giá nhanh ngữ pháp, từ vựng học thuật và đọc hiểu (CEFR A2–C1) để xếp điểm xuất phát phù hợp.",
+    "en": "Quick diagnostic across grammar, academic vocabulary, and reading comprehension (CEFR A2–C1)."
+  },
+  "estimatedMinutes": 15,
+  "sections": [
+    {
+      "id": "grammar-core",
+      "title": {
+        "vi": "Phần 1: Ngữ pháp & Cấu trúc câu",
+        "en": "Section 1: Grammar & Sentence Structure"
+      },
+      "instructions": {
+        "vi": "Chọn đáp án chính xác nhất cho mỗi câu.",
+        "en": "Choose the most accurate option for each sentence."
+      },
+      "questions": [
+        {
+          "id": "ielts-q1",
+          "type": "mcq",
+          "skill": "grammar",
+          "level": "A2",
+          "prompt": {
+            "vi": "Chọn dạng động từ đúng: 'She ____ in Hanoi for five years before moving to Da Nang.'",
+            "en": "Choose the correct verb form: 'She ____ in Hanoi for five years before moving to Da Nang.'"
+          },
+          "options": ["lives", "has lived", "had lived", "was live"],
+          "correctIndex": 2,
+          "explanation": {
+            "vi": "Hành động xảy ra và kéo dài trước một mốc quá khứ ('before moving') dùng Past Perfect ('had lived').",
+            "en": "Use Past Perfect ('had lived') for an action occurring before another past action."
+          },
+          "points": 1
+        },
+        {
+          "id": "ielts-q2",
+          "type": "mcq",
+          "skill": "grammar",
+          "level": "B1",
+          "prompt": {
+            "vi": "'Neither the teacher nor the students ____ aware of the schedule change until this morning.'",
+            "en": "'Neither the teacher nor the students ____ aware of the schedule change until this morning.'"
+          },
+          "options": ["is", "was", "were", "has been"],
+          "correctIndex": 2,
+          "explanation": {
+            "vi": "Với 'Neither A nor B', động từ chia theo chủ ngữ gần nhất ('the students' -> số nhiều, quá khứ -> 'were').",
+            "en": "With 'neither...nor', the verb agrees with the closer subject ('the students' -> plural 'were')."
+          },
+          "points": 1
+        },
+        {
+          "id": "ielts-q3",
+          "type": "mcq",
+          "skill": "grammar",
+          "level": "B2",
+          "prompt": {
+            "vi": "'The report, ____ findings sparked intense debate, will be revised next month.'",
+            "en": "'The report, ____ findings sparked intense debate, will be revised next month.'"
+          },
+          "options": ["which", "whose", "what", "that"],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "'whose findings' = the findings of the report (sở hữu cách trong mệnh đề quan hệ không xác định).",
+            "en": "'whose' indicates possession ('the report's findings') in a non-defining relative clause."
+          },
+          "points": 2
+        },
+        {
+          "id": "ielts-q4",
+          "type": "mcq",
+          "skill": "grammar",
+          "level": "C1",
+          "prompt": {
+            "vi": "'Had the government invested earlier in renewable grids, the energy crisis ____.'",
+            "en": "'Had the government invested earlier in renewable grids, the energy crisis ____.'"
+          },
+          "options": ["would have been mitigated", "will be mitigated", "would mitigate", "has mitigated"],
+          "correctIndex": 0,
+          "explanation": {
+            "vi": "Đảo ngữ câu điều kiện loại 3 kết hợp bị động: 'would have been + V3'.",
+            "en": "Inverted 3rd conditional with passive voice: 'would have been mitigated'."
+          },
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "academic-vocab",
+      "title": {
+        "vi": "Phần 2: Từ vựng học thuật (AWL)",
+        "en": "Section 2: Academic Vocabulary"
+      },
+      "instructions": {
+        "vi": "Chọn từ phù hợp nhất với ngữ cảnh học thuật.",
+        "en": "Select the word that best fits the academic context."
+      },
+      "questions": [
+        {
+          "id": "ielts-q5",
+          "type": "mcq",
+          "skill": "vocabulary",
+          "level": "B1",
+          "prompt": {
+            "vi": "'Public transport subsidies can ____ commuters to leave private cars at home.'",
+            "en": "'Public transport subsidies can ____ commuters to leave private cars at home.'"
+          },
+          "options": ["encourage", "insist", "prevent", "complain"],
+          "correctIndex": 0,
+          "explanation": {
+            "vi": "'encourage someone to do something' phù hợp cả nghĩa lẫn cấu trúc.",
+            "en": "'encourage' matches both meaning and the 'encourage + object + to-infinitive' pattern."
+          },
+          "points": 1
+        },
+        {
+          "id": "ielts-q6",
+          "type": "mcq",
+          "skill": "vocabulary",
+          "level": "B2",
+          "prompt": {
+            "vi": "'While urban density brings economic efficiency, it can also ____ housing affordability pressures.'",
+            "en": "'While urban density brings economic efficiency, it can also ____ housing affordability pressures.'"
+          },
+          "options": ["exacerbate", "alleviate", "compensate", "neglect"],
+          "correctIndex": 0,
+          "explanation": {
+            "vi": "'exacerbate' nghĩa là làm trầm trọng thêm vấn đề, đối lập với 'efficiency' qua liên từ 'While'.",
+            "en": "'exacerbate' means to make a problem worse, contrasting with 'economic efficiency'."
+          },
+          "points": 2
+        },
+        {
+          "id": "ielts-q7",
+          "type": "mcq",
+          "skill": "vocabulary",
+          "level": "C1",
+          "prompt": {
+            "vi": "'The correlation between screen time and sleep quality appears ____ rather than purely coincidental.'",
+            "en": "'The correlation between screen time and sleep quality appears ____ rather than purely coincidental.'"
+          },
+          "options": ["causal", "trivial", "ambiguous", "arbitrary"],
+          "correctIndex": 0,
+          "explanation": {
+            "vi": "'causal' (quan hệ nhân-quả) tương phản trực tiếp với 'coincidental' (ngẫu nhiên).",
+            "en": "'causal' contrasts directly with 'coincidental'."
+          },
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "reading-mini",
+      "title": {
+        "vi": "Phần 3: Đọc hiểu ngắn (Academic Reading)",
+        "en": "Section 3: Short Academic Reading"
+      },
+      "instructions": {
+        "vi": "Đọc đoạn văn ngắn sau và trả lời câu hỏi theo chuẩn True / False / Not Given & Ý chính.",
+        "en": "Read the short passage and answer the comprehension questions."
+      },
+      "questions": [
+        {
+          "id": "ielts-q8",
+          "type": "mcq",
+          "skill": "reading",
+          "level": "B2",
+          "passage": "Urban micro-forests—dense plots of native trees planted in small city spaces—have gained attention as a low-cost tool for cooling neighborhoods. Field measurements in several European cities indicate that mature micro-forests can lower local air temperatures by up to 2 degrees Celsius during heatwaves. However, ecologists caution that these plots cannot replace large connected parks when it comes to sustaining wide-ranging bird and mammal populations.",
+          "prompt": {
+            "vi": "Nhận định: 'Các khu rừng siêu nhỏ (micro-forests) có thể thay thế hoàn toàn công viên lớn trong việc bảo tồn mọi loài chim và thú.'",
+            "en": "Statement: 'Urban micro-forests can fully replace large parks for supporting wide-ranging wildlife.'"
+          },
+          "options": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 1,
+          "explanation": {
+            "vi": "Đoạn văn nói rõ 'cannot replace large connected parks' → mâu thuẫn trực tiếp → FALSE.",
+            "en": "The passage explicitly states they 'cannot replace large connected parks', making the statement FALSE."
+          },
+          "points": 2
+        },
+        {
+          "id": "ielts-q9",
+          "type": "mcq",
+          "skill": "reading",
+          "level": "B2",
+          "passage": "Urban micro-forests—dense plots of native trees planted in small city spaces—have gained attention as a low-cost tool for cooling neighborhoods. Field measurements in several European cities indicate that mature micro-forests can lower local air temperatures by up to 2 degrees Celsius during heatwaves. However, ecologists caution that these plots cannot replace large connected parks when it comes to sustaining wide-ranging bird and mammal populations.",
+          "prompt": {
+            "vi": "Nhận định: 'Việc trồng micro-forests ở châu Âu tốn ít chi phí bảo trì hơn so với các tuyến tàu điện ngầm.'",
+            "en": "Statement: 'Maintaining micro-forests in Europe costs less than operating subway networks.'"
+          },
+          "options": ["TRUE", "FALSE", "NOT GIVEN"],
+          "correctIndex": 2,
+          "explanation": {
+            "vi": "Đoạn văn chỉ nhắc 'low-cost tool', hoàn toàn không so sánh với tàu điện ngầm → NOT GIVEN.",
+            "en": "Subway networks are never mentioned in the passage → NOT GIVEN."
+          },
+          "points": 2
+        }
+      ]
+    }
+  ],
+  "scoringRules": [
+    {
+      "minPercent": 0,
+      "level": "A2",
+      "skipMaxLevel": null,
+      "recommendation": {
+        "vi": "Xuất phát từ Giai đoạn 1 (Tuần 1): củng cố IPA, các thì cơ bản và từ vựng cốt lõi.",
+        "en": "Start at Phase 1 (Week 1): reinforce pronunciation, core tenses, and foundational vocabulary."
+      }
+    },
+    {
+      "minPercent": 45,
+      "level": "B1",
+      "skipMaxLevel": "A2",
+      "recommendation": {
+        "vi": "Trình độ ~4.5–5.0 (B1): bỏ qua phần nhập môn A2, bắt đầu từ Tuần 2 (câu phức, AWL, nghe chép chính tả).",
+        "en": "Estimated Band ~4.5–5.0 (B1): skip A2 basics and begin at Week 2 (complex sentences, AWL, dictation)."
+      }
+    },
+    {
+      "minPercent": 70,
+      "level": "B2",
+      "skipMaxLevel": "A2",
+      "recommendation": {
+        "vi": "Trình độ ~5.5 (B1–B2): nền tảng ngữ pháp tốt, tập trung tăng phản xạ, AWL, và luyện 4 kỹ năng đề thi.",
+        "en": "Estimated Band ~5.5 (B1–B2): solid grammar base; focus on recall fluency, AWL, and IELTS exam techniques."
+      }
+    },
+    {
+      "minPercent": 90,
+      "level": "C1",
+      "skipMaxLevel": "B1",
+      "recommendation": {
+        "vi": "Trình độ ~6.0–6.5 (B2–C1): bỏ qua nền tảng B1, đi thẳng vào Writing/Speaking chuyên sâu và Mock Test.",
+        "en": "Estimated Band ~6.0–6.5 (B2–C1): skip B1 foundations and focus directly on Writing/Speaking mastery and mock exams."
+      }
+    }
+  ]
+}

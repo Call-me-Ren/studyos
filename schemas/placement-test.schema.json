@@ -1,0 +1,252 @@
+{
+  "$defs": {
+    "Localized": {
+      "description": "Bilingual text pair in Vietnamese and English.",
+      "properties": {
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vi",
+        "en"
+      ],
+      "title": "Localized",
+      "type": "object"
+    },
+    "PlacementBandRule": {
+      "description": "Maps a percentage score threshold (0-100) to an estimated level and weeks to skip.",
+      "properties": {
+        "minPercent": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Minpercent",
+          "type": "number"
+        },
+        "level": {
+          "minLength": 1,
+          "title": "Level",
+          "type": "string"
+        },
+        "skipMaxLevel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skipmaxlevel"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/Localized"
+        }
+      },
+      "required": [
+        "minPercent",
+        "level",
+        "recommendation"
+      ],
+      "title": "PlacementBandRule",
+      "type": "object"
+    },
+    "PlacementQuestion": {
+      "description": "Single diagnostic item inside a placement test.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "default": "mcq",
+          "enum": [
+            "mcq",
+            "predict-output",
+            "short-answer",
+            "self-rating"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "skill": {
+          "minLength": 1,
+          "title": "Skill",
+          "type": "string"
+        },
+        "level": {
+          "minLength": 1,
+          "title": "Level",
+          "type": "string"
+        },
+        "prompt": {
+          "$ref": "#/$defs/Localized"
+        },
+        "codeSnippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Codesnippet"
+        },
+        "passage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passage"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "correctIndex": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correctindex"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Localized"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "points": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Points",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "skill",
+        "level",
+        "prompt"
+      ],
+      "title": "PlacementQuestion",
+      "type": "object"
+    },
+    "PlacementSection": {
+      "description": "Section grouping diagnostic questions by skill or stage.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/Localized"
+        },
+        "instructions": {
+          "$ref": "#/$defs/Localized"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/PlacementQuestion"
+          },
+          "minItems": 1,
+          "title": "Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "instructions",
+        "questions"
+      ],
+      "title": "PlacementSection",
+      "type": "object"
+    }
+  },
+  "description": "Placement test definition (tracks/<slug>/placement/test.json).",
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "trackId": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Trackid",
+      "type": "string"
+    },
+    "title": {
+      "$ref": "#/$defs/Localized"
+    },
+    "description": {
+      "$ref": "#/$defs/Localized"
+    },
+    "estimatedMinutes": {
+      "maximum": 90,
+      "minimum": 5,
+      "title": "Estimatedminutes",
+      "type": "integer"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/PlacementSection"
+      },
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "scoringRules": {
+      "items": {
+        "$ref": "#/$defs/PlacementBandRule"
+      },
+      "minItems": 1,
+      "title": "Scoringrules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trackId",
+    "title",
+    "description",
+    "estimatedMinutes",
+    "sections",
+    "scoringRules"
+  ],
+  "title": "PlacementTest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -60,11 +60,12 @@ jobs:
       - name: Install dependencies
         working-directory: frontend
         run: npm ci
-      - name: Check generated TS types drift
+      - name: Check generated TS types and track bundle drift
         working-directory: frontend
         run: |
           npm run gen:types
-          git diff --exit-code src/types/generated
+          npm run sync:tracks
+          git diff --exit-code src/types/generated src/data/tracks.generated.json
       - name: ESLint
         working-directory: frontend
         run: npm run lint

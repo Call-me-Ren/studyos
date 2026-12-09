@@ -14,6 +14,7 @@
   --color-on-secondary: #312e81;
   --color-accent: #ea580c;
   --color-success: #16a34a;
+  --color-destructive: #dc2626;
   --color-ring: #4f46e5;
   --track-ielts: #0f766e;
   --track-python: #2563eb;
@@ -33,6 +34,7 @@ html.dark {
   --color-on-secondary: #e0e7ff;
   --color-accent: #f97316;
   --color-success: #22c55e;
+  --color-destructive: #ef4444;
   --color-ring: #818cf8;
   --track-ielts: #14b8a6;
   --track-python: #3b82f6;

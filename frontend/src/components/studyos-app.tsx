@@ -1,0 +1,382 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { NextIntlClientProvider, useTranslations } from "next-intl";
+import {
+  BarChart3,
+  BookMarked,
+  CalendarCheck,
+  ClipboardCheck,
+  Compass,
+  Languages,
+  Moon,
+  Search,
+  Settings,
+  Sparkles,
+  Sun,
+} from "lucide-react";
+import enMessages from "../../messages/en.json";
+import viMessages from "../../messages/vi.json";
+import { getStudyDate } from "@/lib/dates";
+import { db, loadPreference, savePreference } from "@/lib/db";
+import {
+  DEFAULT_PREFERENCES,
+  normalizeLocale,
+  normalizeTheme,
+  toggleLocale,
+  toggleTheme,
+  type Locale,
+  type ThemeMode,
+} from "@/lib/preferences";
+import { DEFAULT_PROFILE } from "@/lib/store";
+import type { Profile, RoadmapData } from "@/types/generated";
+import { CommandPalette, type CommandItem } from "./views/command-palette";
+import { DashboardView } from "./views/dashboard-view";
+import { OnboardingModal } from "./views/onboarding-modal";
+import { PlacementView } from "./views/placement-view";
+import { ResourcesView } from "./views/resources-view";
+import { RoadmapView } from "./views/roadmap-view";
+import { SettingsView } from "./views/settings-view";
+import { TodayView } from "./views/today-view";
+
+type TabId = "today" | "dashboard" | "roadmap" | "placement" | "resources" | "settings";
+
+const MESSAGES = {
+  vi: viMessages,
+  en: enMessages,
+} as const;
+
+interface ShellProps {
+  locale: Locale;
+  theme: ThemeMode;
+  onToggleLocale: () => void;
+  onToggleTheme: () => void;
+}
+
+function StudyOSShell({ locale, theme, onToggleLocale, onToggleTheme }: ShellProps) {
+  const t = useTranslations();
+  const [activeTab, setActiveTab] = useState<TabId>("today");
+  const [cmdOpen, setCmdOpen] = useState(false);
+
+  const onboardingState = useLiveQuery(
+    async () => {
+      if (!db) return { loaded: true, onboarded: true };
+      const [flag, prof] = await Promise.all([
+        db.settings.get("onboarded"),
+        db.profiles.get("me"),
+      ]);
+      return { loaded: true, onboarded: Boolean(flag || prof) };
+    },
+    [],
+  );
+  const profileRow = useLiveQuery(() => (db ? db.profiles.get("me") : undefined), []);
+  const enrollments = useLiveQuery(() => (db ? db.enrollments.toArray() : []), []) ?? [];
+  const roadmapRows = useLiveQuery(() => (db ? db.roadmaps.toArray() : []), []);
+  const logs = useLiveQuery(() => (db ? db.dailyLogs.toArray() : []), []) ?? [];
+  const achRow = useLiveQuery(() => (db ? db.achievements.get("me") : undefined), []);
+  const lastSyncRow = useLiveQuery(() => (db ? db.settings.get("lastSyncAt") : undefined), []);
+
+  const profile: Profile = useMemo(() => {
+    if (!profileRow) return { ...DEFAULT_PROFILE, locale, theme };
+    const { key: _k, updatedAt: _u, ...rest } = profileRow;
+    void _k;
+    void _u;
+    return rest;
+  }, [profileRow, locale, theme]);
+
+  const roadmapsByTrack = useMemo(() => {
+    const map: Record<string, RoadmapData | undefined> = {};
+    for (const r of roadmapRows ?? []) map[r.trackId] = r;
+    return map;
+  }, [roadmapRows]);
+
+  const todayDate = getStudyDate(new Date(), profile.timezone, profile.dayCutoffHour);
+  const todayLog = logs.find((l) => l.date === todayDate);
+
+  // Ctrl+K / Cmd+K shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((o) => !o);
+      } else if (e.key === "Escape") {
+        setCmdOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const navItems: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
+    { id: "today", label: t("nav.today"), icon: CalendarCheck },
+    { id: "dashboard", label: t("nav.dashboard"), icon: BarChart3 },
+    { id: "roadmap", label: t("nav.roadmap"), icon: Compass },
+    { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
+    { id: "resources", label: t("nav.resources"), icon: BookMarked },
+    { id: "settings", label: t("nav.settings"), icon: Settings },
+  ];
+
+  const mobileTabs: Array<{ id: TabId; label: string; icon: typeof CalendarCheck }> = [
+    { id: "today", label: t("nav.today"), icon: CalendarCheck },
+    { id: "roadmap", label: t("nav.roadmap"), icon: Compass },
+    { id: "dashboard", label: t("nav.dashboard"), icon: BarChart3 },
+    { id: "placement", label: t("nav.placement"), icon: ClipboardCheck },
+    { id: "settings", label: t("nav.settings"), icon: Settings },
+  ];
+
+  const commandItems: CommandItem[] = [
+    ...navItems.map((item) => ({
+      id: `nav-${item.id}`,
+      label: item.label,
+      action: () => setActiveTab(item.id),
+    })),
+    {
+      id: "toggle-locale",
+      label: `${t("controls.languageLabel")} (${locale.toUpperCase()})`,
+      action: onToggleLocale,
+    },
+    {
+      id: "toggle-theme",
+      label: t("controls.themeLabel"),
+      action: onToggleTheme,
+    },
+  ];
+
+  const needsOnboarding = Boolean(onboardingState?.loaded && !onboardingState.onboarded);
+
+  return (
+    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)] lg:flex">
+      {/* Desktop Left Sidebar */}
+      <aside className="hidden w-60 shrink-0 flex-col justify-between border-r border-[var(--color-border)] bg-[var(--color-card)] p-4 lg:flex">
+        <div className="space-y-6">
+          <div className="flex items-center gap-2.5 px-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-[var(--color-on-primary)]">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <span className="block text-base font-bold tracking-tight">{t("app.name")}</span>
+              <span className="block text-[11px] text-[var(--color-muted-foreground)]">
+                {t("app.offlineReady")}
+              </span>
+            </div>
+          </div>
+
+          <nav aria-label="Main navigation" className="space-y-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-testid={`nav-${item.id}`}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex min-h-[44px] w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-[var(--color-secondary)] font-semibold text-[var(--color-on-secondary)]"
+                      : "text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="space-y-2 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-muted-foreground)]">
+          <p className="px-2 font-medium">
+            {lastSyncRow?.value ? t("controls.syncedAt") : t("controls.localOnly")}
+          </p>
+        </div>
+      </aside>
+
+      {/* Main Column */}
+      <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
+        {/* Top Bar */}
+        <header className="sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-card)]/90 backdrop-blur-xs">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+            <div className="flex items-center gap-2 lg:hidden">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-primary)] text-[var(--color-on-primary)]">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-bold">{t("app.name")}</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              className="hidden min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-xs text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] sm:inline-flex"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t("nav.searchPlaceholder")}</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab("resources")}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 text-xs font-medium hover:bg-[var(--color-muted)] lg:hidden"
+              >
+                <BookMarked className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">{t("nav.resources")}</span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="locale-toggle"
+                aria-label={t("controls.languageLabel")}
+                onClick={onToggleLocale}
+                className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 text-xs font-semibold hover:bg-[var(--color-muted)]"
+              >
+                <Languages className="h-4 w-4" aria-hidden="true" />
+                <span>{locale === "vi" ? "EN" : "VI"}</span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="theme-toggle"
+                aria-label={t("controls.themeLabel")}
+                onClick={onToggleTheme}
+                className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 hover:bg-[var(--color-muted)]"
+              >
+                {theme === "light" ? (
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+          {activeTab === "today" ? (
+            <TodayView
+              locale={locale}
+              profile={profile}
+              enrollments={enrollments}
+              roadmaps={roadmapsByTrack}
+              todayLog={todayLog}
+            />
+          ) : null}
+
+          {activeTab === "dashboard" ? (
+            <DashboardView
+              locale={locale}
+              profile={profile}
+              logs={logs}
+              enrollments={enrollments}
+              roadmaps={roadmapsByTrack}
+              achievements={achRow}
+            />
+          ) : null}
+
+          {activeTab === "roadmap" ? (
+            <RoadmapView locale={locale} profile={profile} roadmaps={roadmapsByTrack} />
+          ) : null}
+
+          {activeTab === "placement" ? <PlacementView locale={locale} profile={profile} /> : null}
+
+          {activeTab === "resources" ? <ResourcesView locale={locale} /> : null}
+
+          {activeTab === "settings" ? <SettingsView profile={profile} /> : null}
+        </main>
+      </div>
+
+      {/* Mobile 5-Tab Bottom Navigation */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[var(--color-border)] bg-[var(--color-card)] px-1 py-1 lg:hidden"
+      >
+        {mobileTabs.map((item) => {
+          const Icon = item.icon;
+          const active = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              data-testid={`mobile-nav-${item.id}`}
+              onClick={() => setActiveTab(item.id)}
+              className={`flex min-h-[48px] min-w-[56px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-2 text-[11px] font-medium ${
+                active
+                  ? "text-[var(--color-primary)]"
+                  : "text-[var(--color-muted-foreground)]"
+              }`}
+            >
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} items={commandItems} />
+      {needsOnboarding ? (
+        <OnboardingModal locale={locale} onComplete={() => undefined} />
+      ) : null}
+    </div>
+  );
+}
+
+export function StudyOSApp() {
+  const [locale, setLocale] = useState<Locale>(DEFAULT_PREFERENCES.locale);
+  const [theme, setTheme] = useState<ThemeMode>(DEFAULT_PREFERENCES.theme);
+
+  useEffect(() => {
+    let active = true;
+    async function hydrate() {
+      const [storedLocale, storedTheme] = await Promise.all([
+        loadPreference("locale"),
+        loadPreference("theme"),
+      ]);
+      if (!active) return;
+      if (storedLocale) setLocale(normalizeLocale(storedLocale));
+      if (storedTheme) setTheme(normalizeTheme(storedTheme));
+    }
+    void hydrate();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/studyos";
+      void navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => undefined);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  const handleToggleLocale = () => {
+    const next = toggleLocale(locale);
+    setLocale(next);
+    void savePreference("locale", next);
+  };
+
+  const handleToggleTheme = () => {
+    const next = toggleTheme(theme);
+    setTheme(next);
+    void savePreference("theme", next);
+  };
+
+  return (
+    <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]} timeZone="Asia/Ho_Chi_Minh">
+      <StudyOSShell
+        locale={locale}
+        theme={theme}
+        onToggleLocale={handleToggleLocale}
+        onToggleTheme={handleToggleTheme}
+      />
+    </NextIntlClientProvider>
+  );
+}

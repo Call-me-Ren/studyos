@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "trackId": "ielts",
+  "phases": [
+    {
+      "id": "phase-1-foundation",
+      "title": {
+        "vi": "Giai đoạn 1: Củng cố nền tảng & Phản xạ",
+        "en": "Phase 1: Foundation & Fluency"
+      },
+      "weeks": [
+        {
+          "week": 1,
+          "title": {
+            "vi": "Tuần 1: Phát âm IPA & Ngữ pháp cốt lõi",
+            "en": "Week 1: Pronunciation IPA & Core Grammar"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w1-t1",
+              "title": {
+                "vi": "Ôn bảng phiên âm IPA và trọng âm từ cơ bản",
+                "en": "Review IPA sounds and word stress patterns"
+              },
+              "skill": "speaking",
+              "level": "A2",
+              "estMinutes": 35,
+              "resourceRefs": ["bbc-learning-english"]
+            },
+            {
+              "id": "ielts-w1-t2",
+              "title": {
+                "vi": "Hệ thống các thì & hòa hợp chủ ngữ - động từ",
+                "en": "Consolidate core tenses and subject-verb agreement"
+              },
+              "skill": "grammar",
+              "level": "A2",
+              "estMinutes": 45,
+              "exerciseType": "mcq",
+              "resourceRefs": ["bc-learnenglish"]
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": {
+            "vi": "Tuần 2: Câu phức & Academic Word List (Nhóm 1)",
+            "en": "Week 2: Complex Sentences & Academic Word List (Set 1)"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w2-t1",
+              "title": {
+                "vi": "Mệnh đề quan hệ & câu điều kiện (Type 1–3, đảo ngữ)",
+                "en": "Relative clauses and conditionals (including inversion)"
+              },
+              "skill": "grammar",
+              "level": "B1",
+              "estMinutes": 45,
+              "exerciseType": "mcq",
+              "resourceRefs": ["bc-learnenglish"]
+            },
+            {
+              "id": "ielts-w2-t2",
+              "title": {
+                "vi": "Học 30 từ AWL nhóm 1 và thêm vào bộ thẻ FSRS",
+                "en": "Learn 30 AWL Sublist 1 words with FSRS"
+              },
+              "skill": "vocabulary",
+              "level": "B1",
+              "estMinutes": 30,
+              "exerciseType": "flashcard",
+              "resourceRefs": ["academic-word-list"]
+            },
+            {
+              "id": "ielts-w2-t3",
+              "title": {
+                "vi": "Nghe chép chính tả 2 bài BBC 6 Minute English",
+                "en": "Dictation practice with 2 BBC 6 Minute English episodes"
+              },
+              "skill": "listening",
+              "level": "B1",
+              "estMinutes": 40,
+              "exerciseType": "listening",
+              "resourceRefs": ["bbc-learning-english"]
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": {
+            "vi": "Tuần 3: Đọc hiểu ý chính (Skimming & Scanning) & Listening Part 1–2",
+            "en": "Week 3: Skimming/Scanning & Listening Part 1–2"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w3-t1",
+              "title": {
+                "vi": "Luyện Listening Part 1–2 (số, tên riêng, bản đồ)",
+                "en": "Practice Listening Part 1–2 (numbers, names, maps)"
+              },
+              "skill": "listening",
+              "level": "B1",
+              "estMinutes": 45,
+              "exerciseType": "listening",
+              "resourceRefs": ["bc-takeielts", "ielts-org"]
+            },
+            {
+              "id": "ielts-w3-t2",
+              "title": {
+                "vi": "Đọc 2 bài ngắn luyện kỹ năng Skimming & Scanning bấm giờ",
+                "en": "Timed Skimming & Scanning across 2 academic passages"
+              },
+              "skill": "reading",
+              "level": "B1",
+              "estMinutes": 45,
+              "exerciseType": "timed-reading",
+              "resourceRefs": ["bc-learnenglish"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-2-skill-building",
+      "title": {
+        "vi": "Giai đoạn 2: Xây dựng kỹ năng chuyên sâu IELTS",
+        "en": "Phase 2: IELTS Skill Building"
+      },
+      "weeks": [
+        {
+          "week": 4,
+          "title": {
+            "vi": "Tuần 4: Writing Task 1 (Biểu đồ xu hướng) & Speaking Part 1",
+            "en": "Week 4: Writing Task 1 (Trends) & Speaking Part 1"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w4-t1",
+              "title": {
+                "vi": "Nắm cấu trúc 4 đoạn Task 1 & từ vựng mô tả tăng/giảm",
+                "en": "Master Task 1 4-paragraph structure & trend vocabulary"
+              },
+              "skill": "writing",
+              "level": "B2",
+              "estMinutes": 50,
+              "exerciseType": "essay",
+              "resourceRefs": ["ielts-liz", "e2-ielts-yt"]
+            },
+            {
+              "id": "ielts-w4-t2",
+              "title": {
+                "vi": "Luyện trả lời 8 chủ đề Speaking Part 1 (mở rộng 2–3 câu)",
+                "en": "Practice 8 Speaking Part 1 topics with 2–3 sentence extensions"
+              },
+              "skill": "speaking",
+              "level": "B2",
+              "estMinutes": 35,
+              "exerciseType": "audio-response",
+              "resourceRefs": ["ielts-advantage-yt"]
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": {
+            "vi": "Tuần 5: Writing Task 2 (Opinion & Discussion) & Reading TFNG",
+            "en": "Week 5: Writing Task 2 (Opinion/Discussion) & Reading TFNG"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w5-t1",
+              "title": {
+                "vi": "Viết 1 bài Task 2 hoàn chỉnh (250+ từ) và gửi Anti/AI chấm",
+                "en": "Write one complete Task 2 essay (250+ words) for review"
+              },
+              "skill": "writing",
+              "level": "B2",
+              "estMinutes": 55,
+              "exerciseType": "essay",
+              "resourceRefs": ["ielts-advantage-yt", "ielts-liz"]
+            },
+            {
+              "id": "ielts-w5-t2",
+              "title": {
+                "vi": "Chiến thuật xử lý dạng True/False/Not Given & Matching Headings",
+                "en": "Tackle True/False/Not Given & Matching Headings"
+              },
+              "skill": "reading",
+              "level": "B2",
+              "estMinutes": 50,
+              "exerciseType": "timed-reading",
+              "resourceRefs": ["e2-ielts-yt", "bc-takeielts"]
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "title": {
+            "vi": "Tuần 6: Speaking Part 2–3 & Listening Part 3–4",
+            "en": "Week 6: Speaking Part 2–3 & Listening Part 3–4"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w6-t1",
+              "title": {
+                "vi": "Luyện note-taking 1 phút cho Speaking Part 2 (3 cue cards)",
+                "en": "Practice 1-minute note-taking for 3 Speaking Part 2 cue cards"
+              },
+              "skill": "speaking",
+              "level": "B2",
+              "estMinutes": 40,
+              "exerciseType": "audio-response",
+              "resourceRefs": ["ielts-liz"]
+            },
+            {
+              "id": "ielts-w6-t2",
+              "title": {
+                "vi": "Luyện Listening Part 3 (thảo luận học thuật) & Part 4 (bài giảng)",
+                "en": "Practice Listening Part 3 discussions & Part 4 lectures"
+              },
+              "skill": "listening",
+              "level": "B2",
+              "estMinutes": 50,
+              "exerciseType": "listening",
+              "resourceRefs": ["idp-ielts", "cambridge-ielts-books"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-3-exam-mastery",
+      "title": {
+        "vi": "Giai đoạn 3: Luyện đề Cambridge & Tối ưu Band 6.5–7.0",
+        "en": "Phase 3: Exam Mastery & Mock Tests (6.5–7.0)"
+      },
+      "weeks": [
+        {
+          "week": 7,
+          "title": {
+            "vi": "Tuần 7: Mock Test tổng hợp #1 & Phân tích lỗi sai",
+            "en": "Week 7: Full Mock Test #1 & Error Analysis"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w7-t1",
+              "title": {
+                "vi": "Làm 1 đề Cambridge Listening + Reading bấm giờ chuẩn thi thật",
+                "en": "Complete 1 timed Cambridge Listening + Reading test"
+              },
+              "skill": "reading",
+              "level": "C1",
+              "estMinutes": 100,
+              "exerciseType": "timed-reading",
+              "resourceRefs": ["cambridge-ielts-books"]
+            },
+            {
+              "id": "ielts-w7-t2",
+              "title": {
+                "vi": "Viết cả Task 1 + Task 2 trong 60 phút & review chi tiết với Anti",
+                "en": "Complete timed Task 1 + Task 2 (60m) and review with Anti"
+              },
+              "skill": "writing",
+              "level": "C1",
+              "estMinutes": 65,
+              "exerciseType": "essay",
+              "resourceRefs": ["cambridge-ielts-books", "ielts-advantage-yt"]
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "title": {
+            "vi": "Tuần 8: Khắc phục điểm yếu & Mock Test #2",
+            "en": "Week 8: Weakness Drills & Mock Test #2"
+          },
+          "tasks": [
+            {
+              "id": "ielts-w8-t1",
+              "title": {
+                "vi": "Ôn tập toàn bộ lỗi ngữ pháp/từ vựng trong Vault & làm lại đề #2",
+                "en": "Review error logs in Vault and complete Mock Test #2"
+              },
+              "skill": "writing",
+              "level": "C1",
+              "estMinutes": 90,
+              "exerciseType": "essay",
+              "resourceRefs": ["cambridge-ielts-books", "academic-word-list"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
