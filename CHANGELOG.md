@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/). Entries are generated from Conventional Commits by release-please.
 
+## [0.4.0] - 2026-12-09
+
+### Added
+- Gemini AI integration via Current SDK `@google/genai` Interactions API (`gemini-4-hydrogen`, `gemini-3.5-flash-lite`, `gemini-3.5-transcribe`), with user API key & model preference stored exclusively in local IndexedDB.
+- IELTS Writing AI Examiner (4-criterion Task 1/Task 2 band scoring + actionable improvements + upgraded sentence) and IELTS Speaking AI Studio (MediaRecorder voice capture / transcript evaluation).
+- AI Flashcard Generator inside Knowledge Vault Notes (`addCardsToDeck`) and multi-turn StudyOS AI Tutor view (`TutorView`) aware of active levels, streak, due cards, and practice count.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

@@ -11,6 +11,7 @@
     "flashcards": "Flashcards",
     "notes": "Notes",
     "practice": "Practice",
+    "tutor": "AI Tutor",
     "placement": "Placement",
     "resources": "Resources",
     "settings": "Settings",
@@ -141,7 +142,12 @@
     "exportZip": "Download Full Archive (.zip)",
     "importBackup": "Restore Backup (.json)",
     "importSuccess": "Backup restored successfully!",
-    "importError": "Invalid backup JSON file."
+    "importError": "Invalid backup JSON file.",
+    "aiSection": "Gemini AI Coach (Optional)",
+    "aiHint": "Your Gemini API key stays strictly in local IndexedDB on this device and is never synced or committed.",
+    "geminiKeyLabel": "Gemini API Key",
+    "geminiModelLabel": "Preferred Gemini Model",
+    "saveAi": "Save AI Settings"
   },
   "flashcards": {
     "title": "Flashcards (FSRS)",
@@ -177,7 +183,10 @@
     "bodyPlaceholder": "# Heading\n\nSummarize what you learned in your own words...",
     "save": "Save Note",
     "saved": "Saved!",
-    "delete": "Delete Note"
+    "delete": "Delete Note",
+    "generateAiCards": "AI Flashcards",
+    "aiGenerating": "Generating...",
+    "aiCardsCreated": "Added {count} cards to {deck}!"
   },
   "command": {
     "title": "Quick Jump",
@@ -212,6 +221,31 @@
     "answerCorrect": "Correct!",
     "answerIncorrect": "Incorrect — review explanation below.",
     "recentSubmissions": "Recent Practice Submissions",
-    "noSubmissions": "No practice submissions saved yet."
+    "noSubmissions": "No practice submissions saved yet.",
+    "gradeWritingAi": "Grade with Gemini AI",
+    "aiGrading": "Grading...",
+    "aiWritingScorecard": "Gemini IELTS Writing Evaluation",
+    "aiStrengths": "Strengths",
+    "aiImprovements": "Next Improvements",
+    "aiUpgrade": "Model Upgrade",
+    "speakingStudioTitle": "IELTS Speaking AI Studio",
+    "startRecording": "Record Voice",
+    "stopRecording": "Stop Recording",
+    "audioReady": "Audio captured! Ready to transcribe & grade.",
+    "micUnavailable": "Microphone not available here — you can type your answer below instead.",
+    "gradeSpeakingAi": "Evaluate Speaking with Gemini",
+    "speakingTranscriptPlaceholder": "Record voice above or type/paste your spoken IELTS answer here to get 4-criterion Gemini feedback..."
+  },
+  "tutor": {
+    "title": "StudyOS AI Tutor",
+    "subtitle": "Context-aware Python & IELTS coach powered by Gemini Interactions API",
+    "contextLabel": "Current Progress Shared",
+    "promptPythonHint": "Give me a structured hint for Python loops & dicts",
+    "promptIeltsPlan": "How should I split 90 min today between IELTS & Python?",
+    "promptWritingReview": "What makes an IELTS Task 2 essay score Band 7.0?",
+    "emptyChat": "Ask a study question above or pick a quick coach prompt to start.",
+    "inputPlaceholder": "Ask your AI study coach...",
+    "send": "Send",
+    "thinking": "Thinking..."
   }
 }

@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Download, RefreshCw, ShieldCheck, Upload } from "lucide-react";
+import { Download, RefreshCw, ShieldCheck, Sparkles, Upload } from "lucide-react";
 import { applyLocalSnapshot, exportLocalSnapshot, getSetting, setSetting } from "@/lib/db";
+import {
+  DEFAULT_GEMINI_MODEL,
+  LITE_GEMINI_MODEL,
+  type GeminiModelId,
+} from "@/lib/geminiClient";
 import type { LocalSyncSnapshot } from "@/lib/githubSync";
 import { buildZipBackupBlob, runCloudSync, saveProfileUpdate } from "@/lib/store";
 import type { Profile } from "@/types/generated";
@@ -30,20 +35,29 @@ export function SettingsView({ profile }: SettingsViewProps) {
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
+  const [geminiKey, setGeminiKey] = useState("");
+  const [geminiModel, setGeminiModel] = useState<GeminiModelId>(DEFAULT_GEMINI_MODEL);
+  const [aiSaved, setAiSaved] = useState(false);
   const [backupNotice, setBackupNotice] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadSyncConfig() {
-      const [o, r, b, tok] = await Promise.all([
+      const [o, r, b, tok, gKey, gModel] = await Promise.all([
         getSetting("syncOwner"),
         getSetting("syncRepo"),
         getSetting("syncBranch"),
         getSetting("syncToken"),
+        getSetting("geminiApiKey"),
+        getSetting("geminiModel"),
       ]);
       if (o) setOwner(o);
       if (r) setRepo(r);
       if (b) setBranch(b);
       if (tok) setToken(tok);
+      if (gKey) setGeminiKey(gKey);
+      if (gModel === LITE_GEMINI_MODEL || gModel === DEFAULT_GEMINI_MODEL) {
+        setGeminiModel(gModel);
+      }
     }
     void loadSyncConfig();
   }, []);
@@ -85,6 +99,15 @@ export function SettingsView({ profile }: SettingsViewProps) {
     } finally {
       setSyncing(false);
     }
+  };
+
+  const handleSaveAi = async () => {
+    await Promise.all([
+      setSetting("geminiApiKey", geminiKey.trim()),
+      setSetting("geminiModel", geminiModel),
+    ]);
+    setAiSaved(true);
+    window.setTimeout(() => setAiSaved(false), 2500);
   };
 
   const handleExportBackup = async () => {
@@ -299,6 +322,61 @@ export function SettingsView({ profile }: SettingsViewProps) {
           ) : null}
         </div>
       </div>
+
+      {/* Gemini AI Config (local only) */}
+      <section className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 shadow-xs">
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-[var(--color-primary)]" aria-hidden="true" />
+          <h2 className="text-lg font-bold">{t("aiSection")}</h2>
+        </div>
+        <p className="text-xs text-[var(--color-muted-foreground)]">{t("aiHint")}</p>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block space-y-1 text-sm">
+            <span className="font-medium">{t("geminiKeyLabel")}</span>
+            <input
+              type="password"
+              data-testid="gemini-key-input"
+              value={geminiKey}
+              onChange={(e) => setGeminiKey(e.target.value)}
+              placeholder="AIza..."
+              className="min-h-[44px] w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 font-mono text-sm"
+            />
+          </label>
+          <label className="block space-y-1 text-sm">
+            <span className="font-medium">{t("geminiModelLabel")}</span>
+            <select
+              data-testid="gemini-model-select"
+              value={geminiModel}
+              onChange={(e) => setGeminiModel(e.target.value as GeminiModelId)}
+              className="min-h-[44px] w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-sm"
+            >
+              <option value={DEFAULT_GEMINI_MODEL}>
+                {DEFAULT_GEMINI_MODEL} (Balanced / Quality)
+              </option>
+              <option value={LITE_GEMINI_MODEL}>
+                {LITE_GEMINI_MODEL} (Fast / Low Cost)
+              </option>
+            </select>
+          </label>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            data-testid="save-gemini-btn"
+            onClick={() => void handleSaveAi()}
+            className="min-h-[44px] cursor-pointer rounded-lg bg-[var(--color-primary)] px-4 text-sm font-semibold text-[var(--color-on-primary)]"
+          >
+            {t("saveAi")}
+          </button>
+          {aiSaved ? (
+            <span className="text-xs font-semibold text-[var(--color-success)]">
+              {t("saved")}
+            </span>
+          ) : null}
+        </div>
+      </section>
 
       {/* JSON Backup */}
       <section className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 shadow-xs">

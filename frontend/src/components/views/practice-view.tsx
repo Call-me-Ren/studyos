@@ -8,16 +8,27 @@ import {
   Code2,
   Headphones,
   Lightbulb,
+  Mic,
   Pause,
   PenLine,
   Play,
   RotateCcw,
   Save,
+  Sparkles,
   Square,
   Terminal,
   Timer,
   XCircle,
 } from "lucide-react";
+import { getSetting } from "@/lib/db";
+import {
+  DEFAULT_GEMINI_MODEL,
+  evaluateIeltsSpeaking,
+  gradeIeltsWriting,
+  type GeminiModelId,
+  type IeltsSpeakingFeedback,
+  type IeltsWritingFeedback,
+} from "@/lib/geminiClient";
 import type { Locale } from "@/lib/preferences";
 import {
   countWords,
@@ -82,6 +93,20 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
   const [speechRate, setSpeechRate] = useState<number>(1);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [ieltsSavedMsg, setIeltsSavedMsg] = useState(false);
+  const [writingAiBusy, setWritingAiBusy] = useState(false);
+  const [writingAiResult, setWritingAiResult] = useState<IeltsWritingFeedback | null>(null);
+  const [writingAiError, setWritingAiError] = useState<string | null>(null);
+
+  // Speaking AI studio state
+  const [speakingPromptIdx, setSpeakingPromptIdx] = useState(0);
+  const [speakingTranscript, setSpeakingTranscript] = useState("");
+  const [speakingAudioBase64, setSpeakingAudioBase64] = useState<string | null>(null);
+  const [speakingMimeType, setSpeakingMimeType] = useState<string>("audio/webm");
+  const [recording, setRecording] = useState(false);
+  const [recorderInstance, setRecorderInstance] = useState<MediaRecorder | null>(null);
+  const [speakingAiBusy, setSpeakingAiBusy] = useState(false);
+  const [speakingAiResult, setSpeakingAiResult] = useState<IeltsSpeakingFeedback | null>(null);
+  const [speakingAiError, setSpeakingAiError] = useState<string | null>(null);
 
   // Elapsed timer for active exercise
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -193,9 +218,103 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
       writingText,
       wordCount: wc,
       scorePercent: pct,
+      aiFeedback: writingAiResult ? JSON.stringify(writingAiResult) : null,
       profile,
     });
     setIeltsSavedMsg(true);
+  };
+
+  const handleGradeWritingAi = async () => {
+    if (!activeIelts || writingAiBusy || !writingText.trim()) return;
+    setWritingAiBusy(true);
+    setWritingAiError(null);
+    try {
+      const [apiKey, model] = await Promise.all([
+        getSetting("geminiApiKey"),
+        getSetting("geminiModel"),
+      ]);
+      const feedback = await gradeIeltsWriting({
+        apiKey: apiKey ?? "",
+        model: (model as GeminiModelId | undefined) ?? DEFAULT_GEMINI_MODEL,
+        prompt: `${activeIelts.title.en}\n${activeIelts.passage ?? ""}`,
+        essay: writingText,
+        taskType: activeIelts.writingTaskType ?? "task2",
+        locale,
+      });
+      setWritingAiResult(feedback);
+    } catch (err) {
+      setWritingAiError(err instanceof Error ? err.message : "Gemini grading failed.");
+    } finally {
+      setWritingAiBusy(false);
+    }
+  };
+
+  const speakingPrompts = [
+    "Part 1: How do you organize your daily study schedule between work and learning?",
+    "Part 2: Describe a technical skill you decided to learn recently and explain why it matters to your future.",
+    "Part 3: Do self-paced digital platforms make traditional classrooms obsolete, or do both play complementary roles?",
+  ];
+
+  const handleToggleRecording = async () => {
+    if (recording && recorderInstance) {
+      recorderInstance.stop();
+      setRecording(false);
+      return;
+    }
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setSpeakingAiError(t("micUnavailable"));
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      const chunks: BlobPart[] = [];
+      rec.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunks.push(ev.data);
+      };
+      rec.onstop = async () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+        const buf = await blob.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        setSpeakingAudioBase64(btoa(bin));
+        setSpeakingMimeType(blob.type || "audio/webm");
+      };
+      rec.start();
+      setRecorderInstance(rec);
+      setRecording(true);
+      setSpeakingAiError(null);
+    } catch {
+      setSpeakingAiError(t("micUnavailable"));
+    }
+  };
+
+  const handleGradeSpeakingAi = async () => {
+    if (speakingAiBusy) return;
+    setSpeakingAiBusy(true);
+    setSpeakingAiError(null);
+    try {
+      const [apiKey, model] = await Promise.all([
+        getSetting("geminiApiKey"),
+        getSetting("geminiModel"),
+      ]);
+      const feedback = await evaluateIeltsSpeaking({
+        apiKey: apiKey ?? "",
+        model: (model as GeminiModelId | undefined) ?? DEFAULT_GEMINI_MODEL,
+        question: speakingPrompts[speakingPromptIdx] ?? speakingPrompts[0],
+        locale,
+        audioBase64: speakingAudioBase64 ?? undefined,
+        audioMimeType: speakingMimeType,
+        transcriptOverride: speakingTranscript.trim() || undefined,
+      });
+      setSpeakingAiResult(feedback);
+    } catch (err) {
+      setSpeakingAiError(err instanceof Error ? err.message : "Speaking evaluation failed.");
+    } finally {
+      setSpeakingAiBusy(false);
+    }
   };
 
   const handleSpeakAudio = () => {
@@ -284,9 +403,9 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
       </div>
 
       {mode === "python" ? (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Exercise List */}
-          <aside className="space-y-2 lg:col-span-4">
+          <aside className="min-w-0 space-y-2 lg:col-span-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
               {t("pythonExercises")}
             </h2>
@@ -330,7 +449,7 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
 
           {/* Python Workspace */}
           {activePy ? (
-            <section className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 lg:col-span-8">
+            <section className="min-w-0 space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 lg:col-span-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">{activePy.title[locale]}</h2>
@@ -482,9 +601,10 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
           ) : null}
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* IELTS Exercise Picker */}
-          <aside className="space-y-2 lg:col-span-4">
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* IELTS Exercise Picker */}
+            <aside className="min-w-0 space-y-2 lg:col-span-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
               {t("ieltsExercises")}
             </h2>
@@ -535,7 +655,7 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
 
           {/* IELTS Workspace */}
           {activeIelts ? (
-            <section className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 lg:col-span-8">
+            <section className="min-w-0 space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 lg:col-span-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">{activeIelts.title[locale]}</h2>
@@ -654,6 +774,16 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
                       <Save className="h-4 w-4" aria-hidden="true" />
                       <span>{t("saveWriting")}</span>
                     </button>
+                    <button
+                      type="button"
+                      data-testid="ielts-ai-grade-btn"
+                      disabled={writingAiBusy || wordCount === 0}
+                      onClick={() => void handleGradeWritingAi()}
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] px-4 text-sm font-semibold hover:bg-[var(--color-muted)] disabled:opacity-50"
+                    >
+                      <Sparkles className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                      <span>{writingAiBusy ? t("aiGrading") : t("gradeWritingAi")}</span>
+                    </button>
                     {ieltsSavedMsg ? (
                       <span
                         data-testid="ielts-saved-badge"
@@ -663,6 +793,61 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
                       </span>
                     ) : null}
                   </div>
+                  {writingAiError ? (
+                    <p className="text-xs font-semibold text-rose-500">{writingAiError}</p>
+                  ) : null}
+                  {writingAiResult ? (
+                    <div
+                      data-testid="ielts-ai-scorecard"
+                      className="space-y-3 rounded-xl border border-[var(--color-track-ielts)]/40 bg-[var(--color-background)] p-4 text-sm"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold">{t("aiWritingScorecard")}</span>
+                        <span className="rounded-full bg-[var(--color-track-ielts)] px-3 py-0.5 font-mono text-xs font-bold text-white">
+                          Band {writingAiResult.overallBand}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                        <div className="rounded-lg border border-[var(--color-border)] p-2">
+                          <span className="text-[var(--color-muted-foreground)]">TA/TR:</span>{" "}
+                          <strong className="font-mono">{writingAiResult.taskResponse}</strong>
+                        </div>
+                        <div className="rounded-lg border border-[var(--color-border)] p-2">
+                          <span className="text-[var(--color-muted-foreground)]">CC:</span>{" "}
+                          <strong className="font-mono">{writingAiResult.coherenceCohesion}</strong>
+                        </div>
+                        <div className="rounded-lg border border-[var(--color-border)] p-2">
+                          <span className="text-[var(--color-muted-foreground)]">LR:</span>{" "}
+                          <strong className="font-mono">{writingAiResult.lexicalResource}</strong>
+                        </div>
+                        <div className="rounded-lg border border-[var(--color-border)] p-2">
+                          <span className="text-[var(--color-muted-foreground)]">GRA:</span>{" "}
+                          <strong className="font-mono">{writingAiResult.grammaticalRange}</strong>
+                        </div>
+                      </div>
+                      <div className="grid gap-2 text-xs sm:grid-cols-2">
+                        <div>
+                          <p className="font-semibold text-emerald-600">{t("aiStrengths")}</p>
+                          <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                            {writingAiResult.strengths.map((s, idx) => (
+                              <li key={idx}>{s}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-amber-600">{t("aiImprovements")}</p>
+                          <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                            {writingAiResult.improvements.map((s, idx) => (
+                              <li key={idx}>{s}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                      <p className="rounded-lg bg-[var(--color-muted)] px-3 py-2 text-xs">
+                        <strong>{t("aiUpgrade")}:</strong> {writingAiResult.upgradedSentence}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               ) : (
                 /* Reading / Listening MCQs */
@@ -748,6 +933,94 @@ export function PracticeView({ locale, profile, submissions }: PracticeViewProps
               )}
             </section>
           ) : null}
+          </div>
+
+          {/* Speaking AI Studio */}
+          <section className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Mic className="h-5 w-5 text-[var(--color-track-ielts)]" aria-hidden="true" />
+                <h2 className="text-base font-bold">{t("speakingStudioTitle")}</h2>
+              </div>
+              <select
+                value={speakingPromptIdx}
+                onChange={(e) => setSpeakingPromptIdx(Number(e.target.value))}
+                className="min-h-[40px] w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-3 text-xs font-medium sm:w-auto sm:max-w-md"
+              >
+                {speakingPrompts.map((p, idx) => (
+                  <option key={idx} value={idx}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => void handleToggleRecording()}
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 text-sm font-semibold ${
+                  recording
+                    ? "bg-rose-600 text-white"
+                    : "border border-[var(--color-border)] bg-[var(--color-background)] hover:bg-[var(--color-muted)]"
+                }`}
+              >
+                <Mic className="h-4 w-4" aria-hidden="true" />
+                <span>{recording ? t("stopRecording") : t("startRecording")}</span>
+              </button>
+              {speakingAudioBase64 ? (
+                <span className="text-xs font-semibold text-emerald-600">
+                  {t("audioReady")}
+                </span>
+              ) : null}
+              <button
+                type="button"
+                data-testid="speaking-ai-grade-btn"
+                disabled={speakingAiBusy || (!speakingAudioBase64 && !speakingTranscript.trim())}
+                onClick={() => void handleGradeSpeakingAi()}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--color-track-ielts)] px-4 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span>{speakingAiBusy ? t("aiGrading") : t("gradeSpeakingAi")}</span>
+              </button>
+            </div>
+
+            <textarea
+              data-testid="speaking-transcript-input"
+              rows={3}
+              value={speakingTranscript}
+              onChange={(e) => setSpeakingTranscript(e.target.value)}
+              placeholder={t("speakingTranscriptPlaceholder")}
+              className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-3 text-sm"
+            />
+
+            {speakingAiError ? (
+              <p className="text-xs font-semibold text-rose-500">{speakingAiError}</p>
+            ) : null}
+
+            {speakingAiResult ? (
+              <div
+                data-testid="speaking-ai-scorecard"
+                className="space-y-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 text-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-bold">
+                    FC: {speakingAiResult.fluencyCoherence} · LR: {speakingAiResult.lexicalResource}{" "}
+                    · GRA: {speakingAiResult.grammaticalRange} · P: {speakingAiResult.pronunciation}
+                  </span>
+                  <span className="rounded-full bg-[var(--color-track-ielts)] px-2.5 py-0.5 font-mono font-bold text-white">
+                    Band {speakingAiResult.overallBand}
+                  </span>
+                </div>
+                <p>
+                  <strong>Transcript:</strong> {speakingAiResult.transcript}
+                </p>
+                <p>
+                  <strong>{t("aiUpgrade")}:</strong> {speakingAiResult.sampleUpgrade}
+                </p>
+              </div>
+            ) : null}
+          </section>
         </div>
       )}
 

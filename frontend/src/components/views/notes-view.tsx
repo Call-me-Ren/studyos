@@ -2,10 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Download, Eye, FileText, PenLine, Plus, Search, Trash2 } from "lucide-react";
+import { Download, Eye, FileText, PenLine, Plus, Search, Sparkles, Trash2 } from "lucide-react";
+import { getSetting } from "@/lib/db";
+import { generateFlashcardsFromNote, LITE_GEMINI_MODEL, type GeminiModelId } from "@/lib/geminiClient";
 import { filterNotes, serializeNoteMarkdown, type StudyNote } from "@/lib/notes";
 import type { Locale } from "@/lib/preferences";
-import { saveStudyNote, softDeleteNote } from "@/lib/store";
+import { addCardsToDeck, saveStudyNote, softDeleteNote } from "@/lib/store";
+import { createUlid } from "@/lib/ulid";
 import { getAllTrackPacks } from "@/lib/tracks";
 
 interface NotesViewProps {
@@ -68,6 +71,8 @@ export function NotesView({ locale, notes }: NotesViewProps) {
   const [draftTags, setDraftTags] = useState("");
   const [draftBody, setDraftBody] = useState("");
   const [savedFlag, setSavedFlag] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiMsg, setAiMsg] = useState<string | null>(null);
 
   const visibleNotes = useMemo(
     () => filterNotes(notes, query, trackFilter, tagFilter),
@@ -117,6 +122,48 @@ export function NotesView({ locale, notes }: NotesViewProps) {
     if (saved) setActivePath(saved.path);
     setSavedFlag(true);
     window.setTimeout(() => setSavedFlag(false), 2000);
+  };
+
+  const handleGenerateAiCards = async () => {
+    if (!draftBody.trim() || aiBusy) return;
+    setAiBusy(true);
+    setAiMsg(null);
+    try {
+      const [apiKey, model] = await Promise.all([
+        getSetting("geminiApiKey"),
+        getSetting("geminiModel"),
+      ]);
+      const drafts = await generateFlashcardsFromNote({
+        apiKey: apiKey ?? "",
+        model: (model as GeminiModelId | undefined) ?? LITE_GEMINI_MODEL,
+        noteTitle: draftTitle || "Study Note",
+        noteBody: draftBody,
+        trackId: draftTrack,
+        count: 4,
+        locale,
+      });
+      const nowIso = new Date().toISOString();
+      await addCardsToDeck(
+        `ai-${draftTrack}`,
+        drafts.map((d) => ({
+          id: createUlid(),
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          deleted: false,
+          trackId: draftTrack,
+          front: d.front,
+          back: d.back,
+          example: d.example,
+          tags: d.tags,
+        })),
+        draftTrack,
+      );
+      setAiMsg(t("aiCardsCreated", { count: drafts.length, deck: `ai-${draftTrack}` }));
+    } catch (err) {
+      setAiMsg(err instanceof Error ? err.message : "AI generation failed");
+    } finally {
+      setAiBusy(false);
+    }
   };
 
   const handleDownloadMd = () => {
@@ -323,9 +370,24 @@ export function NotesView({ locale, notes }: NotesViewProps) {
               >
                 {t("save")}
               </button>
+              <button
+                type="button"
+                data-testid="notes-ai-flashcards-btn"
+                disabled={aiBusy || !draftBody.trim()}
+                onClick={() => void handleGenerateAiCards()}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-4 text-xs font-semibold hover:bg-[var(--color-muted)] disabled:opacity-50"
+              >
+                <Sparkles className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                <span>{aiBusy ? t("aiGenerating") : t("generateAiCards")}</span>
+              </button>
               {savedFlag ? (
                 <span className="text-xs font-semibold text-[var(--color-success)]">
                   {t("saved")}
+                </span>
+              ) : null}
+              {aiMsg ? (
+                <span data-testid="notes-ai-status" className="text-xs font-medium text-[var(--color-primary)]">
+                  {aiMsg}
                 </span>
               ) : null}
             </div>
